@@ -61,7 +61,7 @@ export default function InterviewPanel() {
 
   const [micActive, setMicActive] = useState(false);
   const [camActive, setCamActive] = useState(false);
-  const [micStatus, setMicStatus] = useState("LISTENING"); // AI_SPEAKING | LISTENING | USER_SPEAKING | WAITING_FOR_FINAL_TRANSCRIPT | PROCESSING | AI_RESPONDING
+  const [micStatus, setMicStatus] = useState("WAITING_FOR_CANDIDATE"); // AI_SPEAKING | WAITING_FOR_CANDIDATE | LISTENING | PROCESSING_ANSWER | GENERATING_QUESTION | ERROR
   const [mediaError, setMediaError] = useState("");
   const [apiError, setApiError] = useState("");
   const [connectionStatus, setConnectionStatus] = useState("Disconnected");
@@ -166,7 +166,7 @@ export default function InterviewPanel() {
     }
     setMicActive(false);
     setCamActive(false);
-    setMicStatus("LISTENING");
+    setMicStatus("WAITING_FOR_CANDIDATE");
   }
 
   function speakText(text, autoListenAfter = true) {
@@ -182,7 +182,7 @@ export default function InterviewPanel() {
     if (sentences.length === 0) return;
 
     const token = speechTokenRef.current;
-    console.log("[Interview] Speech synthesis started:", text);
+    console.log("[Interview] TTS started:", text);
     speechQueueRef.current = true;
     speechStartedAtRef.current = Date.now();
     setIsSpeaking(true);
@@ -206,6 +206,7 @@ export default function InterviewPanel() {
 
     function finishSpeaking() {
       if (token !== speechTokenRef.current) return;
+      console.log("[Interview] TTS completed");
       speechQueueRef.current = false;
       currentUtteranceRef.current = null;
       if (speechKeepAliveRef.current) {
@@ -213,9 +214,9 @@ export default function InterviewPanel() {
         speechKeepAliveRef.current = null;
       }
       setIsSpeaking(false);
-      setMicStatus("LISTENING");
+      setMicStatus("WAITING_FOR_CANDIDATE");
       if (autoListenAfter && phaseRef.current === "live" && micActiveRef.current) {
-        setTimeout(() => startSpeechToText(), 180);
+        setTimeout(() => startSpeechToText(), 220);
       }
     }
 
@@ -252,7 +253,12 @@ export default function InterviewPanel() {
       window.speechSynthesis.speak(utterance);
     }
 
-    speakNext();
+    // Small delay after speechSynthesis.cancel() so Chrome does not cancel the newly queued utterance
+    setTimeout(() => {
+      if (token === speechTokenRef.current && speechQueueRef.current) {
+        speakNext();
+      }
+    }, 60);
   }
 
   async function fetchInterviewWithTimeout(payload) {
@@ -317,7 +323,8 @@ export default function InterviewPanel() {
             if (
               !speechQueueRef.current ||
               !micActiveRef.current ||
-              Date.now() - speechStartedAtRef.current < 700
+              ctx.state !== "running" ||
+              Date.now() - speechStartedAtRef.current < 900
             ) {
               consecutiveLoudFrames = 0;
               return;
@@ -327,13 +334,14 @@ export default function InterviewPanel() {
             for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
             const avg = sum / dataArray.length;
 
-            if (avg > 48) {
+            if (avg > 55) {
               consecutiveLoudFrames += 1;
               if (consecutiveLoudFrames >= 5) {
-                console.log("[Interview] Barge-in detected! Stopping AI speech.");
+                console.log("[Interview] VAD barge-in detected (avg=" + Math.round(avg) + "), stopping AI speech");
                 consecutiveLoudFrames = 0;
                 stopSpeech();
-                startSpeechToText();
+                setMicStatus("WAITING_FOR_CANDIDATE");
+                setTimeout(() => startSpeechToText(), 250);
               }
             } else {
               consecutiveLoudFrames = 0;
@@ -451,7 +459,7 @@ export default function InterviewPanel() {
     }
 
     stopRecognition();
-    let finalPart = transcriptRef.current || "";
+    const prefix = transcriptRef.current ? `${transcriptRef.current.trim()} ` : "";
 
     const recognition = new SpeechRecognition();
     recognition.lang = "en-IN";
@@ -460,73 +468,100 @@ export default function InterviewPanel() {
     recognition.maxAlternatives = 1;
 
     recognition.onstart = () => {
-      console.log("[Interview] Recognition started");
+      console.log("[Interview] Speech recognition started");
       recognitionActiveRef.current = true;
-      setMicStatus("LISTENING");
+      setMicStatus("WAITING_FOR_CANDIDATE");
     };
 
     recognition.onresult = (event) => {
-      let interim = "";
-      let gotFinal = false;
+      let sessionFinal = "";
+      let sessionInterim = "";
 
-      for (let i = event.resultIndex; i < event.results.length; i++) {
+      for (let i = 0; i < event.results.length; i++) {
         const piece = event.results[i][0]?.transcript || "";
         if (event.results[i].isFinal) {
-          finalPart = `${finalPart} ${piece}`.trim();
-          gotFinal = true;
-          console.log("[Interview] Final transcript:", finalPart);
+          sessionFinal += `${piece} `;
         } else {
-          interim += piece;
-          console.log("[Interview] Interim transcript:", interim);
+          sessionInterim += piece;
         }
       }
 
-      transcriptRef.current = finalPart;
-      setTextAnswer(finalPart);
-      setInterimText(interim);
+      const fullFinal = `${prefix}${sessionFinal}`.trim();
+      const trimmedInterim = sessionInterim.trim();
 
-      // Never submit on interim results; clear any pending timer while user is speaking
+      if (fullFinal) {
+        transcriptRef.current = fullFinal;
+        setTextAnswer(fullFinal);
+        console.log("[Interview] Final transcript:", fullFinal);
+      }
+      setInterimText(trimmedInterim);
+      if (trimmedInterim) {
+        console.log("[Interview] Interim transcript:", trimmedInterim);
+      }
+
       if (silenceTimerRef.current) {
         clearTimeout(silenceTimerRef.current);
         silenceTimerRef.current = null;
       }
 
-      if (interim.trim()) {
-        setMicStatus("USER_SPEAKING");
+      if (trimmedInterim) {
+        setMicStatus("LISTENING");
         return;
       }
 
-      if (gotFinal && finalPart.trim()) {
-        setMicStatus("WAITING_FOR_FINAL_TRANSCRIPT");
+      if (fullFinal.length >= 2) {
+        setMicStatus("LISTENING");
         silenceTimerRef.current = setTimeout(() => {
           const answerToSend = transcriptRef.current.trim();
-          if (answerToSend && !submittingRef.current) {
-            console.log("[Interview] User finished speaking (1400ms silence)");
+          if (answerToSend.length >= 2 && !submittingRef.current && !speechQueueRef.current) {
+            console.log("[Interview] User finished speaking (2200ms silence), submitting");
             stopRecognition();
             submitAnswer(null, answerToSend);
           }
-        }, 1400);
+        }, 2200);
       }
     };
 
     recognition.onerror = (event) => {
+      console.log("[Interview] Recognition error:", event.error);
       recognitionActiveRef.current = false;
       if (event.error === "aborted") return;
-      setMicStatus("Error");
+      if (event.error === "no-speech") {
+        // Normal silence timeout; onend will restart cleanly
+        return;
+      }
+      setMicStatus("ERROR");
       if (event.error === "not-allowed") {
         setMediaError("Microphone permission denied.");
       } else if (event.error === "audio-capture") {
         setMediaError("Microphone disconnected or unavailable. Reconnect and click Retry Mic.");
-      } else if (event.error !== "no-speech") {
+      } else {
         setMediaError(`Speech recognition error: ${event.error}. Your text is preserved—click Retry Mic or Submit.`);
       }
     };
 
     recognition.onend = () => {
+      console.log("[Interview] Speech recognition stopped");
       recognitionActiveRef.current = false;
       setInterimText("");
-      if (!submittingRef.current && phaseRef.current === "live" && !speechQueueRef.current) {
-        setMicStatus("LISTENING");
+      // Auto-restart if still waiting for candidate or candidate paused during long answer
+      if (
+        !submittingRef.current &&
+        phaseRef.current === "live" &&
+        micActiveRef.current &&
+        !speechQueueRef.current
+      ) {
+        setTimeout(() => {
+          if (
+            !submittingRef.current &&
+            phaseRef.current === "live" &&
+            micActiveRef.current &&
+            !speechQueueRef.current &&
+            !recognitionActiveRef.current
+          ) {
+            startSpeechToText();
+          }
+        }, 200);
       }
     };
 
@@ -545,7 +580,7 @@ export default function InterviewPanel() {
 
     submittingRef.current = true;
     stopRecognition();
-    setMicStatus("PROCESSING");
+    setMicStatus("PROCESSING_ANSWER");
     setApiError("");
     setLoadingAI(true);
     setInterimText("");
@@ -561,6 +596,7 @@ export default function InterviewPanel() {
     const updatedHistory = [...activeHistory, { speaker: "Candidate", text: answer }];
 
     try {
+      setMicStatus("GENERATING_QUESTION");
       const data = await fetchInterviewWithTimeout({
         action: "next-question",
         role: config.role,
@@ -607,7 +643,7 @@ export default function InterviewPanel() {
         }
       }
 
-      setMicStatus("AI_RESPONDING");
+      setMicStatus("AI_SPEAKING");
       const nextHist = [
         ...updatedHistory,
         { speaker: "Interviewer", text: data.spokenResponse || data.nextQuestion },
@@ -620,7 +656,7 @@ export default function InterviewPanel() {
       transcriptRef.current = answer;
       setTextAnswer(answer);
       setApiError(err.message);
-      setMicStatus("Error");
+      setMicStatus("ERROR");
     } finally {
       setLoadingAI(false);
       submittingRef.current = false;
@@ -857,13 +893,17 @@ export default function InterviewPanel() {
               onClick={startSpeechToText}
               disabled={isSpeaking || loadingAI || !micActive}
               className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold ${
-                micStatus === "Listening"
+                micStatus === "LISTENING" || micStatus === "WAITING_FOR_CANDIDATE"
                   ? "border-cyan-400 bg-cyan-400/20 text-[#22D3EE]"
                   : "border-slate-700 bg-[#101F33] text-[#F8FAFC] disabled:opacity-50"
               }`}
             >
               <Mic className="h-4 w-4" />
-              {micStatus === "Listening" ? "Listening (en-IN)..." : "Speak Answer"}
+              {micStatus === "LISTENING"
+                ? "Listening (en-IN)..."
+                : micStatus === "WAITING_FOR_CANDIDATE"
+                ? "Mic Ready (Speak)"
+                : "Speak Answer"}
             </button>
 
             <input

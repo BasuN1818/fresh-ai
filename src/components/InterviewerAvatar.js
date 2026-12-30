@@ -1,6 +1,9 @@
 "use client";
 
-export default function InterviewerAvatar({ isSpeaking, micStatus = "LISTENING" }) {
+export default function InterviewerAvatar({ isSpeaking, micStatus = "WAITING_FOR_CANDIDATE" }) {
+  const isListeningState =
+    micStatus === "LISTENING" || micStatus === "WAITING_FOR_CANDIDATE";
+
   return (
     <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#07111F]">
       <div className="relative flex h-full w-full items-center justify-center bg-gradient-to-b from-[#0B1728] to-[#07111F]">
@@ -25,17 +28,19 @@ export default function InterviewerAvatar({ isSpeaking, micStatus = "LISTENING" 
           className={`h-2 w-2 rounded-full ${
             isSpeaking
               ? "animate-pulse bg-[#22D3EE]"
-              : micStatus === "LISTENING" || micStatus === "USER_SPEAKING"
+              : isListeningState
               ? "animate-pulse bg-emerald-400"
               : "bg-slate-500"
           }`}
         />
         {isSpeaking
           ? "AI Interviewer Speaking..."
-          : micStatus === "USER_SPEAKING"
-          ? "Listening (Speaking detected)..."
           : micStatus === "LISTENING"
-          ? "Listening..."
+          ? "Listening (Speaking detected)..."
+          : micStatus === "WAITING_FOR_CANDIDATE"
+          ? "Waiting for your answer..."
+          : micStatus === "PROCESSING_ANSWER" || micStatus === "GENERATING_QUESTION"
+          ? "Thinking..."
           : "AI Interviewer Ready"}
       </div>
     </div>

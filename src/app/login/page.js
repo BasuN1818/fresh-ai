@@ -1,7 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getRedirectResult, signInWithPopup, signInWithRedirect } from "firebase/auth";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+} from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import {
+  getFirebaseClientAuth,
+  googleProvider,
+  isFirebaseClientConfigured,
+} from "@/lib/firebaseClient";
+import { safeFetchJson } from "@/lib/safeFetchJson";
 
 export default function Login() {
   const router = useRouter();
@@ -10,20 +29,77 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [showForgot, setShowForgot] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+
+  async function completeGoogleBackendLogin(user) {
+    const idToken = await user.getIdToken();
+    await safeFetchJson("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken }),
+    });
+    router.push("/dashboard");
+    router.refresh();
+  }
+
+  useEffect(() => {
+    if (!isFirebaseClientConfigured()) return;
+    let active = true;
+    const auth = getFirebaseClientAuth();
+    getRedirectResult(auth)
+      .then(async (result) => {
+        if (active && result?.user) {
+          setGoogleLoading(true);
+          await completeGoogleBackendLogin(result.user);
+        }
+      })
+      .catch((err) => {
+        if (active && err?.code) {
+          setError(mapFirebaseAuthError(err));
+        }
+      })
+      .finally(() => {
+        if (active) setGoogleLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function mapFirebaseAuthError(err) {
+    const code = err?.code || "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      return "Google sign-in was cancelled.";
+    }
+    if (code === "auth/unauthorized-domain") {
+      return "This domain is not authorized in Firebase Console → Authentication → Settings → Authorized domains.";
+    }
+    if (code === "auth/network-request-failed") {
+      return "Network error during Google sign-in. Please check your connection.";
+    }
+    return err?.message || "Google sign-in failed. Please try again.";
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
-
     setError("");
-    setLoading(true);
+    setInfo("");
 
+    if (!email.trim() || !password) {
+      setError("Please enter both your email address and password.");
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim().toLowerCase(),
           password,
@@ -31,205 +107,272 @@ export default function Login() {
       });
 
       const data = await res.json();
-
       if (!res.ok) {
-        throw new Error(data.error || "Login failed");
+        throw new Error(data.error || "Login failed. Please check your credentials.");
       }
 
       router.push("/dashboard");
       router.refresh();
     } catch (err) {
-      setError(err.message || "Something went wrong");
+      setError(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
   }
 
+  async function handleGoogleSignIn() {
+    setError("");
+    setInfo("");
+
+    if (!isFirebaseClientConfigured()) {
+      setError(
+        "Firebase Web API key is missing. Add NEXT_PUBLIC_FIREBASE_API_KEY to .env.local from Firebase Console."
+      );
+      return;
+    }
+
+    setGoogleLoading(true);
+    try {
+      const auth = getFirebaseClientAuth();
+      const result = await signInWithPopup(auth, googleProvider);
+      await completeGoogleBackendLogin(result.user);
+    } catch (err) {
+      if (err?.code === "auth/popup-blocked") {
+        const auth = getFirebaseClientAuth();
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      setError(mapFirebaseAuthError(err));
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
+
+  function handleForgotSubmit(e) {
+    e.preventDefault();
+    if (!forgotEmail.trim()) {
+      setError("Please enter your email address for password reset.");
+      return;
+    }
+    setShowForgot(false);
+    setError("");
+    setInfo(
+      `Password reset via email (${forgotEmail.trim()}) will be activated with Firebase Authentication in the next phase.`
+    );
+    setForgotEmail("");
+  }
+
   return (
-    <main className="login-page relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 text-white sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center bg-[#07111F] px-4 py-12 text-[#F8FAFC] sm:px-6">
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
 
-      {/* Animated background */}
-      <div className="login-glow login-glow-one" />
-      <div className="login-glow login-glow-two" />
-      <div className="login-grid" />
-
-      <div className="login-layout relative z-10 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
-
-        {/* Branding section */}
-        <section className="login-intro hidden lg:block">
-          <div className="mb-8 flex items-center gap-4">
-            <div className="login-brand-icon flex h-16 w-16 items-center justify-center rounded-2xl text-3xl font-black">
-              F
-            </div>
-
-            <div>
-              <h1 className="text-3xl font-black tracking-tight">
-                Fresh <span className="text-cyan-300">AI</span>
-              </h1>
-              <p className="text-sm text-slate-400">
-                Your intelligent career companion
-              </p>
-            </div>
-          </div>
-
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-            AI-powered career platform
-          </div>
-
-          <h2 className="max-w-xl text-5xl font-black leading-tight tracking-tight xl:text-6xl">
-            Build your future.
-            <span className="login-gradient-text block">
-              Start with Fresh AI.
+      <div className="relative z-10 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-12">
+        {/* Left Branding */}
+        <section className="hidden space-y-6 lg:col-span-6 lg:block">
+          <BrandLogo href="/" size="lg" showTagline />
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
+            Welcome back to your{" "}
+            <span className="bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] bg-clip-text text-transparent">
+              AI Career Workspace
             </span>
-          </h2>
-
-          <p className="mt-6 max-w-lg text-lg leading-8 text-slate-400">
-            Prepare for interviews, create professional resumes and discover
-            opportunities with your personal AI career assistant.
+          </h1>
+          <p className="max-w-md text-base leading-relaxed text-[#94A3B8]">
+            Continue building your ATS-ready resume, practicing fresher interviews, and
+            exploring career opportunities.
           </p>
-
-          <div className="mt-10 grid max-w-lg grid-cols-3 gap-3">
+          <ul className="space-y-3 text-sm text-[#94A3B8]">
             {[
-              ["01", "Resume"],
-              ["02", "Jobs"],
-              ["03", "Interviews"],
-            ].map(([number, label]) => (
-              <div
-                key={number}
-                className="login-feature rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                <p className="text-xs font-bold text-cyan-300">{number}</p>
-                <p className="mt-2 text-sm font-semibold text-slate-200">
-                  {label}
-                </p>
-              </div>
+              "Personalized AI Career Chat with resume uploads",
+              "Step-by-step fresher resume builder",
+              "Structured HR & technical interview prep",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22D3EE]" />
+                <span>{item}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        {/* Login card */}
-        <section className="login-card mx-auto w-full max-w-md rounded-3xl p-6 sm:p-9">
-
-          <div className="mb-8 text-center lg:hidden">
-            <div className="login-brand-icon mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl text-3xl font-black">
-              F
+        {/* Right Form Card */}
+        <section className="lg:col-span-6">
+          <div className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6 shadow-2xl sm:p-8">
+            <div className="mb-6 lg:hidden">
+              <BrandLogo href="/" size="md" />
             </div>
-            <h1 className="text-3xl font-black">
-              Fresh <span className="text-cyan-300">AI</span>
-            </h1>
-            <p className="mt-2 text-sm text-slate-400">
-              Your intelligent career companion
+
+            <h2 className="text-2xl font-bold text-[#F8FAFC]">Sign in to FreshAI</h2>
+            <p className="mt-1.5 text-sm text-[#94A3B8]">
+              Enter your credentials to access your student dashboard.
             </p>
-          </div>
-
-          <div className="mb-8">
-            <div className="mb-4 inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-300">
-              ✦ Welcome back
-            </div>
-
-            <h2 className="text-3xl font-bold tracking-tight">
-              Sign in to your account
-            </h2>
-
-            <p className="mt-3 text-sm leading-6 text-slate-400">
-              Continue your career journey with Fresh AI.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit}>
-
-            <label className="mb-2 block text-sm font-semibold text-slate-300">
-              Email address
-            </label>
-
-            <div className="login-input-wrap mb-5 flex items-center gap-3 rounded-xl border border-slate-700/80 bg-slate-950/70 px-4">
-              <span className="text-lg text-cyan-300">✉</span>
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-slate-500"
-              />
-            </div>
-
-            <div className="mb-2 flex items-center justify-between">
-              <label className="text-sm font-semibold text-slate-300">
-                Password
-              </label>
-            </div>
-
-            <div className="login-input-wrap flex items-center gap-3 rounded-xl border border-slate-700/80 bg-slate-950/70 px-4">
-              <span className="text-lg text-cyan-300">♙</span>
-              <input
-                type={showPassword ? "text" : "password"}
-                required
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-slate-500"
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="shrink-0 text-xs font-semibold text-cyan-300 hover:text-white"
-              >
-                {showPassword ? "HIDE" : "SHOW"}
-              </button>
-            </div>
 
             {error && (
               <div
                 role="alert"
-                className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-300"
               >
-                {error}
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{error}</span>
               </div>
             )}
 
+            {info && (
+              <div
+                role="status"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-3.5 text-sm text-cyan-200"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+                <span>{info}</span>
+              </div>
+            )}
+
+            {/* Google Sign-In */}
             <button
-              type="submit"
-              disabled={loading}
-              className="login-submit mt-7 flex w-full items-center justify-center gap-3 rounded-xl py-4 font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-60"
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={googleLoading || loading}
+              className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-700 bg-[#101F33] px-4 py-3 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-cyan-400/50 hover:bg-[#152842] disabled:opacity-60"
             >
-              {loading ? (
-                <>
-                  <span className="login-spinner" />
-                  Signing in...
-                </>
+              {googleLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin text-[#22D3EE]" />
               ) : (
-                <>
-                  Sign in to Fresh AI
-                  <span className="text-lg">→</span>
-                </>
+                <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#EA4335"
+                    d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"
+                  />
+                </svg>
               )}
+              {googleLoading ? "Signing in with Google..." : "Continue with Google"}
             </button>
-          </form>
 
-          <div className="my-7 flex items-center gap-4">
-            <div className="h-px flex-1 bg-slate-700/70" />
-            <span className="text-xs text-slate-500">NEW TO FRESH AI?</span>
-            <div className="h-px flex-1 bg-slate-700/70" />
+            <div className="my-6 flex items-center gap-3">
+              <div className="h-px flex-1 bg-slate-800" />
+              <span className="text-xs uppercase tracking-wider text-[#94A3B8]">
+                or with email
+              </span>
+              <div className="h-px flex-1 bg-slate-800" />
+            </div>
+
+            {!showForgot ? (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label htmlFor="login-email" className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#94A3B8]" />
+                    <input
+                      id="login-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@college.edu"
+                      className="w-full rounded-xl border border-slate-700 bg-[#07111F] py-3 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder:text-slate-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label htmlFor="login-password" className="text-xs font-medium text-[#94A3B8]">
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowForgot(true);
+                        setError("");
+                      }}
+                      className="text-xs font-medium text-[#22D3EE] hover:underline"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#94A3B8]" />
+                    <input
+                      id="login-password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
+                      className="w-full rounded-xl border border-slate-700 bg-[#07111F] py-3 pl-10 pr-11 text-sm text-[#F8FAFC] placeholder:text-slate-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="absolute right-3 top-3 text-[#94A3B8] hover:text-[#F8FAFC]"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110 disabled:opacity-60"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Signing in...
+                    </>
+                  ) : (
+                    <>
+                      Sign In
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleForgotSubmit} className="space-y-4">
+                <div>
+                  <label htmlFor="forgot-email" className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+                    Enter your registered email
+                  </label>
+                  <input
+                    id="forgot-email"
+                    type="email"
+                    required
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    placeholder="you@college.edu"
+                    className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-slate-500"
+                  />
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgot(false)}
+                    className="flex-1 rounded-xl border border-slate-700 py-2.5 text-sm font-medium text-[#94A3B8] hover:text-white"
+                  >
+                    Back to Login
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 rounded-xl bg-[#22D3EE] py-2.5 text-sm font-semibold text-[#07111F]"
+                  >
+                    Request Reset
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <p className="mt-6 text-center text-sm text-[#94A3B8]">
+              New to FreshAI?{" "}
+              <Link href="/register" className="font-semibold text-[#22D3EE] hover:underline">
+                Create an account
+              </Link>
+            </p>
           </div>
-
-          <p className="text-center text-sm text-slate-400">
-            Don't have an account?{" "}
-            <a
-              href="/register"
-              className="font-bold text-cyan-300 transition hover:text-white"
-            >
-              Create account →
-            </a>
-          </p>
-
-          <p className="mt-8 text-center text-xs text-slate-500">
-            © 2026 Fresh AI · Your career starts here.
-          </p>
         </section>
       </div>
     </main>

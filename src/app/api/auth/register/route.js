@@ -1,28 +1,28 @@
-
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import clientPromise from "@/lib/db";
+import { FieldValue } from "firebase-admin/firestore";
+import db from "@/lib/db";
 import { createSession } from "@/lib/auth";
 
 export async function POST(request) {
   try {
     const { name, email, password } = await request.json();
 
-    if (!name || !email || !password || password.length < 8) {
+    if (!name || !email || !password || password.length < 6) {
       return NextResponse.json(
-        { error: "Enter your details and a password of at least 8 characters." },
+        { error: "Enter your details and a password of at least 6 characters." },
         { status: 400 }
       );
     }
 
-    const client = await clientPromise;
-    const db = client.db("freshai");
+    const cleanEmail = email.toLowerCase().trim();
+    const existing = await db
+      .collection("users")
+      .where("email", "==", cleanEmail)
+      .limit(1)
+      .get();
 
-    const existing = await db.collection("users").findOne({
-      email: email.toLowerCase().trim(),
-    });
-
-    if (existing) {
+    if (!existing.empty) {
       return NextResponse.json(
         { error: "This email is already registered." },
         { status: 409 }
@@ -30,20 +30,16 @@ export async function POST(request) {
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
+    const userId = crypto.randomUUID();
 
-    const user = {
+    await db.collection("users").doc(userId).set({
       name: name.trim(),
-      email: email.toLowerCase().trim(),
+      email: cleanEmail,
       password: hashedPassword,
-      createdAt: new Date(),
-    };
-
-    const result = await db.collection("users").insertOne(user);
-
-    await createSession({
-      _id: result.insertedId,
-      email: user.email,
+      createdAt: FieldValue.serverTimestamp(),
     });
+
+    await createSession({ _id: userId, email: cleanEmail });
 
     return NextResponse.json({ message: "Registration successful!" });
   } catch (error) {

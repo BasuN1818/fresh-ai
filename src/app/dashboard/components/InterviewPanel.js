@@ -1,374 +1,1005 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AlertCircle,
+  Camera,
+  CameraOff,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Mic,
+  MicOff,
+  PhoneOff,
+  Play,
+  RotateCcw,
+  Send,
+  ShieldCheck,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import InterviewerAvatar from "@/components/InterviewerAvatar";
+import { safeFetchJson } from "@/lib/safeFetchJson";
 
-const questions = [
-  {
-    category: "HR",
-    difficulty: "Easy",
-    question: "Tell me about yourself.",
-    answer: "Introduce your education, relevant skills, projects, strengths and career goals. Keep your answer clear and focused."
-  },
-  {
-    category: "HR",
-    difficulty: "Easy",
-    question: "Why should we hire you?",
-    answer: "Explain your skills, willingness to learn, problem-solving ability and how you can contribute to the company."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "What are your biggest strengths and weaknesses?",
-    answer: "Mention strengths supported by examples. For a weakness, explain what you are doing to improve it."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "Where do you see yourself in five years?",
-    answer: "Discuss realistic professional growth, stronger skills, increased responsibility and the value you want to bring."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "How do you handle pressure and deadlines?",
-    answer: "Explain how you prioritize tasks, divide work into smaller steps and communicate when you need help."
-  },
-  {
-    category: "HR",
-    difficulty: "Easy",
-    question: "Why do you want to work for our company?",
-    answer: "Research the company and connect its work, culture or products with your interests and career goals."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "Describe a challenge you faced and how you solved it.",
-    answer: "Use the STAR method: Situation, Task, Action and Result. Explain your personal contribution."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "Are you comfortable working in a team?",
-    answer: "Give an example of teamwork, explaining how you communicated, shared responsibilities and handled differences."
-  },
-  {
-    category: "HR",
-    difficulty: "Easy",
-    question: "What motivates you to learn new skills?",
-    answer: "Discuss curiosity, career growth, solving problems and keeping up with changes in your field."
-  },
-  {
-    category: "HR",
-    difficulty: "Medium",
-    question: "How would you respond to constructive criticism?",
-    answer: "Listen carefully, ask questions if needed, identify improvements and apply the feedback."
-  },
-  {
-    category: "Technical",
-    difficulty: "Easy",
-    question: "What is the difference between let, const and var in JavaScript?",
-    answer: "var is function-scoped, while let and const are block-scoped. let can be reassigned; const cannot be reassigned."
-  },
-  {
-    category: "Technical",
-    difficulty: "Easy",
-    question: "What is Object-Oriented Programming?",
-    answer: "OOP organizes software around objects and classes. Its main concepts include encapsulation, inheritance, polymorphism and abstraction."
-  },
-  {
-    category: "Technical",
-    difficulty: "Medium",
-    question: "What is the difference between SQL and NoSQL databases?",
-    answer: "SQL databases generally use structured relational tables and schemas. NoSQL databases support different data models such as documents and key-value structures."
-  },
-  {
-    category: "Technical",
-    difficulty: "Medium",
-    question: "Explain the difference between frontend and backend development.",
-    answer: "Frontend handles the user interface and browser interactions. Backend handles server logic, databases, authentication and APIs."
-  },
-  {
-    category: "Technical",
-    difficulty: "Easy",
-    question: "What is an API?",
-    answer: "An API is an interface that allows software systems to communicate and exchange information."
-  },
-  {
-    category: "Technical",
-    difficulty: "Medium",
-    question: "What is the difference between == and === in JavaScript?",
-    answer: "Double equals allows type conversion before comparison. Triple equals checks both value and type without that conversion."
-  },
-  {
-    category: "Technical",
-    difficulty: "Medium",
-    question: "What is the purpose of Git and GitHub?",
-    answer: "Git tracks code changes and supports version control. GitHub hosts Git repositories and supports collaboration."
-  },
-  {
-    category: "Technical",
-    difficulty: "Medium",
-    question: "What is the difference between GET and POST requests?",
-    answer: "GET is generally used to retrieve data. POST is generally used to submit data or create resources."
-  },
-  {
-    category: "Technical",
-    difficulty: "Hard",
-    question: "Explain how authentication and authorization differ.",
-    answer: "Authentication verifies who a user is. Authorization determines what that authenticated user is allowed to access."
-  },
-  {
-    category: "Technical",
-    difficulty: "Hard",
-    question: "What is the purpose of indexing in a database?",
-    answer: "Indexes help databases locate records more efficiently. They can improve read performance but require storage and maintenance."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Easy",
-    question: "A product costs ₹800 and has a 10% discount. What is its final price?",
-    answer: "10% of ₹800 is ₹80. Final price = ₹800 − ₹80 = ₹720."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Easy",
-    question: "A car travels 120 km in 2 hours. What is its average speed?",
-    answer: "Average speed = Distance ÷ Time = 120 ÷ 2 = 60 km/h."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Medium",
-    question: "What is the average of 10, 20, 30, 40 and 50?",
-    answer: "Add all values: 150. Divide by 5. Average = 30."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Medium",
-    question: "If 5 workers complete a task in 10 days, how many worker-days are required?",
-    answer: "Total work = 5 × 10 = 50 worker-days, assuming equal productivity."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Medium",
-    question: "A number increases from 200 to 250. What is the percentage increase?",
-    answer: "Increase = 50. Percentage increase = (50 ÷ 200) × 100 = 25%."
-  },
-  {
-    category: "Aptitude",
-    difficulty: "Hard",
-    question: "A train travels 180 km at 60 km/h. How long does the journey take?",
-    answer: "Time = Distance ÷ Speed = 180 ÷ 60 = 3 hours."
-  },
-  {
-    category: "Communication",
-    difficulty: "Easy",
-    question: "How would you introduce yourself in a professional meeting?",
-    answer: "Mention your name, educational background, current role or goal, relevant skills and the reason you are attending."
-  },
-  {
-    category: "Communication",
-    difficulty: "Medium",
-    question: "How would you explain a technical concept to a non-technical person?",
-    answer: "Use simple language, familiar examples and avoid unnecessary technical terms. Check whether the person understands."
-  },
-  {
-    category: "Communication",
-    difficulty: "Medium",
-    question: "How would you handle a disagreement with a colleague?",
-    answer: "Listen to their perspective, explain your reasoning respectfully, focus on shared goals and work toward a practical solution."
-  },
-  {
-    category: "Communication",
-    difficulty: "Medium",
-    question: "What would you do if you did not understand an interview question?",
-    answer: "Politely ask the interviewer to repeat or clarify the question. Take a moment to understand it before responding."
-  }
+const ROUNDS = [
+  "HR Introduction",
+  "Technical Knowledge",
+  "Problem Solving",
+  "Project Discussion",
+  "Final HR",
 ];
-
-const categories = [
-  "All",
-  "HR",
-  "Technical",
-  "Aptitude",
-  "Communication"
-];
-
-function shuffle(items) {
-  const result = [...items];
-
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-
-  return result;
-}
 
 export default function InterviewPanel() {
-  const [category, setCategory] = useState("All");
-  const [sessionQuestions, setSessionQuestions] = useState(questions);
-  const [index, setIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
-  const [sessionNumber, setSessionNumber] = useState(1);
+  const [phase, setPhase] = useState("setup"); // setup | live | report
+  const [config, setConfig] = useState({
+    role: "Junior Software Developer",
+    difficulty: "Medium",
+    interviewType: "Mixed",
+  });
 
-  const current = sessionQuestions[index];
-  const completed = index >= sessionQuestions.length;
-  const progress = sessionQuestions.length
-    ? Math.round((Math.min(index + 1, sessionQuestions.length) / sessionQuestions.length) * 100)
-    : 0;
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const audioCtxRef = useRef(null);
+  const vadIntervalRef = useRef(null);
+  const recognitionRef = useRef(null);
+  const silenceTimerRef = useRef(null);
+  const speechQueueRef = useRef(false);
+  const submittingRef = useRef(false);
+  const transcriptRef = useRef("");
+  const phaseRef = useRef("setup");
+  const micActiveRef = useRef(false);
+  const historyRef = useRef([]);
+  const currentQuestionRef = useRef("");
+  const roundIndexRef = useRef(0);
+  const attemptCountRef = useRef(1);
+  const hintsGivenRef = useRef(0);
 
-  function startSession(nextCategory = category) {
-    const filtered = nextCategory === "All"
-      ? questions
-      : questions.filter(item => item.category === nextCategory);
+  const [micActive, setMicActive] = useState(false);
+  const [camActive, setCamActive] = useState(false);
+  const [micStatus, setMicStatus] = useState("LISTENING"); // AI_SPEAKING | LISTENING | USER_SPEAKING | WAITING_FOR_FINAL_TRANSCRIPT | PROCESSING | AI_RESPONDING
+  const [mediaError, setMediaError] = useState("");
+  const [apiError, setApiError] = useState("");
+  const [connectionStatus, setConnectionStatus] = useState("Disconnected");
 
-    setCategory(nextCategory);
-    setSessionQuestions(shuffle(filtered));
-    setIndex(0);
-    setShowAnswer(false);
-    setSessionNumber(previous => previous + 1);
+  const [roundIndex, setRoundIndex] = useState(0);
+  const [attemptCount, setAttemptCount] = useState(1);
+  const [hintsGiven, setHintsGiven] = useState(0);
+  const [lastEvaluation, setLastEvaluation] = useState("");
+  const [currentQuestion, setCurrentQuestion] = useState("");
+  const [lastFeedback, setLastFeedback] = useState("");
+  const [history, setHistory] = useState([]);
+  const [textAnswer, setTextAnswer] = useState("");
+  const [interimText, setInterimText] = useState("");
+  const [loadingAI, setLoadingAI] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speechPulse, setSpeechPulse] = useState(0);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [report, setReport] = useState(null);
+  const [tabSwitches, setTabSwitches] = useState(0);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+
+  useEffect(() => {
+    micActiveRef.current = micActive;
+  }, [micActive]);
+
+  useEffect(() => {
+    if (phase !== "live") return;
+    const interval = setInterval(() => {
+      setElapsedSeconds((s) => s + 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "live") return;
+    function onVisChange() {
+      if (document.hidden) setTabSwitches((c) => c + 1);
+    }
+    document.addEventListener("visibilitychange", onVisChange);
+    return () => document.removeEventListener("visibilitychange", onVisChange);
+  }, [phase]);
+
+  useEffect(() => {
+    return () => {
+      stopAllMedia();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function stopRecognition() {
+    if (silenceTimerRef.current) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.onend = null;
+        recognitionRef.current.stop();
+      } catch {
+        // ignore
+      }
+      recognitionRef.current = null;
+    }
   }
 
-  function nextQuestion() {
-    setIndex(previous => previous + 1);
-    setShowAnswer(false);
+  function stopSpeech() {
+    speechQueueRef.current = false;
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
   }
+
+  function stopAllMedia() {
+    stopSpeech();
+    stopRecognition();
+    if (vadIntervalRef.current) {
+      clearInterval(vadIntervalRef.current);
+      vadIntervalRef.current = null;
+    }
+    if (audioCtxRef.current) {
+      try {
+        audioCtxRef.current.close();
+      } catch {
+        // ignore
+      }
+      audioCtxRef.current = null;
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    setMicActive(false);
+    setCamActive(false);
+    setMicStatus("LISTENING");
+  }
+
+  function speakText(text, autoListenAfter = true) {
+    if (typeof window === "undefined" || !window.speechSynthesis || !text) return;
+    stopRecognition();
+    stopSpeech();
+
+    const sentences = text
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (sentences.length === 0) return;
+
+    console.log("[Interview] Speech synthesis started:", text);
+    speechQueueRef.current = true;
+    setIsSpeaking(true);
+    setMicStatus("AI_SPEAKING");
+
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice =
+      voices.find((v) => v.lang === "en-IN") ||
+      voices.find((v) => v.lang.startsWith("en-")) ||
+      null;
+
+    let idx = 0;
+
+    function finishSpeaking() {
+      speechQueueRef.current = false;
+      setIsSpeaking(false);
+      setMicStatus("Idle");
+      if (autoListenAfter && phaseRef.current === "live" && micActiveRef.current) {
+        setTimeout(() => startSpeechToText(), 150);
+      }
+    }
+
+    function speakNext() {
+      if (!speechQueueRef.current || idx >= sentences.length) {
+        finishSpeaking();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(sentences[idx]);
+      if (preferredVoice) utterance.voice = preferredVoice;
+      utterance.lang = preferredVoice?.lang || "en-IN";
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+
+      utterance.onboundary = () => setSpeechPulse((p) => p + 1);
+      utterance.onend = () => {
+        idx += 1;
+        if (speechQueueRef.current && idx < sentences.length) {
+          setTimeout(speakNext, 80);
+        } else {
+          finishSpeaking();
+        }
+      };
+      utterance.onerror = () => {
+        finishSpeaking();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    speakNext();
+  }
+
+  async function fetchInterviewWithTimeout(payload) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    try {
+      console.log("[Interview] Ollama request started:", payload.action);
+      const data = await safeFetchJson("/api/interview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      console.log("[Interview] AI response completed:", data);
+      return data;
+    } catch (err) {
+      if (err.name === "AbortError") {
+        throw new Error("AI response timed out after 30s. Please retry.");
+      }
+      throw err;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function startInterview() {
+    setMediaError("");
+    setApiError("");
+    setConnectionStatus("Requesting permissions...");
+
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Camera/Microphone API is not supported in this browser.");
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+
+      streamRef.current = stream;
+
+      // Setup lightweight VAD barge-in detector so candidate can interrupt AI speech
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          source.connect(analyser);
+          audioCtxRef.current = ctx;
+
+          const dataArray = new Uint8Array(analyser.frequencyBinCount);
+          let consecutiveLoudFrames = 0;
+
+          vadIntervalRef.current = setInterval(() => {
+            if (!speechQueueRef.current || !micActiveRef.current) {
+              consecutiveLoudFrames = 0;
+              return;
+            }
+            analyser.getByteFrequencyData(dataArray);
+            let sum = 0;
+            for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+            const avg = sum / dataArray.length;
+
+            if (avg > 28) {
+              consecutiveLoudFrames += 1;
+              if (consecutiveLoudFrames >= 3) {
+                console.log("[Interview] Barge-in detected! Stopping AI speech.");
+                consecutiveLoudFrames = 0;
+                stopSpeech();
+                startSpeechToText();
+              }
+            } else {
+              consecutiveLoudFrames = 0;
+            }
+          }, 90);
+        }
+      } catch {
+        // VAD optional fallback
+      }
+      const videoTrack = stream.getVideoTracks()[0];
+      const audioTrack = stream.getAudioTracks()[0];
+
+      const camOk = Boolean(videoTrack && videoTrack.enabled && videoTrack.readyState === "live");
+      const micOk = Boolean(audioTrack && audioTrack.enabled && audioTrack.readyState === "live");
+
+      setCamActive(camOk);
+      setMicActive(micOk);
+      micActiveRef.current = micOk;
+
+      setPhase("live");
+      phaseRef.current = "live";
+      setElapsedSeconds(0);
+      setRoundIndex(0);
+      setHistory([]);
+      setTabSwitches(0);
+      setConnectionStatus("Connected");
+
+      setTimeout(() => {
+        if (videoRef.current && streamRef.current) {
+          videoRef.current.srcObject = streamRef.current;
+        }
+      }, 50);
+
+      setLoadingAI(true);
+      const data = await fetchInterviewWithTimeout({
+        action: "next-question",
+        role: config.role,
+        difficulty: config.difficulty,
+        interviewType: config.interviewType,
+        roundIndex: 0,
+        history: [],
+      });
+
+      setCurrentQuestion(data.nextQuestion);
+      currentQuestionRef.current = data.nextQuestion;
+      const initialHistory = [{ speaker: "Interviewer", text: data.nextQuestion }];
+      setHistory(initialHistory);
+      historyRef.current = initialHistory;
+      roundIndexRef.current = 0;
+      attemptCountRef.current = 1;
+      hintsGivenRef.current = 0;
+      speakText(data.nextQuestion, true);
+    } catch (err) {
+      stopAllMedia();
+      setPhase("setup");
+      phaseRef.current = "setup";
+      setConnectionStatus("Disconnected");
+      if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+        setMediaError(
+          "Camera and microphone permissions were denied. Please allow access in your browser settings and try again."
+        );
+      } else if (err.name === "NotFoundError") {
+        setMediaError("No camera or microphone device was found.");
+      } else {
+        setApiError(err.message || "Could not start interview.");
+      }
+    } finally {
+      setLoadingAI(false);
+    }
+  }
+
+  function toggleCamera() {
+    if (!streamRef.current) return;
+    const track = streamRef.current.getVideoTracks()[0];
+    if (track) {
+      track.enabled = !track.enabled;
+      setCamActive(track.enabled && track.readyState === "live");
+    }
+  }
+
+  function toggleMic() {
+    if (!streamRef.current) return;
+    const track = streamRef.current.getAudioTracks()[0];
+    if (track) {
+      track.enabled = !track.enabled;
+      const active = track.enabled && track.readyState === "live";
+      setMicActive(active);
+      micActiveRef.current = active;
+      if (!active) stopRecognition();
+    }
+  }
+
+  function startSpeechToText() {
+    if (
+      typeof window === "undefined" ||
+      phaseRef.current !== "live" ||
+      !micActiveRef.current ||
+      submittingRef.current
+    ) {
+      return;
+    }
+
+    setMediaError("");
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      setMicStatus("Error");
+      setMediaError(
+        "Speech recognition is not supported in this browser. Please type your answer below."
+      );
+      return;
+    }
+
+    stopRecognition();
+    transcriptRef.current = "";
+    setTextAnswer("");
+    setInterimText("");
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    let finalPart = "";
+
+    recognition.onstart = () => {
+      console.log("[Interview] Recognition started");
+      setMicStatus("LISTENING");
+    };
+
+    recognition.onresult = (event) => {
+      let interim = "";
+      let gotFinal = false;
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const piece = event.results[i][0]?.transcript || "";
+        if (event.results[i].isFinal) {
+          finalPart = `${finalPart} ${piece}`.trim();
+          gotFinal = true;
+          console.log("[Interview] Final transcript:", finalPart);
+        } else {
+          interim += piece;
+          console.log("[Interview] Interim transcript:", interim);
+        }
+      }
+
+      transcriptRef.current = finalPart;
+      setTextAnswer(finalPart);
+      setInterimText(interim);
+
+      // Never submit on interim results; clear any pending timer while user is speaking
+      if (silenceTimerRef.current) {
+        clearTimeout(silenceTimerRef.current);
+        silenceTimerRef.current = null;
+      }
+
+      if (interim.trim()) {
+        setMicStatus("USER_SPEAKING");
+        return;
+      }
+
+      if (gotFinal && finalPart.trim()) {
+        setMicStatus("WAITING_FOR_FINAL_TRANSCRIPT");
+        silenceTimerRef.current = setTimeout(() => {
+          const answerToSend = transcriptRef.current.trim();
+          if (answerToSend && !submittingRef.current) {
+            console.log("[Interview] User finished speaking (1400ms silence)");
+            stopRecognition();
+            submitAnswer(null, answerToSend);
+          }
+        }, 1400);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      if (event.error === "aborted") return;
+      setMicStatus("Error");
+      if (event.error === "not-allowed") {
+        setMediaError("Microphone permission denied.");
+      } else if (event.error !== "no-speech") {
+        setMediaError(`Speech recognition error: ${event.error}. You can retry or type your answer.`);
+      }
+    };
+
+    recognition.onend = () => {
+      setInterimText("");
+      const pending = transcriptRef.current.trim();
+      if (pending && !submittingRef.current && phaseRef.current === "live") {
+        console.log("[Interview] Recognition ended with pending transcript, submitting");
+        submitAnswer(null, pending);
+      } else if (!submittingRef.current && phaseRef.current === "live") {
+        setMicStatus("Idle");
+      }
+    };
+
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+    } catch {
+      // ignore if already started
+    }
+  }
+
+  async function submitAnswer(e, overrideAnswer) {
+    if (e) e.preventDefault();
+    const answer = (overrideAnswer ?? textAnswer).trim();
+    if (!answer || loadingAI || submittingRef.current) return;
+
+    submittingRef.current = true;
+    stopRecognition();
+    transcriptRef.current = "";
+    setMicStatus("PROCESSING");
+    setApiError("");
+    setLoadingAI(true);
+    setInterimText("");
+
+    console.log("[Interview] Answer submitted:", answer);
+
+    const activeHistory = historyRef.current;
+    const activeQuestion = currentQuestionRef.current;
+    const activeRound = roundIndexRef.current;
+    const activeAttempt = attemptCountRef.current;
+    const activeHints = hintsGivenRef.current;
+
+    const updatedHistory = [...activeHistory, { speaker: "Candidate", text: answer }];
+    setHistory(updatedHistory);
+    historyRef.current = updatedHistory;
+    setTextAnswer("");
+
+    try {
+      const data = await fetchInterviewWithTimeout({
+        action: "next-question",
+        role: config.role,
+        difficulty: config.difficulty,
+        interviewType: config.interviewType,
+        roundIndex: activeRound,
+        currentQuestion: activeQuestion,
+        attemptCount: activeAttempt,
+        hintsGiven: activeHints,
+        history: updatedHistory,
+        candidateAnswer: answer,
+      });
+
+      const isRepeatOrThink = data.intent === "repeat" || data.intent === "think";
+      const isRetry = data.nextAction === "retry_same_question";
+      const nextRound = isRetry ? activeRound : Math.min(activeRound + 1, ROUNDS.length - 1);
+
+      if (!isRepeatOrThink) {
+        setLastEvaluation(data.evaluation && data.evaluation !== "N/A" ? data.evaluation : "");
+        setLastFeedback(data.feedback || "");
+        setRoundIndex(nextRound);
+        roundIndexRef.current = nextRound;
+        setCurrentQuestion(data.nextQuestion);
+        currentQuestionRef.current = data.nextQuestion;
+
+        if (isRetry) {
+          if (data.intent === "answer") {
+            attemptCountRef.current = activeAttempt + 1;
+            setAttemptCount(activeAttempt + 1);
+          }
+          if (data.hint) {
+            hintsGivenRef.current = activeHints + 1;
+            setHintsGiven(activeHints + 1);
+          }
+        } else {
+          attemptCountRef.current = 1;
+          hintsGivenRef.current = 0;
+          setAttemptCount(1);
+          setHintsGiven(0);
+        }
+      }
+
+      setMicStatus("AI_RESPONDING");
+      const nextHist = [
+        ...updatedHistory,
+        { speaker: "Interviewer", text: data.spokenResponse || data.nextQuestion },
+      ];
+      setHistory(nextHist);
+      historyRef.current = nextHist;
+      speakText(data.spokenResponse || data.nextQuestion, true);
+    } catch (err) {
+      setApiError(err.message);
+      setMicStatus("Error");
+    } finally {
+      setLoadingAI(false);
+      submittingRef.current = false;
+    }
+  }
+
+  async function endInterview() {
+    stopAllMedia();
+    setLoadingAI(true);
+    setApiError("");
+    setPhase("report");
+    phaseRef.current = "report";
+    setConnectionStatus("Completed");
+
+    try {
+      const data = await fetchInterviewWithTimeout({
+        action: "generate-report",
+        role: config.role,
+        difficulty: config.difficulty,
+        interviewType: config.interviewType,
+        history,
+      });
+      setReport(data.report);
+    } catch (err) {
+      setApiError(err.message);
+    } finally {
+      setLoadingAI(false);
+    }
+  }
+
+  const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+  const secs = String(elapsedSeconds % 60).padStart(2, "0");
 
   return (
-    <div className="p-6 md:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Interview Preparation</h1>
-          <p className="mt-2 text-slate-400">
-            Practice different questions and improve your interview confidence.
-          </p>
-        </div>
-
-        <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">
-          {questions.length}+ Practice Questions
-        </span>
-      </div>
-
-      <div className="mt-7 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <p className="text-sm text-slate-400">Question Bank</p>
-          <p className="mt-2 text-2xl font-bold text-cyan-400">{questions.length}</p>
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <p className="text-sm text-slate-400">Current Session</p>
-          <p className="mt-2 text-2xl font-bold text-cyan-400">#{sessionNumber}</p>
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <p className="text-sm text-slate-400">Questions in Session</p>
-          <p className="mt-2 text-2xl font-bold text-cyan-400">
-            {sessionQuestions.length}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-7 rounded-2xl border border-slate-800 bg-slate-900 p-5 md:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold">Choose Your Practice Category</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Selecting a category starts a fresh session.
-            </p>
+    <div className="space-y-6">
+      {(mediaError || apiError) && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-300"
+        >
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{mediaError || apiError}</span>
           </div>
-
-          <select
-            value={category}
-            onChange={e => startSession(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400"
-          >
-            {categories.map(item => (
-              <option key={item} value={item}>{item} Questions</option>
-            ))}
-          </select>
-        </div>
-
-        {!completed ? (
-          <>
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-              <span className="rounded-lg bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-400">
-                {current.category}
-              </span>
-              <span className={`rounded-lg px-3 py-2 text-sm font-semibold ${
-                current.difficulty === "Easy"
-                  ? "bg-green-500/10 text-green-400"
-                  : current.difficulty === "Medium"
-                  ? "bg-yellow-500/10 text-yellow-400"
-                  : "bg-red-500/10 text-red-400"
-              }`}>
-                {current.difficulty}
-              </span>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between text-sm text-slate-400">
-              <span>Question {index + 1} of {sessionQuestions.length}</span>
-              <span>{progress}%</span>
-            </div>
-
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-800">
-              <div
-                className="h-full rounded-full bg-cyan-400 transition-all"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-
-            <h2 className="mt-8 text-2xl font-bold leading-relaxed md:text-3xl">
-              {current.question}
-            </h2>
-
-            {showAnswer && (
-              <div className="mt-7 rounded-xl border border-cyan-500/20 bg-slate-800 p-5">
-                <h3 className="font-bold text-cyan-400">Suggested Answer / Explanation</h3>
-                <p className="mt-3 leading-7 text-slate-200">{current.answer}</p>
-              </div>
-            )}
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setShowAnswer(previous => !previous)}
-                className="rounded-xl bg-cyan-500 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-400"
-              >
-                {showAnswer ? "Hide Answer" : "Show Suggested Answer"}
-              </button>
-
-              <button
-                type="button"
-                onClick={nextQuestion}
-                className="rounded-xl border border-slate-600 px-5 py-3 font-semibold text-white hover:border-cyan-400"
-              >
-                Next Question →
-              </button>
-            </div>
-          </>
-        ) : (
-          <div className="py-12 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 text-3xl text-green-400">
-              ✓
-            </div>
-            <h2 className="mt-5 text-2xl font-bold">Session Completed!</h2>
-            <p className="mt-3 text-slate-400">
-              You completed all {sessionQuestions.length} questions in this session.
-              No questions were repeated.
-            </p>
+          {phase === "live" && (
             <button
               type="button"
-              onClick={() => startSession()}
-              className="mt-7 rounded-xl bg-cyan-500 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-400"
+              onClick={() => {
+                setMediaError("");
+                setApiError("");
+                startSpeechToText();
+              }}
+              className="shrink-0 rounded-lg border border-red-400/40 px-3 py-1 font-semibold text-red-200 hover:bg-red-500/20"
             >
-              Start New Interview Session →
+              Retry Mic
+            </button>
+          )}
+        </div>
+      )}
+
+      {phase === "setup" && (
+        <section className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
+          <h2 className="text-lg font-bold text-[#F8FAFC]">Configure Live AI Interview</h2>
+          <p className="mt-1 text-xs text-[#94A3B8]">
+            Select your target role, difficulty, and interview type. Camera and microphone
+            permissions will be requested when you click Start Interview.
+          </p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <div>
+              <label className="mb-1 block text-xs text-[#94A3B8]">Job Role</label>
+              <input
+                value={config.role}
+                onChange={(e) => setConfig({ ...config, role: e.target.value })}
+                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-[#94A3B8]">Difficulty</label>
+              <select
+                value={config.difficulty}
+                onChange={(e) => setConfig({ ...config, difficulty: e.target.value })}
+                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+              >
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-[#94A3B8]">Interview Type</label>
+              <select
+                value={config.interviewType}
+                onChange={(e) => setConfig({ ...config, interviewType: e.target.value })}
+                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+              >
+                <option>HR</option>
+                <option>Technical</option>
+                <option>Behavioral</option>
+                <option>Mixed</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-[#101F33] p-4">
+            <div className="text-xs text-[#94A3B8]">
+              <p className="font-semibold text-[#F8FAFC]">
+                Camera &amp; Microphone Required
+              </p>
+              <p className="mt-0.5">
+                Your webcam stream stays in your browser. Speech (en-IN) is converted to
+                text for AI evaluation.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={startInterview}
+              disabled={loadingAI}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-6 py-3 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20"
+            >
+              <Play className="h-4 w-4" />
+              Start Interview
             </button>
           </div>
-        )}
-      </div>
+        </section>
+      )}
 
-      <p className="mt-5 text-sm text-slate-500">
-        Your question order is shuffled for each new session. Questions can appear
-        again in a different session, as requested in your session-based preference.
-      </p>
+      {phase === "live" && (
+        <div className="rounded-2xl border border-slate-800 bg-[#0B1728] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span className="text-xs font-semibold text-[#22D3EE]">
+                ROUND {roundIndex + 1} OF {ROUNDS.length} • {ROUNDS[roundIndex]}
+              </span>
+              <h3 className="text-base font-bold text-[#F8FAFC]">{config.role}</h3>
+            </div>
+
+            <div className="flex items-center gap-3 text-xs">
+              <span className="rounded-full border border-slate-700 bg-[#101F33] px-3 py-1 text-[#22D3EE]">
+                Mic: {micStatus}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                {connectionStatus}
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-[#F8FAFC]">
+                <Clock className="h-3.5 w-3.5 text-[#22D3EE]" />
+                {mins}:{secs}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <InterviewerAvatar
+              isSpeaking={isSpeaking}
+              speechPulse={speechPulse}
+              micStatus={micStatus}
+            />
+
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-800 bg-[#07111F]">
+              <video
+                ref={videoRef}
+                autoPlay
+                muted
+                playsInline
+                className={`h-full w-full object-cover ${
+                  camActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              {!camActive && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-xs text-[#94A3B8]">
+                  <CameraOff className="h-8 w-8 text-slate-600" />
+                  <p className="mt-2">Camera is off</p>
+                </div>
+              )}
+              <div className="absolute bottom-3 left-3 rounded-full border border-slate-700 bg-[#0B1728]/90 px-3 py-1 text-[11px] font-medium text-[#94A3B8]">
+                Candidate ({camActive ? "Camera On" : "Camera Off"})
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-2 rounded-xl border border-slate-800 bg-[#101F33] p-4">
+            {lastFeedback && (
+              <p className="text-xs text-emerald-300">
+                {lastEvaluation && (
+                  <span className="mr-2 rounded bg-cyan-400/15 px-2 py-0.5 font-semibold text-[#22D3EE]">
+                    {lastEvaluation}
+                  </span>
+                )}
+                <strong>Feedback:</strong> {lastFeedback}
+              </p>
+            )}
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-[#22D3EE]">CURRENT QUESTION</p>
+                <p className="mt-1 text-sm font-medium text-[#F8FAFC]">
+                  {loadingAI ? "Evaluating & preparing next question..." : currentQuestion}
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-1.5">
+                {isSpeaking ? (
+                  <button
+                    type="button"
+                    onClick={stopSpeech}
+                    className="rounded-lg border border-slate-700 bg-[#0B1728] p-2 text-amber-300 hover:text-amber-200"
+                    title="Stop AI voice"
+                  >
+                    <VolumeX className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => speakText(currentQuestion, false)}
+                    disabled={!currentQuestion}
+                    className="rounded-lg border border-slate-700 bg-[#0B1728] p-2 text-[#94A3B8] hover:text-[#22D3EE]"
+                    title="Replay AI question"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {interimText && (
+            <p className="mt-2 text-xs italic text-[#22D3EE]">
+              Capturing: &ldquo;{interimText}&rdquo;
+            </p>
+          )}
+
+          <form onSubmit={(e) => submitAnswer(e)} className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={startSpeechToText}
+              disabled={isSpeaking || loadingAI || !micActive}
+              className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+                micStatus === "Listening"
+                  ? "border-cyan-400 bg-cyan-400/20 text-[#22D3EE]"
+                  : "border-slate-700 bg-[#101F33] text-[#F8FAFC] disabled:opacity-50"
+              }`}
+            >
+              <Mic className="h-4 w-4" />
+              {micStatus === "Listening" ? "Listening (en-IN)..." : "Speak Answer"}
+            </button>
+
+            <input
+              type="text"
+              value={textAnswer}
+              onChange={(e) => setTextAnswer(e.target.value)}
+              placeholder="Your spoken or typed answer appears here..."
+              className="flex-1 rounded-xl border border-slate-700 bg-[#07111F] px-4 py-2.5 text-sm text-[#F8FAFC]"
+            />
+
+            <button
+              type="submit"
+              disabled={loadingAI || !textAnswer.trim()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-[#07111F] disabled:opacity-50"
+            >
+              {loadingAI ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
+              Submit
+            </button>
+          </form>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={toggleMic}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold ${
+                  micActive
+                    ? "border-cyan-400/40 bg-cyan-400/15 text-[#22D3EE]"
+                    : "border-slate-700 bg-[#101F33] text-[#94A3B8]"
+                }`}
+              >
+                {micActive ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
+                {micActive ? "Mic On" : "Mic Off"}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleCamera}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold ${
+                  camActive
+                    ? "border-cyan-400/40 bg-cyan-400/15 text-[#22D3EE]"
+                    : "border-slate-700 bg-[#101F33] text-[#94A3B8]"
+                }`}
+              >
+                {camActive ? (
+                  <Camera className="h-3.5 w-3.5" />
+                ) : (
+                  <CameraOff className="h-3.5 w-3.5" />
+                )}
+                {camActive ? "Camera On" : "Camera Off"}
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="text-[11px] text-[#94A3B8]">
+                Tab switches: {tabSwitches}
+              </span>
+              <button
+                type="button"
+                onClick={endInterview}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/20 px-4 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/30"
+              >
+                <PhoneOff className="h-3.5 w-3.5" />
+                End Interview
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {phase === "report" && (
+        <div className="space-y-6 rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <h2 className="text-xl font-bold text-[#F8FAFC]">
+                Interview Performance Report
+              </h2>
+              <p className="text-xs text-[#94A3B8]">
+                {config.role} • {config.difficulty} • {config.interviewType}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setReport(null);
+                setPhase("setup");
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[#22D3EE]" />
+              New Interview
+            </button>
+          </div>
+
+          {loadingAI ? (
+            <div className="flex items-center justify-center gap-2 py-12 text-sm text-[#94A3B8]">
+              <Loader2 className="h-5 w-5 animate-spin text-[#22D3EE]" />
+              Generating your detailed evaluation report...
+            </div>
+          ) : report ? (
+            <div className="space-y-6">
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {[
+                  ["Overall", report.overallScore],
+                  ["Communication", report.communicationSkills],
+                  ["Technical", report.technicalKnowledge],
+                  ["Relevance", report.answerRelevance],
+                  ["Problem Solving", report.problemSolving],
+                  ["Delivery", report.confidenceDelivery],
+                ].map(([label, score]) => (
+                  <div
+                    key={label}
+                    className="rounded-xl border border-slate-800 bg-[#101F33] p-4 text-center"
+                  >
+                    <p className="text-xs text-[#94A3B8]">{label}</p>
+                    <p className="mt-1 text-2xl font-bold text-[#22D3EE]">
+                      {score ?? "—"}/100
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-emerald-400">
+                    <CheckCircle2 className="h-4 w-4" />
+                    Strengths
+                  </h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F8FAFC]">
+                    {(report.strengths || []).map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                    <ShieldCheck className="h-4 w-4" />
+                    Areas to Improve
+                  </h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F8FAFC]">
+                    {(report.weaknesses || []).map((w, i) => (
+                      <li key={i}>{w}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                <h3 className="text-sm font-semibold text-[#22D3EE]">
+                  Recommended Topics to Study
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(report.recommendedTopics || []).map((t, i) => (
+                    <span
+                      key={i}
+                      className="rounded-lg bg-[#0B1728] px-3 py-1 text-xs text-[#F8FAFC]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-[#94A3B8]">
+              No report data available.
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

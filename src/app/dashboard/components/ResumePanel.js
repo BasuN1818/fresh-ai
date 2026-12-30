@@ -1,6 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Download,
+  FileSearch,
+  FileText,
+  Loader2,
+  Printer,
+  Sparkles,
+  Upload,
+} from "lucide-react";
+import { safeFetchJson } from "@/lib/safeFetchJson";
 
 const initialForm = {
   name: "",
@@ -9,240 +21,704 @@ const initialForm = {
   location: "",
   linkedin: "",
   github: "",
+  portfolio: "",
   role: "",
   summary: "",
   education: "",
   skills: "",
   projects: "",
   experience: "",
+  internships: "",
   certifications: "",
   achievements: "",
-  languages: ""
+  languages: "",
 };
 
-const fields = [
-  ["name", "Full name", "text"],
-  ["email", "Email address", "email"],
-  ["phone", "Phone number", "tel"],
-  ["location", "City, State", "text"],
-  ["linkedin", "LinkedIn profile URL", "url"],
-  ["github", "GitHub / Portfolio URL", "url"],
-  ["role", "Target job title", "text"]
-];
-
-const sections = [
-  ["summary", "Professional summary", "Write 3–4 lines about your education, strengths, career goals and relevant abilities."],
-  ["education", "Education", "Degree, college, university, graduation year, CGPA/percentage. Add each qualification on a new line."],
-  ["skills", "Technical and soft skills", "JavaScript, React, Python, communication, teamwork..."],
-  ["projects", "Projects", "Project name, technologies used, what you built and your contribution. One project per paragraph."],
-  ["experience", "Internships / Experience", "Company, role, duration and responsibilities. If you are a fresher, write 'Fresher – seeking my first opportunity'."],
-  ["certifications", "Certifications", "Certification name, issuing organization and year."],
-  ["achievements", "Achievements", "Awards, competitions, leadership, volunteering or academic achievements."],
-  ["languages", "Languages", "English, Kannada, Hindi..."]
+const steps = [
+  { id: "personal", label: "Personal & Links" },
+  { id: "summary", label: "Summary & Education" },
+  { id: "skills", label: "Skills & Projects" },
+  { id: "experience", label: "Experience & Extras" },
 ];
 
 export default function ResumePanel() {
-  const [form, setForm] = useState(initialForm);
+  const [mode, setMode] = useState("builder");
+  const [activeStep, setActiveStep] = useState(0);
   const [template, setTemplate] = useState("ats");
+  const [form, setForm] = useState(initialForm);
+  const [savedNotice, setSavedNotice] = useState("");
+
+  // ATS Analyzer state
+  const [atsFile, setAtsFile] = useState(null);
+  const [jobTitle, setJobTitle] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [targetRole, setTargetRole] = useState("Frontend Developer");
+  const [jobDesc, setJobDesc] = useState("");
+  const [atsLoading, setAtsLoading] = useState(false);
+  const [atsError, setAtsError] = useState("");
+  const [atsResult, setAtsResult] = useState(null);
+
+  async function handleRunAts() {
+    setAtsError("");
+    if (!atsFile) {
+      setAtsError("Please upload your resume (PDF, DOCX, DOC, or TXT).");
+      return;
+    }
+    if (!jobDesc.trim() && !jobTitle.trim() && !targetRole.trim()) {
+      setAtsError("Please provide a job description or job title to compare against.");
+      return;
+    }
+
+    setAtsLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("resume", atsFile);
+      formData.append("jobDescription", jobDesc.trim());
+      formData.append("jobTitle", jobTitle.trim());
+      formData.append("companyName", companyName.trim());
+      formData.append("targetRole", targetRole.trim());
+
+      const data = await safeFetchJson("/api/ats", {
+        method: "POST",
+        body: formData,
+      });
+      setAtsResult(data.analysis);
+    } catch (err) {
+      setAtsError(err.message || "ATS analysis failed.");
+    } finally {
+      setAtsLoading(false);
+    }
+  }
+
+  function handleExportAts() {
+    if (!atsResult) return;
+    const blob = new Blob([JSON.stringify(atsResult, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "freshai-ats-analysis.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   function update(e) {
-    setForm(previous => ({
-      ...previous,
-      [e.target.name]: e.target.value
-    }));
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setSavedNotice("");
+  }
+
+  function handleSaveDraft() {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("freshai_resume_draft", JSON.stringify(form));
+    }
+    setSavedNotice("Draft saved locally in your browser.");
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400";
+    "w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500";
 
   const previewSections = [
     ["PROFESSIONAL SUMMARY", form.summary],
     ["EDUCATION", form.education],
     ["SKILLS", form.skills],
     ["PROJECTS", form.projects],
-    ["INTERNSHIPS & EXPERIENCE", form.experience],
+    ["EXPERIENCE", form.experience],
+    ["INTERNSHIPS", form.internships],
     ["CERTIFICATIONS", form.certifications],
     ["ACHIEVEMENTS", form.achievements],
-    ["LANGUAGES", form.languages]
-  ];
+    ["LANGUAGES", form.languages],
+  ].filter(([, val]) => val && val.trim().length > 0);
 
   return (
-    <div className="p-6 md:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Professional Resume Builder</h1>
-          <p className="mt-2 text-slate-400">
-            Build a polished resume that presents your skills and experience professionally.
-          </p>
+    <div className="space-y-6">
+      {/* Mode Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-4">
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setMode("builder")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              mode === "builder"
+                ? "bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] text-[#07111F]"
+                : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+            }`}
+          >
+            <FileText className="h-4 w-4" />
+            Resume Builder
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("ats")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              mode === "ats"
+                ? "bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] text-[#07111F]"
+                : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+            }`}
+          >
+            <FileSearch className="h-4 w-4" />
+            ATS Resume Analyzer
+          </button>
         </div>
-        <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">
-          Live Preview
-        </span>
-      </div>
 
-      <div className="mt-7 flex flex-wrap items-center gap-3">
-        <span className="text-sm text-slate-400">Resume design:</span>
-        <button
-          type="button"
-          onClick={() => setTemplate("ats")}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-            template === "ats"
-              ? "bg-cyan-500 text-slate-950"
-              : "border border-slate-700 text-slate-300"
-          }`}
-        >
-          ATS Professional
-        </button>
-        <button
-          type="button"
-          onClick={() => setTemplate("modern")}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-            template === "modern"
-              ? "bg-cyan-500 text-slate-950"
-              : "border border-slate-700 text-slate-300"
-          }`}
-        >
-          Modern Creative
-        </button>
-      </div>
-
-      <div className="mt-7 grid items-start gap-7 2xl:grid-cols-2">
-        <form
-          onSubmit={e => e.preventDefault()}
-          className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900 p-5 md:p-7"
-        >
-          <div>
-            <h2 className="text-xl font-bold text-cyan-400">Personal Information</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Enter accurate contact information.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {fields.map(([name, label, type]) => (
-              <label key={name} className="block">
-                <span className="mb-2 block text-sm text-slate-300">{label}</span>
-                <input
-                  type={type}
-                  name={name}
-                  value={form[name]}
-                  onChange={update}
-                  placeholder={label}
-                  className={inputClass}
-                />
-              </label>
-            ))}
-          </div>
-
-          {sections.map(([name, label, placeholder]) => (
-            <label key={name} className="block">
-              <span className="mb-2 block font-semibold text-slate-200">{label}</span>
-              <textarea
-                name={name}
-                value={form[name]}
-                onChange={update}
-                rows={name === "summary" ? 4 : 5}
-                placeholder={placeholder}
-                className={inputClass}
-              />
-            </label>
-          ))}
-
-          <div className="flex flex-wrap gap-3">
+        {mode === "builder" && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              value={template}
+              onChange={(e) => setTemplate(e.target.value)}
+              aria-label="Select resume template"
+              className="rounded-xl border border-slate-700 bg-[#101F33] px-3 py-2 text-xs font-medium text-[#F8FAFC]"
+            >
+              <option value="ats">ATS Classic Template</option>
+              <option value="modern">Modern Clean Template</option>
+            </select>
             <button
               type="button"
               onClick={() => window.print()}
-              className="flex-1 rounded-xl bg-cyan-500 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-400"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-cyan-400/50"
             >
-              Print / Save PDF
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setForm(initialForm);
-                setTemplate("ats");
-              }}
-              className="rounded-xl border border-slate-600 px-5 py-3 font-semibold text-slate-300 hover:border-red-400 hover:text-red-300"
-            >
-              Clear Form
+              <Printer className="h-3.5 w-3.5 text-[#22D3EE]" />
+              Export / Print PDF
             </button>
           </div>
-        </form>
-
-        <section
-          className={`resume-preview min-h-[900px] overflow-hidden rounded-xl bg-white text-slate-800 shadow-2xl ${
-            template === "modern" ? "border-t-[12px] border-cyan-700" : ""
-          }`}
-        >
-          <div className={`p-8 md:p-10 ${template === "modern" ? "bg-slate-50" : ""}`}>
-            <header className="border-b-2 border-slate-800 pb-5">
-              <h2 className={`break-words font-extrabold ${
-                template === "modern" ? "text-4xl text-cyan-800" : "text-3xl"
-              }`}>
-                {form.name || "YOUR FULL NAME"}
-              </h2>
-              <p className="mt-2 text-lg font-semibold text-slate-600">
-                {form.role || "Your Target Job Title"}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-                {[form.email, form.phone, form.location, form.linkedin, form.github]
-                  .filter(Boolean)
-                  .map((item, index) => (
-                    <span key={`${item}-${index}`}>{item}</span>
-                  ))}
-                {!form.email && !form.phone && !form.location && (
-                  <span>Email | Phone | Location</span>
-                )}
-              </div>
-            </header>
-
-            {previewSections.map(([heading, content]) => (
-              <div key={heading} className="mt-6 break-inside-avoid">
-                <h3 className={`border-b pb-2 text-sm font-extrabold tracking-widest ${
-                  template === "modern"
-                    ? "border-cyan-700 text-cyan-800"
-                    : "border-slate-400 text-slate-800"
-                }`}>
-                  {heading}
-                </h3>
-                <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-700">
-                  {content || `Your ${heading.toLowerCase()} details will appear here.`}
-                </p>
-              </div>
-            ))}
-
-            <p className="mt-10 border-t border-slate-200 pt-3 text-center text-xs text-slate-400">
-              Resume created with Fresh AI
-            </p>
-          </div>
-        </section>
+        )}
       </div>
 
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4;
-            margin: 12mm;
-          }
-          body * {
-            visibility: hidden !important;
-          }
-          .resume-preview,
-          .resume-preview * {
-            visibility: visible !important;
-          }
-          .resume-preview {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
-            min-height: 0 !important;
-            overflow: visible !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-          }
-        }
-      `}</style>
+      {mode === "builder" ? (
+        <div className="grid gap-6 xl:grid-cols-12">
+          {/* Left Editing Panel */}
+          <div className="space-y-5 rounded-2xl border border-slate-800 bg-[#0B1728] p-5 xl:col-span-6">
+            {/* Step Tabs */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {steps.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveStep(idx)}
+                  className={`rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                    activeStep === idx
+                      ? "bg-cyan-400/15 text-[#22D3EE] border border-cyan-400/30"
+                      : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+                  }`}
+                >
+                  {idx + 1}. {s.label}
+                </button>
+              ))}
+            </div>
+
+            {activeStep === 0 && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Full Name *</label>
+                  <input
+                    name="name"
+                    value={form.name}
+                    onChange={update}
+                    placeholder="e.g. Rahul Verma"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Target Role *</label>
+                  <input
+                    name="role"
+                    value={form.role}
+                    onChange={update}
+                    placeholder="e.g. Junior Software Developer"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Email *</label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={update}
+                    placeholder="rahul@example.com"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Phone</label>
+                  <input
+                    name="phone"
+                    value={form.phone}
+                    onChange={update}
+                    placeholder="+91 98765 43210"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Location</label>
+                  <input
+                    name="location"
+                    value={form.location}
+                    onChange={update}
+                    placeholder="Bengaluru, Karnataka"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">LinkedIn URL</label>
+                  <input
+                    name="linkedin"
+                    value={form.linkedin}
+                    onChange={update}
+                    placeholder="linkedin.com/in/username"
+                    className={inputClass}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-xs text-[#94A3B8]">GitHub / Portfolio URL</label>
+                  <input
+                    name="github"
+                    value={form.github}
+                    onChange={update}
+                    placeholder="github.com/username"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeStep === 1 && (
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Professional Summary</label>
+                  <textarea
+                    name="summary"
+                    rows={4}
+                    value={form.summary}
+                    onChange={update}
+                    placeholder="3-4 lines about your degree, key technical skills, and career objective."
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Education</label>
+                  <textarea
+                    name="education"
+                    rows={4}
+                    value={form.education}
+                    onChange={update}
+                    placeholder="B.E. in Computer Science, VTU (2022–2026) — CGPA: 8.4/10"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeStep === 2 && (
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Skills</label>
+                  <textarea
+                    name="skills"
+                    rows={3}
+                    value={form.skills}
+                    onChange={update}
+                    placeholder="JavaScript, React, Next.js, Node.js, SQL, Git"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Projects</label>
+                  <textarea
+                    name="projects"
+                    rows={5}
+                    value={form.projects}
+                    onChange={update}
+                    placeholder="Project Title | Tech Stack — What you built and the measurable outcome."
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeStep === 3 && (
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Internships</label>
+                  <textarea
+                    name="internships"
+                    rows={3}
+                    value={form.internships}
+                    onChange={update}
+                    placeholder="Web Development Intern, Company Name (Duration) — Key contributions."
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Experience</label>
+                  <textarea
+                    name="experience"
+                    rows={2}
+                    value={form.experience}
+                    onChange={update}
+                    placeholder="Fresher seeking entry-level software role (or list part-time roles)."
+                    className={inputClass}
+                  />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs text-[#94A3B8]">Certifications</label>
+                    <textarea
+                      name="certifications"
+                      rows={2}
+                      value={form.certifications}
+                      onChange={update}
+                      placeholder="Certification name & issuer"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs text-[#94A3B8]">Achievements</label>
+                    <textarea
+                      name="achievements"
+                      rows={2}
+                      value={form.achievements}
+                      onChange={update}
+                      placeholder="Hackathons, awards, leadership"
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-[#94A3B8]">Languages</label>
+                  <input
+                    name="languages"
+                    value={form.languages}
+                    onChange={update}
+                    placeholder="English, Hindi, Kannada"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Footer Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={activeStep === 0}
+                  onClick={() => setActiveStep((s) => Math.max(0, s - 1))}
+                  className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-[#94A3B8] disabled:opacity-40"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  disabled={activeStep === steps.length - 1}
+                  onClick={() => setActiveStep((s) => Math.min(steps.length - 1, s + 1))}
+                  className="rounded-xl bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#22D3EE] disabled:opacity-40"
+                >
+                  Next Section
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleSaveDraft}
+                className="rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2 text-xs font-semibold text-[#07111F]"
+              >
+                Save Draft
+              </button>
+            </div>
+
+            {savedNotice && (
+              <p className="flex items-center gap-1.5 text-xs text-[#22D3EE]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {savedNotice}
+              </p>
+            )}
+          </div>
+
+          {/* Right Live Preview */}
+          <div className="xl:col-span-6">
+            <div className="resume-preview min-h-[640px] rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-xl">
+              <div
+                className={`border-b pb-4 ${
+                  template === "modern" ? "border-cyan-600" : "border-slate-300"
+                }`}
+              >
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  {form.name || "Your Full Name"}
+                </h2>
+                <p
+                  className={`mt-0.5 text-sm font-semibold ${
+                    template === "modern" ? "text-cyan-700" : "text-slate-700"
+                  }`}
+                >
+                  {form.role || "Target Job Role"}
+                </p>
+                <p className="mt-2 text-xs text-slate-600">
+                  {[form.email, form.phone, form.location, form.linkedin, form.github]
+                    .filter(Boolean)
+                    .join("  •  ") || "email@example.com  •  +91 98765 43210  •  City, India"}
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {previewSections.length === 0 ? (
+                  <p className="text-sm text-slate-500">
+                    Start filling out the sections on the left to see your live ATS-ready
+                    resume preview here.
+                  </p>
+                ) : (
+                  previewSections.map(([heading, content]) => (
+                    <div key={heading}>
+                      <h3
+                        className={`text-xs font-bold tracking-wider ${
+                          template === "modern" ? "text-cyan-700" : "text-slate-800"
+                        }`}
+                      >
+                        {heading}
+                      </h3>
+                      <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-slate-700">
+                        {content}
+                      </p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Real ATS Resume Analyzer */
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-5">
+            <h3 className="text-lg font-bold text-[#F8FAFC]">ATS Resume Analyzer</h3>
+            <p className="text-xs text-[#94A3B8]">
+              Upload your resume and provide a job description to get an AI-powered ATS
+              match breakdown with evidence.
+            </p>
+
+            {atsError && (
+              <div className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{atsError}</span>
+              </div>
+            )}
+
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+                Upload Resume (PDF, DOCX, DOC, TXT)
+              </label>
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#07111F] p-5 text-center hover:border-cyan-400/50">
+                <Upload className="h-5 w-5 text-[#22D3EE]" />
+                <span className="mt-2 text-xs font-medium text-[#F8FAFC]">
+                  {atsFile ? atsFile.name : "Click to select resume file"}
+                </span>
+                <input
+                  type="file"
+                  accept=".pdf,.docx,.doc,.txt"
+                  onChange={(e) => setAtsFile(e.target.files?.[0] || null)}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs text-[#94A3B8]">Job Title</label>
+                <input
+                  value={jobTitle}
+                  onChange={(e) => setJobTitle(e.target.value)}
+                  placeholder="e.g. Junior Frontend Dev"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-[#94A3B8]">
+                  Company (Optional)
+                </label>
+                <input
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  placeholder="e.g. Acme Tech"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-[#94A3B8]">Target Role</label>
+              <select
+                value={targetRole}
+                onChange={(e) => setTargetRole(e.target.value)}
+                className={inputClass}
+              >
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack Developer</option>
+                <option>Software Developer</option>
+                <option>Data Analyst</option>
+                <option>UI/UX Designer</option>
+                <option>QA Engineer</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+                Target Job Description
+              </label>
+              <textarea
+                rows={5}
+                value={jobDesc}
+                onChange={(e) => setJobDesc(e.target.value)}
+                placeholder="Paste the full job description here for accurate keyword matching..."
+                className={inputClass}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleRunAts}
+              disabled={atsLoading}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] disabled:opacity-50"
+            >
+              {atsLoading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Analyzing Resume...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  Analyze Resume Against Job
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-7">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-[#F8FAFC]">ATS Analysis Results</h3>
+              {atsResult && (
+                <button
+                  type="button"
+                  onClick={handleExportAts}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-3 py-1.5 text-xs font-semibold text-[#22D3EE]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Export JSON
+                </button>
+              )}
+            </div>
+
+            {!atsResult ? (
+              <div className="rounded-xl border border-dashed border-slate-700 bg-[#101F33] p-8 text-center text-sm text-[#94A3B8]">
+                Upload your resume and paste a job description to see your weighted ATS
+                match score, keyword evidence, formatting review, and bullet-point
+                improvements.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-cyan-400/30 bg-[#101F33] p-4">
+                  <div>
+                    <p className="text-xs font-semibold text-[#22D3EE]">
+                      ESTIMATED ATS MATCH SCORE
+                    </p>
+                    <p className="text-[11px] text-[#94A3B8]">
+                      AI-generated estimate based on weighted criteria (not an official
+                      employer ATS).
+                    </p>
+                  </div>
+                  <span className="text-3xl font-extrabold text-[#22D3EE]">
+                    {atsResult.overallScore ?? "—"}/100
+                  </span>
+                </div>
+
+                {atsResult.scoreBreakdown && (
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                    {[
+                      ["Required Skills (35%)", atsResult.scoreBreakdown.requiredSkills],
+                      ["Preferred Skills (15%)", atsResult.scoreBreakdown.preferredSkills],
+                      ["Experience (20%)", atsResult.scoreBreakdown.experienceRelevance],
+                      ["Projects (15%)", atsResult.scoreBreakdown.projectRelevance],
+                      ["Education (10%)", atsResult.scoreBreakdown.educationMatch],
+                      ["Readability (5%)", atsResult.scoreBreakdown.atsReadability],
+                    ].map(([label, val]) => (
+                      <div
+                        key={label}
+                        className="rounded-xl border border-slate-800 bg-[#101F33] p-3"
+                      >
+                        <p className="text-[11px] text-[#94A3B8]">{label}</p>
+                        <p className="mt-1 text-base font-bold text-[#F8FAFC]">
+                          {val ?? "—"}%
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                    <p className="text-xs font-semibold text-emerald-400">
+                      MATCHED KEYWORDS &amp; EVIDENCE
+                    </p>
+                    <ul className="mt-2 space-y-1.5 text-xs text-[#F8FAFC]">
+                      {(atsResult.matchedKeywords || []).slice(0, 8).map((item, i) => (
+                        <li key={i}>
+                          <strong className="text-[#22D3EE]">{item.keyword}:</strong>{" "}
+                          {item.evidence}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                    <p className="text-xs font-semibold text-amber-400">
+                      MISSING REQUIRED SKILLS
+                    </p>
+                    <ul className="mt-2 space-y-1.5 text-xs text-[#F8FAFC]">
+                      {(atsResult.missingRequiredSkills || []).slice(0, 8).map((item, i) => (
+                        <li key={i}>
+                          <strong>{item.skill}:</strong> {item.recommendation}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {(atsResult.bulletPointSuggestions || []).length > 0 && (
+                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                    <p className="text-xs font-semibold text-[#22D3EE]">
+                      STRONGER BULLET-POINT SUGGESTIONS
+                    </p>
+                    <div className="mt-2 space-y-2 text-xs">
+                      {atsResult.bulletPointSuggestions.slice(0, 4).map((b, i) => (
+                        <div key={i} className="rounded-lg bg-[#0B1728] p-2.5">
+                          <p className="text-[#94A3B8] line-through">{b.original}</p>
+                          <p className="mt-1 text-[#F8FAFC]">{b.improved}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
+                  <p className="text-xs font-semibold text-[#22D3EE]">
+                    FORMATTING &amp; IMPROVEMENT SUGGESTIONS
+                  </p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#F8FAFC]">
+                    {[
+                      ...(atsResult.formattingProblems || []),
+                      ...(atsResult.improvementSuggestions || []),
+                    ]
+                      .slice(0, 6)
+                      .map((tip, i) => (
+                        <li key={i}>{tip}</li>
+                      ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

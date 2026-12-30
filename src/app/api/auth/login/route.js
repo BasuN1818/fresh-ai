@@ -1,7 +1,6 @@
-
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import clientPromise from "@/lib/db";
+import db from "@/lib/db";
 import { createSession } from "@/lib/auth";
 
 export async function POST(request) {
@@ -15,28 +14,35 @@ export async function POST(request) {
       );
     }
 
-    const client = await clientPromise;
-    const db = client.db("freshai");
+    const cleanEmail = email.toLowerCase().trim();
+    const snapshot = await db
+      .collection("users")
+      .where("email", "==", cleanEmail)
+      .limit(1)
+      .get();
 
-    const user = await db.collection("users").findOne({
-      email: email.toLowerCase().trim(),
-    });
-
-    if (!user || !(await bcrypt.compare(password, user.password))) {
+    if (snapshot.empty) {
       return NextResponse.json(
         { error: "Invalid email or password." },
         { status: 401 }
       );
     }
 
-    await createSession(user);
+    const doc = snapshot.docs[0];
+    const user = doc.data();
+
+    if (!user.password || !(await bcrypt.compare(password, user.password))) {
+      return NextResponse.json(
+        { error: "Invalid email or password." },
+        { status: 401 }
+      );
+    }
+
+    await createSession({ _id: doc.id, email: user.email });
 
     return NextResponse.json({ message: "Login successful!" });
   } catch (error) {
     console.error("Login error:", error);
-    return NextResponse.json(
-      { error: "Login failed." },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Login failed." }, { status: 500 });
   }
 }

@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 let cachedDb = null;
@@ -32,7 +31,8 @@ export function isFirebaseConfigured() {
   return existsSync(join(process.cwd(), "firebase-service-account.json"));
 }
 
-export function getAdminAuth() {
+export async function getAdminAuth() {
+  const { getAuth } = await import("firebase-admin/auth");
   return getAuth(getFirebaseApp());
 }
 

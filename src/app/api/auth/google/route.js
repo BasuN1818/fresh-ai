@@ -15,7 +15,8 @@ export async function POST(request) {
       );
     }
 
-    const decoded = await getAdminAuth().verifyIdToken(idToken);
+    const adminAuth = await getAdminAuth();
+    const decoded = await adminAuth.verifyIdToken(idToken);
     const uid = decoded.uid;
     const email = (decoded.email || "").toLowerCase().trim();
     const displayName = (decoded.name || email.split("@")[0] || "FreshAI User").trim();

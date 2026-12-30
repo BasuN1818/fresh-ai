@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
 import { callOllamaChat } from "@/lib/ollama";
 
 const ROUNDS = [
@@ -27,6 +28,14 @@ function extractJson(text) {
 
 export async function POST(request) {
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) {
+      return NextResponse.json(
+        { error: "Unauthorized. Please sign in to use AI Live Interview." },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
     const {
       action,

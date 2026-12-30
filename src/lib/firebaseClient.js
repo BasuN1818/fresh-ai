@@ -16,7 +16,7 @@ export function isFirebaseClientConfigured() {
 export function getFirebaseClientAuth() {
   if (!firebaseConfig.apiKey) {
     throw new Error(
-      "Firebase client is not configured. Add NEXT_PUBLIC_FIREBASE_API_KEY to .env.local from Firebase Console → Project Settings → Your apps."
+      "Google Sign-In is not configured yet. Please set NEXT_PUBLIC_FIREBASE_API_KEY in your environment variables."
     );
   }
 

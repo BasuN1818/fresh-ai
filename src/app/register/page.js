@@ -70,6 +70,7 @@ export default function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (loading || googleLoading) return;
     setError("");
     setInfo("");
 
@@ -80,7 +81,7 @@ export default function Register() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/register", {
+      await safeFetchJson("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -89,9 +90,6 @@ export default function Register() {
           password: form.password,
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Registration failed.");
 
       router.push("/dashboard");
       router.refresh();
@@ -103,12 +101,13 @@ export default function Register() {
   }
 
   async function handleGoogleSignUp() {
+    if (loading || googleLoading) return;
     setError("");
     setInfo("");
 
     if (!isFirebaseClientConfigured()) {
       setError(
-        "Firebase Web API key is missing. Add NEXT_PUBLIC_FIREBASE_API_KEY to .env.local from Firebase Console."
+        "Google Sign-Up is not configured yet. Please set NEXT_PUBLIC_FIREBASE_API_KEY in your environment variables."
       );
       return;
     }

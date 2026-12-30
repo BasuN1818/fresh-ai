@@ -1,6 +1,15 @@
-
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
+
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    const err = new Error("JWT_SECRET is not configured on the server.");
+    err.status = 503;
+    throw err;
+  }
+  return secret;
+}
 
 export async function createSession(user) {
   const token = jwt.sign(
@@ -8,7 +17,7 @@ export async function createSession(user) {
       userId: user._id.toString(),
       email: user.email,
     },
-    process.env.JWT_SECRET,
+    getJwtSecret(),
     { expiresIn: "7d" }
   );
 
@@ -30,7 +39,9 @@ export async function getCurrentUser() {
   if (!token) return null;
 
   try {
-    return jwt.verify(token, process.env.JWT_SECRET);
+    const secret = process.env.JWT_SECRET;
+    if (!secret) return null;
+    return jwt.verify(token, secret);
   } catch {
     return null;
   }

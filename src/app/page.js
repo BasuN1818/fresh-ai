@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -145,6 +145,22 @@ const faqs = [
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [getStartedHref, setGetStartedHref] = useState("/login");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/session", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.authenticated) {
+          setGetStartedHref("/dashboard");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div id="home" className="min-h-screen bg-[#07111F] text-[#F8FAFC]">
@@ -173,7 +189,7 @@ export default function Home() {
               Login
             </Link>
             <Link
-              href="/dashboard"
+              href={getStartedHref}
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110"
             >
               Get Started
@@ -214,7 +230,7 @@ export default function Home() {
                   Login
                 </Link>
                 <Link
-                  href="/dashboard"
+                  href={getStartedHref}
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2.5 text-center text-sm font-semibold text-[#07111F]"
                 >
@@ -250,7 +266,7 @@ export default function Home() {
 
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
-                href="/dashboard"
+                href={getStartedHref}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-7 py-3.5 text-base font-semibold text-[#07111F] shadow-xl shadow-cyan-500/20 transition-all hover:brightness-110 sm:w-auto"
               >
                 Get Started

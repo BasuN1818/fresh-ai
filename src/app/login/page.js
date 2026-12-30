@@ -87,6 +87,7 @@ export default function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (loading || googleLoading) return;
     setError("");
     setInfo("");
 
@@ -97,7 +98,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/login", {
+      await safeFetchJson("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -105,11 +106,6 @@ export default function Login() {
           password,
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Login failed. Please check your credentials.");
-      }
 
       router.push("/dashboard");
       router.refresh();
@@ -121,12 +117,13 @@ export default function Login() {
   }
 
   async function handleGoogleSignIn() {
+    if (loading || googleLoading) return;
     setError("");
     setInfo("");
 
     if (!isFirebaseClientConfigured()) {
       setError(
-        "Firebase Web API key is missing. Add NEXT_PUBLIC_FIREBASE_API_KEY to .env.local from Firebase Console."
+        "Google Sign-In is not configured yet. Please set NEXT_PUBLIC_FIREBASE_API_KEY in your environment variables."
       );
       return;
     }

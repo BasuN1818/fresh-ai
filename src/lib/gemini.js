@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { withGeminiRetry } from "./ai";
 
 const DEFAULT_GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
@@ -29,15 +30,15 @@ export async function callGeminiJson({ contents, model = DEFAULT_GEMINI_MODEL, t
 
   const ai = new GoogleGenAI({ apiKey });
 
-  const timeoutPromise = new Promise((_, reject) => {
-    setTimeout(() => {
-      const err = new Error("Gemini API request timed out. Please try again.");
-      err.status = 504;
-      reject(err);
-    }, timeoutMs);
-  });
+  return withGeminiRetry(async () => {
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => {
+        const err = new Error("Gemini API request timed out. Please try again.");
+        err.status = 504;
+        reject(err);
+      }, timeoutMs);
+    });
 
-  try {
     const response = await Promise.race([
       ai.models.generateContent({
         model,
@@ -53,18 +54,5 @@ export async function callGeminiJson({ contents, model = DEFAULT_GEMINI_MODEL, t
       throw new Error("Gemini returned an empty or malformed JSON response.");
     }
     return parsed;
-  } catch (err) {
-    const status = err?.status || 500;
-    if (status === 401 || status === 403) {
-      const authErr = new Error("Invalid or unauthorized GEMINI_API_KEY.");
-      authErr.status = 502;
-      throw authErr;
-    }
-    if (status === 429) {
-      const quotaErr = new Error("Gemini API quota exceeded. Please try again shortly.");
-      quotaErr.status = 429;
-      throw quotaErr;
-    }
-    throw err;
-  }
+  });
 }

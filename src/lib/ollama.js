@@ -5,6 +5,13 @@ let lastVerifiedAt = 0;
 const VERIFY_TTL_MS = 60_000;
 
 export async function ensureOllamaModel() {
+  if (
+    (process.env.NODE_ENV === "production" || process.env.VERCEL === "1") &&
+    /localhost|127\.0\.0\.1|::1/i.test(OLLAMA_BASE_URL)
+  ) {
+    throw new Error("Localhost Ollama cannot be used in production.");
+  }
+
   const now = Date.now();
   if (now - lastVerifiedAt < VERIFY_TTL_MS) {
     return;

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { callOllamaChat } from "@/lib/ollama";
+import { generateAIChat } from "@/lib/ai";
 
 const ROUNDS = [
   "HR Introduction",
@@ -101,7 +101,7 @@ export async function POST(request) {
       }
 
       if (isFirst) {
-        const raw = await callOllamaChat({
+        const raw = await generateAIChat({
           messages: [
             {
               role: "system",
@@ -170,7 +170,7 @@ Return ONLY valid JSON:
         content: h.text,
       }));
 
-      const raw = await callOllamaChat({
+      const raw = await generateAIChat({
         messages: [
           { role: "system", content: systemPrompt },
           ...recentTurns,
@@ -234,7 +234,7 @@ Return ONLY valid JSON with these exact keys:
 - "suggestedImprovements" (array of strings)
 - "recommendedTopics" (array of strings)`;
 
-      const raw = await callOllamaChat({
+      const raw = await generateAIChat({
         messages: [{ role: "user", content: prompt }],
         format: "json",
       });

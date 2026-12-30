@@ -3,7 +3,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import mammoth from "mammoth";
 import db from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { callOllamaChat } from "@/lib/ollama";
+import { generateAIChat } from "@/lib/ai";
 
 const SYSTEM_PROMPT = `
 You are FreshAI, a friendly career assistant for Indian freshers,
@@ -246,7 +246,7 @@ export async function POST(request) {
         content: m.content,
       }));
 
-    const reply = await callOllamaChat({
+    const reply = await generateAIChat({
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...historyMessages,

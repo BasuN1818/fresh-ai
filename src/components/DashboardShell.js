@@ -84,7 +84,7 @@ function SidebarContent({
             <button
               type="button"
               onClick={() => setCollapsed((prev) => !prev)}
-              className="rounded-lg border border-[#252525] bg-[#141414] p-1.5 text-[#A1A1AA] transition-colors hover:border-white/40 hover:text-white"
+              className="btn-icon-only rounded-lg border border-[#252525] bg-[#141414] p-1.5 text-[#A1A1AA] transition-colors hover:border-[#e8602e]/50 hover:text-white"
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {collapsed ? (
@@ -122,8 +122,8 @@ function SidebarContent({
 
                   const baseClass = `group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? "bg-gradient-to-r from-[#1D1D1D] to-[#111111] text-white border border-white/25 shadow-[0_6px_18px_-8px_rgba(255,255,255,0.2)]"
-                      : "border border-transparent text-[#A1A1AA] hover:bg-[#141414] hover:text-white"
+                      ? "btn-orange-surface border border-[#ff8c5a]/45 text-white shadow-[0_8px_22px_-8px_rgba(232,96,46,0.55)]"
+                      : "border border-transparent bg-transparent text-[#A1A1AA] hover:bg-white/[0.05] hover:text-white"
                   }`;
 
                   if (onSelectTab && (item.id === "dashboard" || item.id === "chat")) {
@@ -194,7 +194,7 @@ function SidebarContent({
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="mt-2 flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:bg-[#141414] hover:text-white"
+          className="mt-2 flex w-full items-center gap-3 rounded-xl border border-[#252525] bg-[#0D0D0D] px-3 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#e8602e]/50 hover:bg-[#141414] hover:text-white"
         >
           <LogOut className="h-4 w-4 shrink-0" />
           {(!collapsed || isMobile) && (

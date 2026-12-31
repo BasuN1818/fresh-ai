@@ -67,8 +67,7 @@ body {
     0 0 24px -12px rgba(232, 96, 46, 0.25);
 }
 
-/* Global unified orange button design system */
-button,
+/* Unified orange button design system (explicit button classes only — never forces inactive tabs/nav items orange) */
 .btn-orange-surface,
 .btn-silver-sweep {
   background: var(--btn-bg) !important;
@@ -83,14 +82,12 @@ button,
     opacity 200ms ease;
 }
 
-button svg,
 .btn-orange-surface svg,
 .btn-silver-sweep svg {
   color: #ffffff;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-button:not(:disabled):hover,
 .btn-orange-surface:not(:disabled):hover,
 .btn-silver-sweep:not(:disabled):hover {
   background-position: left center !important;
@@ -101,7 +98,6 @@ button:not(:disabled):hover,
     0 0 18px -4px rgba(232, 96, 46, 0.35);
 }
 
-button:not(:disabled):active,
 .btn-orange-surface:not(:disabled):active,
 .btn-silver-sweep:not(:disabled):active {
   transform: translateY(0px) scale(0.97);
@@ -115,6 +111,20 @@ button:disabled,
   transform: none !important;
   box-shadow: none !important;
   filter: none !important;
+}
+
+/* Subtle press & transition for neutral buttons (tabs, nav, accordions, icon toggles) */
+button:not(:disabled) {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 /* Icon-only button subtle icon scale on hover */

@@ -315,7 +315,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("chat")}
-                  className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
+                  className="btn-orange-surface inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold text-white"
                 >
                   <Bot className="h-4 w-4" />
                   <RollingText text="Open AI Career Chat" />
@@ -443,7 +443,7 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab("chat")}
-                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-white"
+                    className="btn-orange-surface rounded-lg border px-3 py-1.5 text-xs font-medium text-white"
                   >
                     <RollingText text="Open Chat" />
                   </button>
@@ -455,7 +455,7 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => setActiveTab("chat")}
-                      className="mt-3 rounded-xl px-4 py-2 text-xs font-semibold text-white"
+                      className="btn-orange-surface mt-3 rounded-xl border px-4 py-2 text-xs font-semibold text-white"
                     >
                       <RollingText text="Start Career Chat" />
                     </button>
@@ -499,7 +499,7 @@ export default function DashboardPage() {
               type="button"
               onClick={createNewChat}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold text-white"
+              className="btn-orange-surface flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold text-white"
             >
               <MessageSquarePlus className="h-4 w-4" />
               <RollingText text="New Conversation" />

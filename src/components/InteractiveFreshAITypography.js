@@ -129,8 +129,8 @@ export default function InteractiveFreshAITypography() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#3B82F6]/15 via-[#8B5CF6]/15 to-[#22D3EE]/15 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-center px-4 text-center">
-        <div className="flex select-none items-center justify-center gap-1 sm:gap-2">
+      <div className="relative z-10 flex w-full flex-col items-center justify-center px-2 text-center">
+        <div className="flex w-full select-none items-center justify-center gap-[0.5vw]">
           {LETTERS.map((char, idx) => {
             const st = letterStyles[idx];
             const isAI = idx >= 5;
@@ -154,7 +154,7 @@ export default function InteractiveFreshAITypography() {
                   filter: `drop-shadow(0 0 ${Math.round(8 + st.proximity * 22)}px rgba(59, 130, 246, ${glowAlpha}))`,
                   transitionDelay: inView ? `${idx * 45}ms` : "0ms",
                 }}
-                className={`inline-block text-6xl font-black tracking-tight sm:text-8xl lg:text-[9.5rem] ${
+                className={`inline-block text-[20vw] font-black leading-[0.88] tracking-tighter sm:text-[19.5vw] lg:text-[18.5vw] ${
                   inView ? "opacity-100" : "translate-y-4 opacity-0"
                 } transition-opacity duration-500`}
               >
@@ -163,7 +163,7 @@ export default function InteractiveFreshAITypography() {
             );
           })}
         </div>
-        <p className="mt-4 text-xs font-medium uppercase tracking-[0.28em] text-[#94A3B8]">
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.32em] text-[#94A3B8]">
           Innovate Beyond Limits
         </p>
       </div>

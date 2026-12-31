@@ -743,28 +743,28 @@ export default function InterviewPanel() {
       )}
 
       {phase === "setup" && (
-        <section className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
-          <h2 className="text-lg font-bold text-[#F8FAFC]">Configure Live AI Interview</h2>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+        <section className="rounded-2xl border border-[#252525] bg-[#080808] p-6">
+          <h2 className="text-lg font-bold text-[#FFFFFF]">Configure Live AI Interview</h2>
+          <p className="mt-1 text-xs text-[#A1A1AA]">
             Select your target role, difficulty, and interview type. Camera and microphone
             permissions will be requested when you click Start Interview.
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs text-[#94A3B8]">Job Role</label>
+              <label className="mb-1 block text-xs text-[#A1A1AA]">Job Role</label>
               <input
                 value={config.role}
                 onChange={(e) => setConfig({ ...config, role: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                className="w-full rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#94A3B8]">Difficulty</label>
+              <label className="mb-1 block text-xs text-[#A1A1AA]">Difficulty</label>
               <select
                 value={config.difficulty}
                 onChange={(e) => setConfig({ ...config, difficulty: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                className="w-full rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF]"
               >
                 <option>Easy</option>
                 <option>Medium</option>
@@ -772,11 +772,11 @@ export default function InterviewPanel() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#94A3B8]">Interview Type</label>
+              <label className="mb-1 block text-xs text-[#A1A1AA]">Interview Type</label>
               <select
                 value={config.interviewType}
                 onChange={(e) => setConfig({ ...config, interviewType: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                className="w-full rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF]"
               >
                 <option>HR</option>
                 <option>Technical</option>
@@ -786,9 +786,9 @@ export default function InterviewPanel() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-[#101F33] p-4">
-            <div className="text-xs text-[#94A3B8]">
-              <p className="font-semibold text-[#F8FAFC]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+            <div className="text-xs text-[#A1A1AA]">
+              <p className="font-semibold text-[#FFFFFF]">
                 Camera &amp; Microphone Required
               </p>
               <p className="mt-0.5">
@@ -800,7 +800,7 @@ export default function InterviewPanel() {
               type="button"
               onClick={startInterview}
               disabled={loadingAI}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.5)] transition-all hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
             >
               <Play className="h-4 w-4" />
               Start Interview
@@ -810,17 +810,17 @@ export default function InterviewPanel() {
       )}
 
       {phase === "live" && (
-        <div className="rounded-2xl border border-slate-800 bg-[#0B1728] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div className="rounded-2xl border border-[#252525] bg-[#080808] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252525] pb-4">
             <div>
-              <span className="text-xs font-semibold text-[#22D3EE]">
+              <span className="text-xs font-semibold text-[#FFFFFF]">
                 ROUND {roundIndex + 1} OF {ROUNDS.length} • {ROUNDS[roundIndex]}
               </span>
-              <h3 className="text-base font-bold text-[#F8FAFC]">{config.role}</h3>
+              <h3 className="text-base font-bold text-[#FFFFFF]">{config.role}</h3>
             </div>
 
             <div className="flex items-center gap-3 text-xs">
-              <span className="rounded-full border border-slate-700 bg-[#101F33] px-3 py-1 text-[#22D3EE]">
+              <span className="rounded-full border border-[#252525] bg-[#0D0D0D] px-3 py-1 text-[#FFFFFF]">
                 {micStatus === "AI_SPEAKING"
                   ? "AI Speaking"
                   : micStatus === "WAITING_FOR_CANDIDATE"
@@ -835,12 +835,12 @@ export default function InterviewPanel() {
                   ? "Microphone Error"
                   : micStatus}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[#E4E4E7]">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 {connectionStatus}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-[#F8FAFC]">
-                <Clock className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-[#FFFFFF]">
+                <Clock className="h-3.5 w-3.5 text-[#FFFFFF]" />
                 {mins}:{secs}
               </span>
             </div>
@@ -853,7 +853,7 @@ export default function InterviewPanel() {
               micStatus={micStatus}
             />
 
-            <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-800 bg-[#07111F]">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#252525] bg-[#000000]">
               <video
                 ref={videoRef}
                 autoPlay
@@ -864,22 +864,22 @@ export default function InterviewPanel() {
                 }`}
               />
               {!camActive && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-xs text-[#94A3B8]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-xs text-[#A1A1AA]">
                   <CameraOff className="h-8 w-8 text-slate-600" />
                   <p className="mt-2">Camera is off</p>
                 </div>
               )}
-              <div className="absolute bottom-3 left-3 rounded-full border border-slate-700 bg-[#0B1728]/90 px-3 py-1 text-[11px] font-medium text-[#94A3B8]">
+              <div className="absolute bottom-3 left-3 rounded-full border border-[#252525] bg-[#080808]/90 px-3 py-1 text-[11px] font-medium text-[#A1A1AA]">
                 Candidate ({camActive ? "Camera On" : "Camera Off"})
               </div>
             </div>
           </div>
 
-          <div className="mt-4 space-y-2 rounded-xl border border-slate-800 bg-[#101F33] p-4">
+          <div className="mt-4 space-y-2 rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
             {lastFeedback && (
-              <p className="text-xs text-emerald-300">
+              <p className="text-xs text-[#E4E4E7]">
                 {lastEvaluation && (
-                  <span className="mr-2 rounded bg-cyan-400/15 px-2 py-0.5 font-semibold text-[#22D3EE]">
+                  <span className="mr-2 rounded bg-white/15 px-2 py-0.5 font-semibold text-[#FFFFFF]">
                     {lastEvaluation}
                   </span>
                 )}
@@ -888,8 +888,8 @@ export default function InterviewPanel() {
             )}
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold text-[#22D3EE]">CURRENT QUESTION</p>
-                <p className="mt-1 text-sm font-medium text-[#F8FAFC]">
+                <p className="text-xs font-semibold text-[#FFFFFF]">CURRENT QUESTION</p>
+                <p className="mt-1 text-sm font-medium text-[#FFFFFF]">
                   {loadingAI ? "Evaluating & preparing next question..." : currentQuestion}
                 </p>
               </div>
@@ -898,7 +898,7 @@ export default function InterviewPanel() {
                   <button
                     type="button"
                     onClick={stopSpeech}
-                    className="rounded-lg border border-slate-700 bg-[#0B1728] p-2 text-amber-300 hover:text-amber-200"
+                    className="rounded-lg border border-[#252525] bg-[#080808] p-2 text-[#D4D4D8] hover:text-amber-200"
                     title="Stop AI voice"
                   >
                     <VolumeX className="h-4 w-4" />
@@ -908,7 +908,7 @@ export default function InterviewPanel() {
                     type="button"
                     onClick={() => speakText(currentQuestion, false)}
                     disabled={!currentQuestion}
-                    className="rounded-lg border border-slate-700 bg-[#0B1728] p-2 text-[#94A3B8] hover:text-[#22D3EE]"
+                    className="rounded-lg border border-[#252525] bg-[#080808] p-2 text-[#A1A1AA] hover:text-[#FFFFFF]"
                     title="Replay AI question"
                   >
                     <Volume2 className="h-4 w-4" />
@@ -919,7 +919,7 @@ export default function InterviewPanel() {
           </div>
 
           {interimText && (
-            <p className="mt-2 text-xs italic text-[#22D3EE]">
+            <p className="mt-2 text-xs italic text-[#FFFFFF]">
               Capturing: &ldquo;{interimText}&rdquo;
             </p>
           )}
@@ -931,8 +931,8 @@ export default function InterviewPanel() {
               disabled={isSpeaking || loadingAI || !micActive}
               className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold ${
                 micStatus === "LISTENING" || micStatus === "WAITING_FOR_CANDIDATE"
-                  ? "border-cyan-400 bg-cyan-400/20 text-[#22D3EE]"
-                  : "border-slate-700 bg-[#101F33] text-[#F8FAFC] disabled:opacity-50"
+                  ? "border-white/40 bg-white/20 text-[#FFFFFF]"
+                  : "border-[#252525] bg-[#0D0D0D] text-[#FFFFFF] disabled:opacity-50"
               }`}
             >
               <Mic className="h-4 w-4" />
@@ -948,13 +948,13 @@ export default function InterviewPanel() {
               value={textAnswer}
               onChange={(e) => setTextAnswer(e.target.value)}
               placeholder="Your spoken or typed answer appears here..."
-              className="flex-1 rounded-xl border border-slate-700 bg-[#07111F] px-4 py-2.5 text-sm text-[#F8FAFC]"
+              className="flex-1 rounded-xl border border-[#252525] bg-[#000000] px-4 py-2.5 text-sm text-[#FFFFFF]"
             />
 
             <button
               type="submit"
               disabled={loadingAI || !textAnswer.trim()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl btn-silver-sweep border border-[#333333] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)] disabled:opacity-50"
             >
               {loadingAI ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -965,15 +965,15 @@ export default function InterviewPanel() {
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#252525] pt-4">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={toggleMic}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold ${
                   micActive
-                    ? "border-cyan-400/40 bg-cyan-400/15 text-[#22D3EE]"
-                    : "border-slate-700 bg-[#101F33] text-[#94A3B8]"
+                    ? "border-white/40/40 bg-white/15 text-[#FFFFFF]"
+                    : "border-[#252525] bg-[#0D0D0D] text-[#A1A1AA]"
                 }`}
               >
                 {micActive ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
@@ -985,8 +985,8 @@ export default function InterviewPanel() {
                 onClick={toggleCamera}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold ${
                   camActive
-                    ? "border-cyan-400/40 bg-cyan-400/15 text-[#22D3EE]"
-                    : "border-slate-700 bg-[#101F33] text-[#94A3B8]"
+                    ? "border-white/40/40 bg-white/15 text-[#FFFFFF]"
+                    : "border-[#252525] bg-[#0D0D0D] text-[#A1A1AA]"
                 }`}
               >
                 {camActive ? (
@@ -999,7 +999,7 @@ export default function InterviewPanel() {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-[11px] text-[#94A3B8]">
+              <span className="text-[11px] text-[#A1A1AA]">
                 Tab switches: {tabSwitches}
               </span>
               <button
@@ -1016,13 +1016,13 @@ export default function InterviewPanel() {
       )}
 
       {phase === "report" && (
-        <div className="space-y-6 rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="space-y-6 rounded-2xl border border-[#252525] bg-[#080808] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#252525] pb-4">
             <div>
-              <h2 className="text-xl font-bold text-[#F8FAFC]">
+              <h2 className="text-xl font-bold text-[#FFFFFF]">
                 Interview Performance Report
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#A1A1AA]">
                 {config.role} • {config.difficulty} • {config.interviewType}
               </p>
             </div>
@@ -1032,16 +1032,16 @@ export default function InterviewPanel() {
                 setReport(null);
                 setPhase("setup");
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#252525] bg-[#0D0D0D] px-4 py-2 text-xs font-semibold text-[#FFFFFF]"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <RotateCcw className="h-3.5 w-3.5 text-[#FFFFFF]" />
               New Interview
             </button>
           </div>
 
           {loadingAI ? (
-            <div className="flex items-center justify-center gap-2 py-12 text-sm text-[#94A3B8]">
-              <Loader2 className="h-5 w-5 animate-spin text-[#22D3EE]" />
+            <div className="flex items-center justify-center gap-2 py-12 text-sm text-[#A1A1AA]">
+              <Loader2 className="h-5 w-5 animate-spin text-[#FFFFFF]" />
               Generating your detailed evaluation report...
             </div>
           ) : report ? (
@@ -1057,10 +1057,10 @@ export default function InterviewPanel() {
                 ].map(([label, score]) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-slate-800 bg-[#101F33] p-4 text-center"
+                    className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4 text-center"
                   >
-                    <p className="text-xs text-[#94A3B8]">{label}</p>
-                    <p className="mt-1 text-2xl font-bold text-[#22D3EE]">
+                    <p className="text-xs text-[#A1A1AA]">{label}</p>
+                    <p className="mt-1 text-2xl font-bold text-[#FFFFFF]">
                       {score ?? "—"}/100
                     </p>
                   </div>
@@ -1068,24 +1068,24 @@ export default function InterviewPanel() {
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-emerald-400">
+                <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#E4E4E7]">
                     <CheckCircle2 className="h-4 w-4" />
                     Strengths
                   </h3>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F8FAFC]">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#FFFFFF]">
                     {(report.strengths || []).map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA]">
                     <ShieldCheck className="h-4 w-4" />
                     Areas to Improve
                   </h3>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F8FAFC]">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#FFFFFF]">
                     {(report.weaknesses || []).map((w, i) => (
                       <li key={i}>{w}</li>
                     ))}
@@ -1093,15 +1093,15 @@ export default function InterviewPanel() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                <h3 className="text-sm font-semibold text-[#22D3EE]">
+              <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                <h3 className="text-sm font-semibold text-[#FFFFFF]">
                   Recommended Topics to Study
                 </h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(report.recommendedTopics || []).map((t, i) => (
                     <span
                       key={i}
-                      className="rounded-lg bg-[#0B1728] px-3 py-1 text-xs text-[#F8FAFC]"
+                      className="rounded-lg bg-[#080808] px-3 py-1 text-xs text-[#FFFFFF]"
                     >
                       {t}
                     </span>
@@ -1110,7 +1110,7 @@ export default function InterviewPanel() {
               </div>
             </div>
           ) : (
-            <p className="text-sm text-[#94A3B8]">
+            <p className="text-sm text-[#A1A1AA]">
               No report data available.
             </p>
           )}

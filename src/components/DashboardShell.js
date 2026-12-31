@@ -75,16 +75,16 @@ function SidebarContent({
   }
 
   return (
-    <div className="flex h-full flex-col justify-between bg-[#070B16]/95 text-[#F8FAFC] backdrop-blur-xl">
+    <div className="flex h-full flex-col justify-between bg-[#080808] text-[#FFFFFF]">
       <div className="flex min-h-0 flex-1 flex-col">
         {/* Brand Header */}
-        <div className="flex items-center justify-between border-b border-slate-800/70 px-4 py-4">
+        <div className="flex items-center justify-between border-b border-[#252525] px-4 py-4">
           {(!collapsed || isMobile) && <BrandLogo href="/" size="sm" />}
           {!isMobile && (
             <button
               type="button"
               onClick={() => setCollapsed((prev) => !prev)}
-              className="rounded-lg border border-slate-800 bg-[#0D1322] p-1.5 text-[#94A3B8] transition-colors hover:border-[#3B82F6]/45 hover:text-[#22D3EE]"
+              className="rounded-lg border border-[#252525] bg-[#141414] p-1.5 text-[#A1A1AA] transition-colors hover:border-white/40 hover:text-white"
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {collapsed ? (
@@ -98,7 +98,7 @@ function SidebarContent({
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg border border-slate-800 bg-[#0D1322] p-1.5 text-[#94A3B8]"
+              className="rounded-lg border border-[#252525] bg-[#141414] p-1.5 text-[#A1A1AA]"
               aria-label="Close navigation drawer"
             >
               <X className="h-4 w-4" />
@@ -106,12 +106,12 @@ function SidebarContent({
           )}
         </div>
 
-        {/* Grouped Navigation */}
+        {/* Navigation */}
         <nav className="mt-3 flex-1 space-y-5 overflow-y-auto px-2.5 pb-4" aria-label="Dashboard navigation">
           {navGroups.map((section) => (
             <div key={section.group}>
               {(!collapsed || isMobile) && (
-                <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-[#71717A]">
                   {section.group}
                 </p>
               )}
@@ -122,8 +122,8 @@ function SidebarContent({
 
                   const baseClass = `group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? "bg-gradient-to-r from-[#3B82F6]/20 to-[#8B5CF6]/15 text-white border border-[#3B82F6]/35 shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)]"
-                      : "border border-transparent text-[#94A3B8] hover:bg-white/[0.04] hover:text-[#F8FAFC]"
+                      ? "bg-gradient-to-r from-[#1D1D1D] to-[#111111] text-white border border-white/25 shadow-[0_6px_18px_-8px_rgba(255,255,255,0.2)]"
+                      : "border border-transparent text-[#A1A1AA] hover:bg-[#141414] hover:text-white"
                   }`;
 
                   if (onSelectTab && (item.id === "dashboard" || item.id === "chat")) {
@@ -140,7 +140,7 @@ function SidebarContent({
                       >
                         <Icon
                           className={`h-4 w-4 shrink-0 transition-colors ${
-                            active ? "text-[#22D3EE]" : "text-[#94A3B8] group-hover:text-white"
+                            active ? "text-white" : "text-[#71717A] group-hover:text-white"
                           }`}
                         />
                         {(!collapsed || isMobile) && <span className="truncate">{item.label}</span>}
@@ -160,7 +160,7 @@ function SidebarContent({
                     >
                       <Icon
                         className={`h-4 w-4 shrink-0 transition-colors ${
-                          active ? "text-[#22D3EE]" : "text-[#94A3B8] group-hover:text-white"
+                          active ? "text-white" : "text-[#71717A] group-hover:text-white"
                         }`}
                       />
                       {(!collapsed || isMobile) && <span className="truncate">{item.label}</span>}
@@ -174,18 +174,18 @@ function SidebarContent({
       </div>
 
       {/* Profile & Logout */}
-      <div className="border-t border-slate-800/70 p-3">
+      <div className="border-t border-[#252525] p-3">
         <Link
           href="/dashboard/profile"
-          className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-[#0D1322] p-2.5 transition-colors hover:border-[#3B82F6]/40"
+          className="flex items-center gap-3 rounded-xl border border-[#252525] bg-[#0D0D0D] p-2.5 transition-colors hover:border-white/35"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#8B5CF6] text-xs font-bold text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#303030] bg-[#141414] text-xs font-bold text-white">
             FA
           </div>
           {(!collapsed || isMobile) && (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-[#F8FAFC]">Student Account</p>
-              <p className="truncate text-[11px] text-[#94A3B8]">Fresher Workspace</p>
+              <p className="truncate text-xs font-semibold text-white">Student Account</p>
+              <p className="truncate text-[11px] text-[#71717A]">Fresher Workspace</p>
             </div>
           )}
         </Link>
@@ -194,7 +194,7 @@ function SidebarContent({
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-red-500/10 hover:text-red-300"
+          className="mt-2 flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:bg-[#141414] hover:text-white"
         >
           <LogOut className="h-4 w-4 shrink-0" />
           {(!collapsed || isMobile) && (
@@ -248,10 +248,10 @@ export default function DashboardShell({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#050811] text-[#F8FAFC]">
+    <div className="flex min-h-screen bg-[#000000] text-[#FFFFFF]">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-slate-800/70 transition-all duration-200 lg:block ${
+        className={`hidden shrink-0 border-r border-[#252525] transition-all duration-200 lg:block ${
           collapsed ? "w-[74px]" : "w-64"
         }`}
       >
@@ -273,10 +273,10 @@ export default function DashboardShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] border-r border-slate-800">
+          <aside className="relative z-10 w-72 max-w-[85vw] border-r border-[#252525]">
             <SidebarContent
               isMobile
               collapsed={collapsed}
@@ -294,40 +294,40 @@ export default function DashboardShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/70 bg-[#050811]/85 px-4 py-3.5 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#252525] bg-[#000000]/90 px-4 py-3.5 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-xl border border-slate-800 bg-[#0D1322] p-2 text-[#94A3B8] hover:border-[#3B82F6]/45 hover:text-white lg:hidden"
+              className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-2 text-[#A1A1AA] hover:border-white/40 hover:text-white lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-[#F8FAFC] sm:text-lg">
+              <h1 className="text-base font-bold tracking-tight text-[#FFFFFF] sm:text-lg">
                 {title}
               </h1>
-              <p className="hidden text-xs text-[#94A3B8] sm:block">{subtitle}</p>
+              <p className="hidden text-xs text-[#A1A1AA] sm:block">{subtitle}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
             <Link
               href="/dashboard/notifications"
-              className="relative rounded-xl border border-slate-800 bg-[#0D1322] p-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6]/45 hover:text-[#22D3EE]"
+              className="relative rounded-xl border border-[#252525] bg-[#0D0D0D] p-2 text-[#A1A1AA] transition-colors hover:border-white/40 hover:text-white"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-black">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
             </Link>
             <Link
               href="/dashboard/resume"
-              className="hidden rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 sm:inline-flex"
+              className="btn-silver-sweep hidden rounded-xl px-3.5 py-2 text-xs font-semibold sm:inline-flex"
             >
               Build Resume
             </Link>

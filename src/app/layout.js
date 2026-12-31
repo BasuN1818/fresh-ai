@@ -22,7 +22,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#07111F] text-[#F8FAFC]">
+      <body className="font-sans antialiased bg-[#000000] text-[#FFFFFF]">
         {children}
       </body>
     </html>

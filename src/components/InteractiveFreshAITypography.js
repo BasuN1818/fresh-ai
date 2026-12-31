@@ -122,11 +122,11 @@ export default function InteractiveFreshAITypography() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-label="Interactive FreshAI Typography"
-      className="relative w-full overflow-hidden border-t border-slate-800/70 bg-[#050811] py-20 sm:py-28"
+      className="relative w-full overflow-hidden border-t border-[#252525] bg-[#000000] py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#3B82F6]/15 via-[#8B5CF6]/15 to-[#22D3EE]/15 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-3xl"
       />
 
       <div className="relative z-10 flex w-full flex-col items-center justify-center px-2 text-center">
@@ -134,10 +134,10 @@ export default function InteractiveFreshAITypography() {
           {LETTERS.map((char, idx) => {
             const st = letterStyles[idx];
             const isAI = idx >= 5;
-            const glowAlpha = (0.18 + st.proximity * 0.55).toFixed(2);
+            const glowAlpha = (0.12 + st.proximity * 0.45).toFixed(2);
             const baseGradient = isAI
-              ? "linear-gradient(135deg, #22D3EE 0%, #3B82F6 50%, #8B5CF6 100%)"
-              : "linear-gradient(135deg, #F8FAFC 0%, #93C5FD 55%, #A78BFA 100%)";
+              ? "linear-gradient(135deg, #FFFFFF 0%, #D4D4D8 55%, #71717A 100%)"
+              : "linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 60%, #52525B 100%)";
 
             return (
               <span
@@ -151,7 +151,7 @@ export default function InteractiveFreshAITypography() {
                   WebkitBackgroundClip: "text",
                   backgroundClip: "text",
                   color: "transparent",
-                  filter: `drop-shadow(0 0 ${Math.round(8 + st.proximity * 22)}px rgba(59, 130, 246, ${glowAlpha}))`,
+                  filter: `drop-shadow(0 0 ${Math.round(6 + st.proximity * 20)}px rgba(255, 255, 255, ${glowAlpha}))`,
                   transitionDelay: inView ? `${idx * 45}ms` : "0ms",
                 }}
                 className={`inline-block text-[20vw] font-black leading-[0.88] tracking-tighter sm:text-[19.5vw] lg:text-[18.5vw] ${
@@ -163,7 +163,7 @@ export default function InteractiveFreshAITypography() {
             );
           })}
         </div>
-        <p className="mt-6 text-xs font-medium uppercase tracking-[0.32em] text-[#94A3B8]">
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.32em] text-[#71717A]">
           Innovate Beyond Limits
         </p>
       </div>

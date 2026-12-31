@@ -116,13 +116,13 @@ export default function NotificationsPage() {
       <div className="space-y-6">
         <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
           <div>
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <Bell className="h-4 w-4 text-[#3B82F6]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <Bell className="h-4 w-4 text-[#FFFFFF]" />
               Notification Centre ({unreadCount} unread)
             </h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               Email delivery status:{" "}
-              <span className="text-[#22D3EE]">
+              <span className="text-[#FFFFFF]">
                 {emailConfigured
                   ? "Configured (Resend)"
                   : "Requires RESEND_API_KEY in .env.local"}
@@ -135,16 +135,16 @@ export default function NotificationsPage() {
               type="button"
               onClick={sendTestNotification}
               disabled={sendingTest}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#050811] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#252525]/80 bg-[#000000] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#FFFFFF]/50"
             >
-              <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <Mail className="h-3.5 w-3.5 text-[#FFFFFF]" />
               {sendingTest ? "Sending..." : "Send Test Notification"}
             </button>
             <button
               type="button"
               onClick={markAllRead}
               disabled={unreadCount === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl btn-silver-sweep border border-[#333333] px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-50"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               Mark All Read
@@ -160,7 +160,7 @@ export default function NotificationsPage() {
         )}
 
         {notice && (
-          <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-3.5 text-xs text-cyan-200">
+          <div className="rounded-xl border border-white/40/30 bg-white/10 p-3.5 text-xs text-cyan-200">
             {notice}
           </div>
         )}
@@ -173,8 +173,8 @@ export default function NotificationsPage() {
               onClick={() => setFilter(cat)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                 filter === cat
-                  ? "bg-cyan-400/15 text-[#22D3EE]"
-                  : "bg-[#101F33] text-[#94A3B8]"
+                  ? "bg-white/15 text-[#FFFFFF]"
+                  : "bg-[#0D0D0D] text-[#A1A1AA]"
               }`}
             >
               {cat}
@@ -183,12 +183,12 @@ export default function NotificationsPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center gap-2 text-sm text-[#94A3B8]">
-            <Loader2 className="h-4 w-4 animate-spin text-[#22D3EE]" />
+          <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#FFFFFF]" />
             Loading notifications...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0B1728] p-8 text-center text-sm text-[#94A3B8]">
+          <div className="rounded-2xl border border-dashed border-[#252525] bg-[#080808] p-8 text-center text-sm text-[#A1A1AA]">
             No notifications in this view.
           </div>
         ) : (
@@ -198,25 +198,25 @@ export default function NotificationsPage() {
                 key={n.id}
                 className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center ${
                   n.read
-                    ? "border-slate-800 bg-[#0B1728]"
-                    : "border-cyan-400/30 bg-[#101F33]"
+                    ? "border-[#252525] bg-[#080808]"
+                    : "border-white/40/30 bg-[#0D0D0D]"
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-cyan-400/10 px-2 py-0.5 text-[10px] font-semibold text-[#22D3EE]">
+                    <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]">
                       {n.category}
                     </span>
                     {!n.read && (
-                      <span className="h-2 w-2 rounded-full bg-[#22D3EE]" />
+                      <span className="h-2 w-2 rounded-full bg-[#FFFFFF]" />
                     )}
-                    <h3 className="text-sm font-bold text-[#F8FAFC]">{n.title}</h3>
+                    <h3 className="text-sm font-bold text-[#FFFFFF]">{n.title}</h3>
                   </div>
-                  <p className="mt-1 text-xs text-[#94A3B8]">{n.description}</p>
+                  <p className="mt-1 text-xs text-[#A1A1AA]">{n.description}</p>
                   {n.link && (
                     <Link
                       href={n.link}
-                      className="mt-1.5 inline-block text-xs font-medium text-[#22D3EE] hover:underline"
+                      className="mt-1.5 inline-block text-xs font-medium text-[#FFFFFF] hover:underline"
                     >
                       Open related page →
                     </Link>
@@ -228,7 +228,7 @@ export default function NotificationsPage() {
                     <button
                       type="button"
                       onClick={() => markRead(n.id)}
-                      className="rounded-lg border border-slate-700 p-2 text-[#22D3EE]"
+                      className="rounded-lg border border-[#252525] p-2 text-[#FFFFFF]"
                       title="Mark as read"
                     >
                       <Check className="h-4 w-4" />
@@ -237,7 +237,7 @@ export default function NotificationsPage() {
                   <button
                     type="button"
                     onClick={() => deleteNotif(n.id)}
-                    className="rounded-lg border border-slate-700 p-2 text-[#94A3B8] hover:text-red-400"
+                    className="rounded-lg border border-[#252525] p-2 text-[#A1A1AA] hover:text-red-400"
                     title="Delete notification"
                   >
                     <Trash2 className="h-4 w-4" />

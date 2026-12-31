@@ -58,34 +58,34 @@ export default function TargetRoleSelector({
 
   return (
     <div ref={containerRef} className="relative space-y-2">
-      {label && <label className="block text-xs text-[#94A3B8]">{label}</label>}
+      {label && <label className="block text-xs text-[#A1A1AA]">{label}</label>}
 
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-left text-sm text-[#F8FAFC] transition-colors hover:border-cyan-400/50"
+        className="flex w-full items-center justify-between rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-left text-sm text-[#FFFFFF] transition-colors hover:border-white/40/50"
       >
         <span className="truncate">{displayLabel}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${
-            open ? "rotate-180 text-[#22D3EE]" : ""
+          className={`h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform ${
+            open ? "rotate-180 text-[#FFFFFF]" : ""
           }`}
         />
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 z-40 mt-1 overflow-hidden rounded-xl border border-slate-700 bg-[#0B1728] shadow-2xl">
-          <div className="border-b border-slate-800 p-2.5">
+        <div className="absolute left-0 right-0 z-40 mt-1 overflow-hidden rounded-xl border border-[#252525] bg-[#080808] shadow-2xl">
+          <div className="border-b border-[#252525] p-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#94A3B8]" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#A1A1AA]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search roles (e.g. Cybersecurity, AI, React)..."
                 autoFocus
-                className="w-full rounded-lg border border-slate-700 bg-[#07111F] py-2 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-slate-500"
+                className="w-full rounded-lg border border-[#252525] bg-[#000000] py-2 pl-8 pr-3 text-xs text-[#FFFFFF] placeholder:text-[#71717A]"
               />
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function TargetRoleSelector({
           <div className="max-h-64 overflow-y-auto p-1.5">
             {filteredCategories.map((cat) => (
               <div key={cat.category} className="mb-2 last:mb-0">
-                <p className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#22D3EE]">
+                <p className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
                   {cat.category}
                 </p>
                 {cat.roles.map((role) => {
@@ -105,8 +105,8 @@ export default function TargetRoleSelector({
                       onClick={() => selectPredefined(role)}
                       className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors ${
                         selected
-                          ? "bg-cyan-400/15 font-semibold text-[#22D3EE]"
-                          : "text-[#F8FAFC] hover:bg-[#101F33]"
+                          ? "bg-white/15 font-semibold text-[#FFFFFF]"
+                          : "text-[#FFFFFF] hover:bg-[#0D0D0D]"
                       }`}
                     >
                       <span>{role}</span>
@@ -118,19 +118,19 @@ export default function TargetRoleSelector({
             ))}
 
             {filteredCategories.length === 0 && (
-              <p className="px-3 py-2 text-xs text-[#94A3B8]">
+              <p className="px-3 py-2 text-xs text-[#A1A1AA]">
                 No predefined role matches &ldquo;{search}&rdquo;.
               </p>
             )}
 
-            <div className="mt-1 border-t border-slate-800 pt-1">
+            <div className="mt-1 border-t border-[#252525] pt-1">
               <button
                 type="button"
                 onClick={selectCustomOption}
                 className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-semibold ${
                   isCustomMode
-                    ? "bg-cyan-400/15 text-[#22D3EE]"
-                    : "text-[#22D3EE] hover:bg-[#101F33]"
+                    ? "bg-white/15 text-[#FFFFFF]"
+                    : "text-[#FFFFFF] hover:bg-[#0D0D0D]"
                 }`}
               >
                 <span>{CUSTOM_ROLE_OPTION}</span>
@@ -147,7 +147,7 @@ export default function TargetRoleSelector({
           value={customInputValue}
           onChange={(e) => onChange(e.target.value || CUSTOM_ROLE_OPTION)}
           placeholder="Enter your target career role (e.g. Blockchain Developer)"
-          className="w-full rounded-xl border border-cyan-400/40 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500"
+          className="w-full rounded-xl border border-white/40/40 bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#71717A]"
         />
       )}
     </div>

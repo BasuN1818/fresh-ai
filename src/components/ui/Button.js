@@ -8,19 +8,18 @@ export default function Button({
   ...props
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]/60 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(255,255,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45";
 
   const variants = {
-    primary:
-      "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.45)] hover:brightness-110 hover:-translate-y-0.5",
+    primary: "btn-silver-sweep text-white",
     secondary:
-      "border border-slate-700/80 bg-[#0D1322]/90 text-[#F8FAFC] hover:border-[#3B82F6]/50 hover:bg-[#131B2E]",
+      "border border-[#252525] bg-[#0D0D0D] text-[#FFFFFF] hover:bg-[#1A1A1A] hover:border-white/40",
     ghost:
-      "text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]",
+      "border border-transparent text-[#A1A1AA] hover:bg-white/5 hover:text-[#FFFFFF]",
     danger:
-      "border border-red-500/35 bg-red-500/15 text-red-300 hover:bg-red-500/25 hover:border-red-400/50",
+      "border border-[#3F3F46] bg-[#141414] text-[#E4E4E7] hover:bg-[#27272A] hover:border-white/50",
     icon:
-      "border border-slate-800 bg-[#0D1322] text-[#94A3B8] hover:border-[#3B82F6]/45 hover:text-[#22D3EE]",
+      "border border-[#252525] bg-[#0D0D0D] text-[#A1A1AA] hover:bg-[#181818] hover:border-white/40 hover:text-[#FFFFFF]",
   };
 
   const sizes = {

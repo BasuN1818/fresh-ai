@@ -41,8 +41,8 @@ function renderMessageWithLinks(text, isUser) {
       const [, label, href] = match;
       const isInternal = href.startsWith("/");
       const linkClass = isUser
-        ? "underline font-semibold text-[#07111F]"
-        : "underline font-semibold text-[#22D3EE] hover:text-cyan-300";
+        ? "underline font-semibold text-[#000000]"
+        : "underline font-semibold text-[#FFFFFF] hover:text-[#E4E4E7]";
       if (isInternal) {
         return (
           <Link key={i} href={href} className={linkClass}>
@@ -294,18 +294,18 @@ export default function DashboardPage() {
           <section className="surface-card relative overflow-hidden rounded-2xl p-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-[#3B82F6]/20 to-[#8B5CF6]/20 blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-[#FFFFFF]/20 to-[#A1A1AA]/20 blur-3xl"
             />
             <div className="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3 py-1 text-xs font-semibold text-[#93C5FD]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#22D3EE]" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-3 py-1 text-xs font-semibold text-[#E4E4E7]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FFFFFF]" />
                   Fresher Career Workspace
                 </div>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#F8FAFC]">
+                <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#FFFFFF]">
                   Welcome back to FreshAI
                 </h2>
-                <p className="mt-1 max-w-xl text-sm text-[#94A3B8]">
+                <p className="mt-1 max-w-xl text-sm text-[#A1A1AA]">
                   Build your ATS-ready resume, practice real-time voice interviews, and ask
                   your AI career assistant anything about jobs and placements.
                 </p>
@@ -314,16 +314,16 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("chat")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.5)] transition-all hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
                 >
                   <Bot className="h-4 w-4" />
                   Open AI Career Chat
                 </button>
                 <Link
                   href="/dashboard/resume"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#050811]/80 px-4 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#252525]/80 bg-[#000000]/80 px-4 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#FFFFFF]/50"
                 >
-                  <FileText className="h-4 w-4 text-[#22D3EE]" />
+                  <FileText className="h-4 w-4 text-[#FFFFFF]" />
                   Resume &amp; ATS
                 </Link>
               </div>
@@ -333,60 +333,60 @@ export default function DashboardPage() {
           {/* 3D Interactive Status Cards */}
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <TiltCard className="p-5">
-              <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
                 <span>Career Profile</span>
-                <CheckCircle2 className="h-4 w-4 text-[#22D3EE]" />
+                <CheckCircle2 className="h-4 w-4 text-[#FFFFFF]" />
               </div>
-              <p className="mt-2 text-xl font-bold text-[#F8FAFC]">Auto-Fill Ready</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">Upload resume to extract skills</p>
+              <p className="mt-2 text-xl font-bold text-[#FFFFFF]">Auto-Fill Ready</p>
+              <p className="mt-1 text-xs text-[#A1A1AA]">Upload resume to extract skills</p>
               <Link
                 href="/dashboard/profile"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
               >
                 Open Career Profile <ArrowRight className="h-3 w-3" />
               </Link>
             </TiltCard>
 
             <TiltCard className="p-5">
-              <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
                 <span>ATS Resume</span>
-                <FileText className="h-4 w-4 text-[#3B82F6]" />
+                <FileText className="h-4 w-4 text-[#FFFFFF]" />
               </div>
-              <p className="mt-2 text-xl font-bold text-[#F8FAFC]">Builder &amp; Score</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">A4 PDF export &amp; JD matching</p>
+              <p className="mt-2 text-xl font-bold text-[#FFFFFF]">Builder &amp; Score</p>
+              <p className="mt-1 text-xs text-[#A1A1AA]">A4 PDF export &amp; JD matching</p>
               <Link
                 href="/dashboard/resume"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
               >
                 Open Resume Builder <ArrowRight className="h-3 w-3" />
               </Link>
             </TiltCard>
 
             <TiltCard className="p-5">
-              <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
                 <span>AI Live Interview</span>
-                <Mic className="h-4 w-4 text-[#8B5CF6]" />
+                <Mic className="h-4 w-4 text-[#A1A1AA]" />
               </div>
-              <p className="mt-2 text-xl font-bold text-[#F8FAFC]">5 Rounds</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">Voice practice &amp; evaluation</p>
+              <p className="mt-2 text-xl font-bold text-[#FFFFFF]">5 Rounds</p>
+              <p className="mt-1 text-xs text-[#A1A1AA]">Voice practice &amp; evaluation</p>
               <Link
                 href="/dashboard/interview"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
               >
                 Practice now <ArrowRight className="h-3 w-3" />
               </Link>
             </TiltCard>
 
             <TiltCard className="p-5">
-              <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
                 <span>Skill Gap Analyzer</span>
-                <Target className="h-4 w-4 text-[#22D3EE]" />
+                <Target className="h-4 w-4 text-[#FFFFFF]" />
               </div>
-              <p className="mt-2 text-xl font-bold text-[#F8FAFC]">50+ Roles</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">Predefined &amp; custom role paths</p>
+              <p className="mt-2 text-xl font-bold text-[#FFFFFF]">50+ Roles</p>
+              <p className="mt-1 text-xs text-[#A1A1AA]">Predefined &amp; custom role paths</p>
               <Link
                 href="/dashboard/skill-gap"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
               >
                 Analyze skills <ArrowRight className="h-3 w-3" />
               </Link>
@@ -399,31 +399,31 @@ export default function DashboardPage() {
             <div className="space-y-6 lg:col-span-7">
               <section className="surface-card rounded-2xl p-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-                    <Briefcase className="h-4 w-4 text-[#3B82F6]" />
+                  <h3 className="flex items-center gap-2 text-base font-semibold text-[#FFFFFF]">
+                    <Briefcase className="h-4 w-4 text-[#FFFFFF]" />
                     Job Recommendations &amp; Tracker
                   </h3>
                   <Link
                     href="/dashboard/job-recommendations"
-                    className="text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                    className="text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
                   >
                     Open Job Board
                   </Link>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">
                   Browse verified remote openings, save roles, and track your application
                   status in one place.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <Link
                     href="/dashboard/job-recommendations"
-                    className="rounded-xl border border-slate-700/80 bg-[#050811] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50"
+                    className="rounded-xl border border-[#252525]/80 bg-[#000000] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#FFFFFF]/50"
                   >
                     Browse Verified Jobs
                   </Link>
                   <Link
                     href="/dashboard/recommendations"
-                    className="rounded-xl border border-slate-700/80 bg-[#050811] px-4 py-2 text-xs font-semibold text-[#22D3EE] transition-colors hover:border-[#22D3EE]/50"
+                    className="rounded-xl border border-[#252525]/80 bg-[#000000] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#FFFFFF]/50"
                   >
                     View Career Role Matches
                   </Link>
@@ -435,26 +435,26 @@ export default function DashboardPage() {
             <div className="lg:col-span-5">
               <section className="surface-card rounded-2xl p-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-                    <Bot className="h-4 w-4 text-[#22D3EE]" />
+                  <h3 className="flex items-center gap-2 text-base font-semibold text-[#FFFFFF]">
+                    <Bot className="h-4 w-4 text-[#FFFFFF]" />
                     Recent AI Conversations
                   </h3>
                   <button
                     type="button"
                     onClick={() => setActiveTab("chat")}
-                    className="text-xs font-medium text-[#3B82F6] hover:text-[#22D3EE]"
+                    className="text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
                   >
                     Open Chat
                   </button>
                 </div>
 
                 {chats.length === 0 ? (
-                  <div className="mt-4 rounded-xl border border-dashed border-slate-700/80 bg-[#050811]/70 p-6 text-center">
-                    <p className="text-sm text-[#94A3B8]">No conversations yet.</p>
+                  <div className="mt-4 rounded-xl border border-dashed border-[#252525]/80 bg-[#000000]/70 p-6 text-center">
+                    <p className="text-sm text-[#A1A1AA]">No conversations yet.</p>
                     <button
                       type="button"
                       onClick={() => setActiveTab("chat")}
-                      className="mt-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white"
+                      className="mt-3 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2 text-xs font-semibold text-white"
                     >
                       Start Career Chat
                     </button>
@@ -469,12 +469,12 @@ export default function DashboardPage() {
                           loadChat(chat.id);
                           setActiveTab("chat");
                         }}
-                        className="flex w-full items-center justify-between rounded-xl border border-slate-800/80 bg-[#050811]/80 p-3 text-left transition-colors hover:border-[#3B82F6]/45"
+                        className="flex w-full items-center justify-between rounded-xl border border-[#252525]/80 bg-[#000000]/80 p-3 text-left transition-colors hover:border-[#FFFFFF]/45"
                       >
-                        <span className="truncate text-sm font-medium text-[#F8FAFC]">
+                        <span className="truncate text-sm font-medium text-[#FFFFFF]">
                           {chat.title || "Career Conversation"}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" />
                       </button>
                     ))}
                   </div>
@@ -492,7 +492,7 @@ export default function DashboardPage() {
               type="button"
               onClick={createNewChat}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-3 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] transition-all hover:brightness-110"
+              className="flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-3 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)] transition-all hover:brightness-110"
             >
               <MessageSquarePlus className="h-4 w-4" />
               New Conversation
@@ -506,8 +506,8 @@ export default function DashboardPage() {
                     key={chat.id}
                     className={`group flex items-center justify-between rounded-xl px-3 py-2 text-xs transition-all ${
                       isActive
-                        ? "border border-[#3B82F6]/35 bg-[#3B82F6]/15 text-white"
-                        : "border border-transparent text-[#94A3B8] hover:bg-white/[0.04] hover:text-[#F8FAFC]"
+                        ? "border border-[#FFFFFF]/35 bg-[#FFFFFF]/15 text-white"
+                        : "border border-transparent text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#FFFFFF]"
                     }`}
                   >
                     {renamingChatId === chat.id ? (
@@ -517,7 +517,7 @@ export default function DashboardPage() {
                           value={renameValue}
                           onChange={(e) => setRenameValue(e.target.value)}
                           onKeyDown={(e) => e.key === "Enter" && saveRename(chat.id)}
-                          className="w-full rounded bg-[#050811] px-2 py-1 text-xs text-white"
+                          className="w-full rounded bg-[#000000] px-2 py-1 text-xs text-white"
                           autoFocus
                         />
                         <button
@@ -525,7 +525,7 @@ export default function DashboardPage() {
                           onClick={() => saveRename(chat.id)}
                           aria-label="Save chat title"
                         >
-                          <Check className="h-3.5 w-3.5 text-[#22D3EE]" />
+                          <Check className="h-3.5 w-3.5 text-[#FFFFFF]" />
                         </button>
                       </div>
                     ) : (
@@ -545,7 +545,7 @@ export default function DashboardPage() {
                               setRenameValue(chat.title || "");
                             }}
                             aria-label="Rename chat"
-                            className="hover:text-[#22D3EE]"
+                            className="hover:text-[#FFFFFF]"
                           >
                             <Edit3 className="h-3 w-3" />
                           </button>
@@ -578,13 +578,13 @@ export default function DashboardPage() {
             <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#3B82F6]/30 bg-gradient-to-br from-[#3B82F6]/20 to-[#8B5CF6]/20 text-[#22D3EE] shadow-[0_0_30px_-6px_rgba(59,130,246,0.4)]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FFFFFF]/30 bg-gradient-to-br from-[#FFFFFF]/20 to-[#A1A1AA]/20 text-[#FFFFFF] shadow-[0_0_30px_-6px_rgba(255,255,255,0.4)]">
                     <Bot className="h-7 w-7" />
                   </div>
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-[#F8FAFC]">
+                  <h3 className="mt-4 text-xl font-bold tracking-tight text-[#FFFFFF]">
                     FreshAI Career Assistant
                   </h3>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#94A3B8]">
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A1A1AA]">
                     Upload your PDF/DOCX resume, share a GitHub or portfolio URL, ask for
                     tailored job recommendations, or explore FreshAI tools.
                   </p>
@@ -594,7 +594,7 @@ export default function DashboardPage() {
                         key={prompt}
                         type="button"
                         onClick={() => sendMessage(null, prompt)}
-                        className="group rounded-xl border border-slate-800 bg-[#050811]/85 p-3.5 text-left text-xs text-[#94A3B8] transition-all hover:-translate-y-0.5 hover:border-[#3B82F6]/50 hover:text-[#F8FAFC]"
+                        className="group rounded-xl border border-[#252525] bg-[#000000]/85 p-3.5 text-left text-xs text-[#A1A1AA] transition-all hover:-translate-y-0.5 hover:border-[#FFFFFF]/50 hover:text-[#FFFFFF]"
                       >
                         <span className="line-clamp-2">{prompt}</span>
                       </button>
@@ -614,8 +614,8 @@ export default function DashboardPage() {
                       <div
                         className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[78%] ${
                           isUser
-                            ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] font-medium text-white shadow-[0_8px_24px_-8px_rgba(59,130,246,0.45)]"
-                            : "border border-slate-800/90 bg-[#090E1B] text-[#F8FAFC]"
+                            ? "btn-silver-sweep border border-[#333333] font-medium text-white shadow-[0_8px_24px_-8px_rgba(255,255,255,0.45)]"
+                            : "border border-[#252525]/90 bg-[#080808] text-[#FFFFFF]"
                         }`}
                       >
                         <p className="whitespace-pre-wrap">
@@ -624,7 +624,7 @@ export default function DashboardPage() {
                         {msg.createdAt && (
                           <p
                             className={`mt-1.5 text-[10px] ${
-                              isUser ? "text-white/75" : "text-[#94A3B8]"
+                              isUser ? "text-white/75" : "text-[#A1A1AA]"
                             }`}
                           >
                             {new Date(msg.createdAt).toLocaleTimeString([], {
@@ -640,11 +640,11 @@ export default function DashboardPage() {
               )}
               {loading && (
                 <div className="animate-message-in flex justify-start">
-                  <div className="inline-flex items-center gap-2.5 rounded-2xl border border-slate-800 bg-[#090E1B] px-4 py-3 text-xs text-[#94A3B8]">
+                  <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#252525] bg-[#080808] px-4 py-3 text-xs text-[#A1A1AA]">
                     <div className="flex items-center gap-1">
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
+                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#A1A1AA]" />
+                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
                     </div>
                     <span>FreshAI is thinking...</span>
                   </div>
@@ -656,10 +656,10 @@ export default function DashboardPage() {
             {/* Redesigned Gradient-Bordered Chat Input */}
             <form
               onSubmit={(e) => sendMessage(e)}
-              className="border-t border-slate-800/80 bg-[#070B16] p-3 sm:p-4"
+              className="border-t border-[#252525]/80 bg-[#070B16] p-3 sm:p-4"
             >
               {selectedFile && (
-                <div className="mb-2.5 flex items-center justify-between rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/10 px-3 py-2 text-xs text-[#93C5FD]">
+                <div className="mb-2.5 flex items-center justify-between rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-3 py-2 text-xs text-[#E4E4E7]">
                   <span className="truncate font-medium">
                     Attached: {selectedFile.name}
                   </span>
@@ -677,8 +677,8 @@ export default function DashboardPage() {
                 </div>
               )}
 
-              <div className="rounded-2xl bg-gradient-to-r from-[#3B82F6]/35 via-[#8B5CF6]/35 to-[#22D3EE]/35 p-[1px] transition-all focus-within:from-[#3B82F6] focus-within:via-[#8B5CF6] focus-within:to-[#22D3EE] focus-within:shadow-[0_0_24px_-6px_rgba(59,130,246,0.45)]">
-                <div className="flex items-center gap-2 rounded-[15px] bg-[#050811] px-2.5 py-2">
+              <div className="rounded-2xl bg-gradient-to-r from-[#FFFFFF]/35 via-[#A1A1AA]/35 to-[#FFFFFF]/35 p-[1px] transition-all focus-within:from-[#FFFFFF] focus-within:via-[#A1A1AA] focus-within:to-[#FFFFFF] focus-within:shadow-[0_0_24px_-6px_rgba(255,255,255,0.45)]">
+                <div className="flex items-center gap-2 rounded-[15px] bg-[#000000] px-2.5 py-2">
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -689,7 +689,7 @@ export default function DashboardPage() {
                   />
                   <label
                     htmlFor="chat-file-upload"
-                    className="cursor-pointer rounded-xl border border-slate-800 bg-[#0D1322] p-2.5 text-[#94A3B8] transition-colors hover:border-[#3B82F6]/50 hover:text-[#22D3EE]"
+                    className="cursor-pointer rounded-xl border border-[#252525] bg-[#0D0D0D] p-2.5 text-[#A1A1AA] transition-colors hover:border-[#FFFFFF]/50 hover:text-[#FFFFFF]"
                     title="Attach PDF, DOCX, DOC, TXT, or image (max 5 MB)"
                   >
                     <Paperclip className="h-4 w-4" />
@@ -700,17 +700,17 @@ export default function DashboardPage() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask about resumes, fresher jobs, interviews, or paste a portfolio URL..."
-                    className="flex-1 bg-transparent px-2 py-1.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 focus:outline-none focus:shadow-none"
+                    className="flex-1 bg-transparent px-2 py-1.5 text-sm text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:shadow-none"
                   />
 
-                  <span className="hidden font-mono text-[10px] text-slate-500 md:inline">
+                  <span className="hidden font-mono text-[10px] text-[#71717A] md:inline">
                     Enter ↵
                   </span>
 
                   <button
                     type="submit"
                     disabled={loading || (!input.trim() && !selectedFile)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.5)] transition-all hover:brightness-110 active:scale-95 disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.5)] transition-all hover:brightness-110 active:scale-95 disabled:opacity-45"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span className="hidden sm:inline">Send</span>

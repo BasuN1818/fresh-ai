@@ -125,7 +125,7 @@ export default function SettingsPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-700/80 bg-[#050811]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC]";
+    "w-full rounded-xl border border-[#252525]/80 bg-[#000000]/90 px-3.5 py-2.5 text-sm text-[#FFFFFF]";
 
   return (
     <DashboardShell
@@ -133,8 +133,8 @@ export default function SettingsPage() {
       subtitle="Manage account, resume, notification preferences, security, and privacy"
     >
       {loading ? (
-        <div className="flex items-center gap-2 text-sm text-[#94A3B8]">
-          <Loader2 className="h-4 w-4 animate-spin text-[#22D3EE]" />
+        <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
+          <Loader2 className="h-4 w-4 animate-spin text-[#FFFFFF]" />
           Loading settings...
         </div>
       ) : (
@@ -147,7 +147,7 @@ export default function SettingsPage() {
           )}
 
           {notice && (
-            <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-300">
+            <div className="flex items-start gap-2 rounded-xl border border-white/30/30 bg-white/10 p-3.5 text-xs text-[#E4E4E7]">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{notice}</span>
             </div>
@@ -156,37 +156,37 @@ export default function SettingsPage() {
           {/* Account Settings */}
           <form
             onSubmit={saveAccount}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6"
+            className="space-y-4 rounded-2xl border border-[#252525] bg-[#080808] p-6"
           >
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <User className="h-4 w-4 text-[#22D3EE]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <User className="h-4 w-4 text-[#FFFFFF]" />
               Account &amp; Personal Profile
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Full Name</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Full Name</label>
                 <input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Registered Email</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Registered Email</label>
                 <input value={email} disabled className={`${inputClass} opacity-60`} />
               </div>
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#07111F]"
+              className="rounded-xl bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#000000]"
             >
               Save Account
             </button>
           </form>
 
           {/* Resume Management */}
-          <section className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <FileText className="h-4 w-4 text-[#22D3EE]" />
+          <section className="rounded-2xl border border-[#252525] bg-[#080808] p-6">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <FileText className="h-4 w-4 text-[#FFFFFF]" />
               Resume Management
             </h2>
-            <p className="mt-2 text-xs text-[#94A3B8]">
+            <p className="mt-2 text-xs text-[#A1A1AA]">
               {resume?.fileName
                 ? `Uploaded resume: ${resume.fileName}`
                 : "No saved resume metadata on file."}
@@ -205,10 +205,10 @@ export default function SettingsPage() {
           {/* Notification & Email Preferences */}
           <form
             onSubmit={savePreferences}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6"
+            className="space-y-4 rounded-2xl border border-[#252525] bg-[#080808] p-6"
           >
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <Bell className="h-4 w-4 text-[#22D3EE]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <Bell className="h-4 w-4 text-[#FFFFFF]" />
               Notification &amp; Email Preferences
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -222,14 +222,14 @@ export default function SettingsPage() {
               ].map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#101F33] p-3 text-xs text-[#F8FAFC]"
+                  className="flex items-center justify-between rounded-xl border border-[#252525] bg-[#0D0D0D] p-3 text-xs text-[#FFFFFF]"
                 >
                   <span>{label}</span>
                   <input
                     type="checkbox"
                     checked={Boolean(prefs[key])}
                     onChange={(e) => setPrefs({ ...prefs, [key]: e.target.checked })}
-                    className="h-4 w-4 accent-[#22D3EE]"
+                    className="h-4 w-4 accent-[#FFFFFF]"
                   />
                 </label>
               ))}
@@ -237,7 +237,7 @@ export default function SettingsPage() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Digest Frequency</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Digest Frequency</label>
                 <select
                   value={prefs.digestFrequency}
                   onChange={(e) => setPrefs({ ...prefs, digestFrequency: e.target.value })}
@@ -249,7 +249,7 @@ export default function SettingsPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Preferred Locations</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Preferred Locations</label>
                 <input
                   value={prefs.preferredLocations}
                   onChange={(e) => setPrefs({ ...prefs, preferredLocations: e.target.value })}
@@ -258,7 +258,7 @@ export default function SettingsPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Quiet Hours</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Quiet Hours</label>
                 <input
                   value={prefs.quietHours}
                   onChange={(e) => setPrefs({ ...prefs, quietHours: e.target.value })}
@@ -270,7 +270,7 @@ export default function SettingsPage() {
 
             <button
               type="submit"
-              className="rounded-xl bg-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#07111F]"
+              className="rounded-xl bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#000000]"
             >
               Save Preferences
             </button>
@@ -279,10 +279,10 @@ export default function SettingsPage() {
           {/* Password & Security */}
           <form
             onSubmit={changePassword}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6"
+            className="space-y-4 rounded-2xl border border-[#252525] bg-[#080808] p-6"
           >
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <Lock className="h-4 w-4 text-[#22D3EE]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <Lock className="h-4 w-4 text-[#FFFFFF]" />
               Password &amp; Security
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -305,19 +305,19 @@ export default function SettingsPage() {
             </div>
             <button
               type="submit"
-              className="rounded-xl border border-slate-700 bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+              className="rounded-xl border border-[#252525] bg-[#0D0D0D] px-4 py-2 text-xs font-semibold text-[#FFFFFF]"
             >
               Update Password
             </button>
           </form>
 
           {/* Connected Services, Data Privacy & Account Deletion */}
-          <section className="space-y-3 rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <Shield className="h-4 w-4 text-[#22D3EE]" />
+          <section className="space-y-3 rounded-2xl border border-[#252525] bg-[#080808] p-6">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+              <Shield className="h-4 w-4 text-[#FFFFFF]" />
               Connected Services, Privacy &amp; Account Deletion
             </h2>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Connected AI providers: Local Ollama (Live Interview) &amp; Google Gemini
               (ATS/Career Analysis). All personal data is scoped to your user ID.
             </p>

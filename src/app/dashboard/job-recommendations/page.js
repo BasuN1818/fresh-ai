@@ -102,8 +102,8 @@ export default function JobRecommendationsPage() {
                 onClick={() => setTab(id)}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
                   tab === id
-                    ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]"
-                    : "bg-[#050811] text-[#94A3B8] hover:text-white"
+                    ? "btn-silver-sweep border border-[#333333] text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)]"
+                    : "bg-[#000000] text-[#A1A1AA] hover:text-white"
                 }`}
               >
                 {label}
@@ -120,7 +120,7 @@ export default function JobRecommendationsPage() {
         )}
 
         {feedMessage && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+          <div className="rounded-xl border border-[#252525]/30 bg-[#141414]/10 p-3.5 text-xs text-amber-200">
             {feedMessage}
           </div>
         )}
@@ -148,23 +148,23 @@ export default function JobRecommendationsPage() {
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 placeholder="Filter by location (e.g. India, Worldwide)..."
-                className="rounded-xl border border-slate-700/80 bg-[#050811]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC] sm:col-span-4"
+                className="rounded-xl border border-[#252525]/80 bg-[#000000]/90 px-3.5 py-2.5 text-sm text-[#FFFFFF] sm:col-span-4"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 sm:col-span-2"
+                className="rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)] transition-all hover:brightness-110 sm:col-span-2"
               >
                 Search
               </button>
             </form>
 
             {loading ? (
-              <div className="flex items-center gap-2 text-sm text-[#94A3B8]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#22D3EE]" />
+              <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#FFFFFF]" />
                 Loading verified jobs...
               </div>
             ) : filteredLive.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0B1728] p-8 text-center text-sm text-[#94A3B8]">
+              <div className="rounded-2xl border border-dashed border-[#252525] bg-[#080808] p-8 text-center text-sm text-[#A1A1AA]">
                 No matching verified jobs found. Try clearing filters or searching another
                 role.
               </div>
@@ -174,17 +174,17 @@ export default function JobRecommendationsPage() {
                   <TiltCard key={job.id} className="p-5">
                     <div className="flex h-full flex-col justify-between">
                       <div>
-                        <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#93C5FD]">
+                        <span className="rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E4E4E7]">
                           {job.jobType}
                         </span>
-                        <h3 className="mt-3 text-base font-bold text-[#F8FAFC]">
+                        <h3 className="mt-3 text-base font-bold text-[#FFFFFF]">
                           {job.title}
                         </h3>
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
                           <Building2 className="h-3.5 w-3.5" />
                           {job.company}
                         </p>
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
                           <MapPin className="h-3.5 w-3.5" />
                           {job.location}
                         </p>
@@ -192,7 +192,7 @@ export default function JobRecommendationsPage() {
                           {job.skills.map((s) => (
                             <span
                               key={s}
-                              className="rounded-md border border-slate-800 bg-[#050811] px-2 py-0.5 text-[11px] text-[#94A3B8]"
+                              className="rounded-md border border-[#252525] bg-[#000000] px-2 py-0.5 text-[11px] text-[#A1A1AA]"
                             >
                               {s}
                             </span>
@@ -200,11 +200,11 @@ export default function JobRecommendationsPage() {
                         </div>
                       </div>
 
-                      <div className="mt-5 flex items-center gap-2 border-t border-slate-800/80 pt-3">
+                      <div className="mt-5 flex items-center gap-2 border-t border-[#252525]/80 pt-3">
                         <button
                           type="button"
                           onClick={() => handleAction("save", job)}
-                          className="rounded-xl border border-slate-700/80 bg-[#050811] p-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6]/50 hover:text-[#22D3EE]"
+                          className="rounded-xl border border-[#252525]/80 bg-[#000000] p-2 text-[#A1A1AA] transition-colors hover:border-[#FFFFFF]/50 hover:text-[#FFFFFF]"
                           title="Save job"
                         >
                           <Bookmark className="h-4 w-4" />
@@ -212,7 +212,7 @@ export default function JobRecommendationsPage() {
                         <button
                           type="button"
                           onClick={() => handleAction("apply", job)}
-                          className="rounded-xl border border-slate-700/80 bg-[#050811] px-3 py-2 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50"
+                          className="rounded-xl border border-[#252525]/80 bg-[#000000] px-3 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#FFFFFF]/50"
                         >
                           Track
                         </button>
@@ -220,7 +220,7 @@ export default function JobRecommendationsPage() {
                           href={job.applyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] py-2 text-xs font-semibold text-white transition-all hover:brightness-110"
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl btn-silver-sweep border border-[#333333] py-2 text-xs font-semibold text-white transition-all hover:brightness-110"
                         >
                           Apply <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -236,16 +236,16 @@ export default function JobRecommendationsPage() {
         {tab === "saved" && (
           <div className="space-y-3">
             {savedJobs.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">No saved jobs yet.</p>
+              <p className="text-sm text-[#A1A1AA]">No saved jobs yet.</p>
             ) : (
               savedJobs.map((j) => (
                 <div
                   key={j.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#101F33] p-4"
+                  className="flex items-center justify-between rounded-xl border border-[#252525] bg-[#0D0D0D] p-4"
                 >
                   <div>
-                    <p className="text-sm font-bold text-[#F8FAFC]">{j.title}</p>
-                    <p className="text-xs text-[#94A3B8]">
+                    <p className="text-sm font-bold text-[#FFFFFF]">{j.title}</p>
+                    <p className="text-xs text-[#A1A1AA]">
                       {j.company} • {j.location}
                     </p>
                   </div>
@@ -254,14 +254,14 @@ export default function JobRecommendationsPage() {
                       href={j.applyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg bg-[#22D3EE] px-3 py-1.5 text-xs font-semibold text-[#07111F]"
+                      className="rounded-lg bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#000000]"
                     >
                       Open
                     </a>
                     <button
                       type="button"
                       onClick={() => handleRemove("savedJobs", j.id)}
-                      className="rounded-lg p-1.5 text-[#94A3B8] hover:text-red-400"
+                      className="rounded-lg p-1.5 text-[#A1A1AA] hover:text-red-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -275,26 +275,26 @@ export default function JobRecommendationsPage() {
         {tab === "tracker" && (
           <div className="space-y-3">
             {applications.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">No tracked applications yet.</p>
+              <p className="text-sm text-[#A1A1AA]">No tracked applications yet.</p>
             ) : (
               applications.map((a) => (
                 <div
                   key={a.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#101F33] p-4"
+                  className="flex items-center justify-between rounded-xl border border-[#252525] bg-[#0D0D0D] p-4"
                 >
                   <div>
-                    <p className="flex items-center gap-2 text-sm font-bold text-[#F8FAFC]">
-                      <Briefcase className="h-4 w-4 text-[#22D3EE]" />
+                    <p className="flex items-center gap-2 text-sm font-bold text-[#FFFFFF]">
+                      <Briefcase className="h-4 w-4 text-[#FFFFFF]" />
                       {a.title}
                     </p>
-                    <p className="text-xs text-[#94A3B8]">
-                      {a.company} • Status: <span className="text-[#22D3EE]">{a.status}</span>
+                    <p className="text-xs text-[#A1A1AA]">
+                      {a.company} • Status: <span className="text-[#FFFFFF]">{a.status}</span>
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleRemove("jobApplications", a.id)}
-                    className="rounded-lg p-1.5 text-[#94A3B8] hover:text-red-400"
+                    className="rounded-lg p-1.5 text-[#A1A1AA] hover:text-red-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

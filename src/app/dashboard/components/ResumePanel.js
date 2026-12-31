@@ -227,7 +227,7 @@ export default function ResumePanel() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500";
+    "w-full rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#71717A]";
 
   const previewSections = [
     ["PROFESSIONAL SUMMARY", form.summary],
@@ -244,15 +244,15 @@ export default function ResumePanel() {
   return (
     <div className="space-y-6">
       {/* Mode Switcher */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-4">
+      <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#252525] bg-[#080808] p-4">
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setMode("builder")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
               mode === "builder"
-                ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]"
-                : "bg-[#050811] text-[#94A3B8] hover:text-white"
+                ? "btn-silver-sweep border border-[#333333] text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)]"
+                : "bg-[#000000] text-[#A1A1AA] hover:text-white"
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -263,8 +263,8 @@ export default function ResumePanel() {
             onClick={() => setMode("ats")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
               mode === "ats"
-                ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]"
-                : "bg-[#050811] text-[#94A3B8] hover:text-white"
+                ? "btn-silver-sweep border border-[#333333] text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)]"
+                : "bg-[#000000] text-[#A1A1AA] hover:text-white"
             }`}
           >
             <FileSearch className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function ResumePanel() {
               value={template}
               onChange={(e) => setTemplate(e.target.value)}
               aria-label="Select resume template"
-              className="rounded-xl border border-slate-700 bg-[#101F33] px-3 py-2 text-xs font-medium text-[#F8FAFC]"
+              className="rounded-xl border border-[#252525] bg-[#0D0D0D] px-3 py-2 text-xs font-medium text-[#FFFFFF]"
             >
               <option value="ats">ATS Classic Template</option>
               <option value="modern">Modern Clean Template</option>
@@ -286,9 +286,9 @@ export default function ResumePanel() {
             <button
               type="button"
               onClick={handlePrintResume}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-cyan-400/50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#252525] bg-[#0D0D0D] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] hover:border-white/40/50"
             >
-              <Printer className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <Printer className="h-3.5 w-3.5 text-[#FFFFFF]" />
               Export / Print PDF
             </button>
           </div>
@@ -298,7 +298,7 @@ export default function ResumePanel() {
       {mode === "builder" ? (
         <div className="grid gap-6 xl:grid-cols-12">
           {/* Left Editing Panel */}
-          <div className="no-print space-y-5 rounded-2xl border border-slate-800 bg-[#0B1728] p-5 xl:col-span-6">
+          <div className="no-print space-y-5 rounded-2xl border border-[#252525] bg-[#080808] p-5 xl:col-span-6">
             {/* Step Tabs */}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {steps.map((s, idx) => (
@@ -308,8 +308,8 @@ export default function ResumePanel() {
                   onClick={() => setActiveStep(idx)}
                   className={`rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                     activeStep === idx
-                      ? "bg-cyan-400/15 text-[#22D3EE] border border-cyan-400/30"
-                      : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+                      ? "bg-cyan-400/15 text-[#FFFFFF] border border-white/40/30"
+                      : "bg-[#0D0D0D] text-[#A1A1AA] hover:text-white"
                   }`}
                 >
                   {idx + 1}. {s.label}
@@ -320,7 +320,7 @@ export default function ResumePanel() {
             {activeStep === 0 && (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Full Name *</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Full Name *</label>
                   <input
                     name="name"
                     value={form.name}
@@ -330,7 +330,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Target Role *</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Target Role *</label>
                   <input
                     name="role"
                     value={form.role}
@@ -340,7 +340,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Email *</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Email *</label>
                   <input
                     name="email"
                     type="email"
@@ -351,7 +351,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Phone</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Phone</label>
                   <input
                     name="phone"
                     value={form.phone}
@@ -361,7 +361,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Location</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Location</label>
                   <input
                     name="location"
                     value={form.location}
@@ -371,7 +371,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">LinkedIn URL</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">LinkedIn URL</label>
                   <input
                     name="linkedin"
                     value={form.linkedin}
@@ -381,7 +381,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs text-[#94A3B8]">GitHub / Portfolio URL</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">GitHub / Portfolio URL</label>
                   <input
                     name="github"
                     value={form.github}
@@ -396,7 +396,7 @@ export default function ResumePanel() {
             {activeStep === 1 && (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Professional Summary</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Professional Summary</label>
                   <textarea
                     name="summary"
                     rows={4}
@@ -407,7 +407,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Education</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Education</label>
                   <textarea
                     name="education"
                     rows={4}
@@ -423,7 +423,7 @@ export default function ResumePanel() {
             {activeStep === 2 && (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Skills</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Skills</label>
                   <textarea
                     name="skills"
                     rows={3}
@@ -434,7 +434,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Projects</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Projects</label>
                   <textarea
                     name="projects"
                     rows={5}
@@ -450,7 +450,7 @@ export default function ResumePanel() {
             {activeStep === 3 && (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Internships</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Internships</label>
                   <textarea
                     name="internships"
                     rows={3}
@@ -461,7 +461,7 @@ export default function ResumePanel() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Experience</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Experience</label>
                   <textarea
                     name="experience"
                     rows={2}
@@ -473,7 +473,7 @@ export default function ResumePanel() {
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs text-[#94A3B8]">Certifications</label>
+                    <label className="mb-1 block text-xs text-[#A1A1AA]">Certifications</label>
                     <textarea
                       name="certifications"
                       rows={2}
@@ -484,7 +484,7 @@ export default function ResumePanel() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs text-[#94A3B8]">Achievements</label>
+                    <label className="mb-1 block text-xs text-[#A1A1AA]">Achievements</label>
                     <textarea
                       name="achievements"
                       rows={2}
@@ -496,7 +496,7 @@ export default function ResumePanel() {
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#94A3B8]">Languages</label>
+                  <label className="mb-1 block text-xs text-[#A1A1AA]">Languages</label>
                   <input
                     name="languages"
                     value={form.languages}
@@ -509,13 +509,13 @@ export default function ResumePanel() {
             )}
 
             {/* Footer Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#252525] pt-4">
               <div className="flex gap-2">
                 <button
                   type="button"
                   disabled={activeStep === 0}
                   onClick={() => setActiveStep((s) => Math.max(0, s - 1))}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-[#94A3B8] disabled:opacity-40"
+                  className="rounded-xl border border-[#252525] px-4 py-2 text-xs font-medium text-[#A1A1AA] disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -523,7 +523,7 @@ export default function ResumePanel() {
                   type="button"
                   disabled={activeStep === steps.length - 1}
                   onClick={() => setActiveStep((s) => Math.min(steps.length - 1, s + 1))}
-                  className="rounded-xl bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#22D3EE] disabled:opacity-40"
+                  className="rounded-xl bg-[#0D0D0D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] disabled:opacity-40"
                 >
                   Next Section
                 </button>
@@ -531,14 +531,14 @@ export default function ResumePanel() {
               <button
                 type="button"
                 onClick={handleSaveDraft}
-                className="rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2 text-xs font-semibold text-[#07111F]"
+                className="rounded-xl bg-gradient-to-r from-[#FFFFFF] to-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#000000]"
               >
                 Save Draft
               </button>
             </div>
 
             {savedNotice && (
-              <p className="flex items-center gap-1.5 text-xs text-[#22D3EE]">
+              <p className="flex items-center gap-1.5 text-xs text-[#FFFFFF]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {savedNotice}
               </p>
@@ -604,7 +604,7 @@ export default function ResumePanel() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-5">
             <h3 className="text-lg font-bold text-[#F8FAFC]">ATS Resume Analyzer</h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Upload your resume and provide a job description to get an AI-powered ATS
               match breakdown with evidence.
             </p>
@@ -617,12 +617,12 @@ export default function ResumePanel() {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+              <label className="mb-1.5 block text-xs font-medium text-[#A1A1AA]">
                 Upload Resume (PDF, DOCX, DOC, TXT)
               </label>
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#07111F] p-5 text-center hover:border-cyan-400/50">
-                <Upload className="h-5 w-5 text-[#22D3EE]" />
-                <span className="mt-2 text-xs font-medium text-[#F8FAFC]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#252525] bg-[#000000] p-5 text-center hover:border-white/40/50">
+                <Upload className="h-5 w-5 text-[#FFFFFF]" />
+                <span className="mt-2 text-xs font-medium text-[#FFFFFF]">
                   {atsFile ? atsFile.name : "Click to select resume file"}
                 </span>
                 <input
@@ -636,7 +636,7 @@ export default function ResumePanel() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">Job Title</label>
+                <label className="mb-1 block text-xs text-[#A1A1AA]">Job Title</label>
                 <input
                   value={jobTitle}
                   onChange={(e) => setJobTitle(e.target.value)}
@@ -645,7 +645,7 @@ export default function ResumePanel() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#94A3B8]">
+                <label className="mb-1 block text-xs text-[#A1A1AA]">
                   Company (Optional)
                 </label>
                 <input
@@ -664,7 +664,7 @@ export default function ResumePanel() {
             />
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#94A3B8]">
+              <label className="mb-1.5 block text-xs font-medium text-[#A1A1AA]">
                 Target Job Description
               </label>
               <textarea
@@ -680,7 +680,7 @@ export default function ResumePanel() {
               type="button"
               onClick={handleRunAts}
               disabled={atsLoading}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFFFFF] to-[#FFFFFF] py-3 text-sm font-semibold text-[#000000] disabled:opacity-50"
             >
               {atsLoading ? (
                 <>
@@ -696,14 +696,14 @@ export default function ResumePanel() {
             </button>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-7">
+          <div className="space-y-4 rounded-2xl border border-[#252525] bg-[#080808] p-6 lg:col-span-7">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#F8FAFC]">ATS Analysis Results</h3>
+              <h3 className="text-lg font-bold text-[#FFFFFF]">ATS Analysis Results</h3>
               {atsResult && (
                 <button
                   type="button"
                   onClick={handleExportAts}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-3 py-1.5 text-xs font-semibold text-[#22D3EE]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#252525] bg-[#0D0D0D] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export JSON
@@ -712,24 +712,24 @@ export default function ResumePanel() {
             </div>
 
             {!atsResult ? (
-              <div className="rounded-xl border border-dashed border-slate-700 bg-[#101F33] p-8 text-center text-sm text-[#94A3B8]">
+              <div className="rounded-xl border border-dashed border-[#252525] bg-[#0D0D0D] p-8 text-center text-sm text-[#A1A1AA]">
                 Upload your resume and paste a job description to see your weighted ATS
                 match score, keyword evidence, formatting review, and bullet-point
                 improvements.
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-cyan-400/30 bg-[#101F33] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/40/30 bg-[#0D0D0D] p-4">
                   <div>
-                    <p className="text-xs font-semibold text-[#22D3EE]">
+                    <p className="text-xs font-semibold text-[#FFFFFF]">
                       ESTIMATED ATS MATCH SCORE
                     </p>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="text-[11px] text-[#A1A1AA]">
                       AI-generated estimate based on weighted criteria (not an official
                       employer ATS).
                     </p>
                   </div>
-                  <span className="text-3xl font-extrabold text-[#22D3EE]">
+                  <span className="text-3xl font-extrabold text-[#FFFFFF]">
                     {atsResult.overallScore ?? "—"}/100
                   </span>
                 </div>
@@ -746,10 +746,10 @@ export default function ResumePanel() {
                     ].map(([label, val]) => (
                       <div
                         key={label}
-                        className="rounded-xl border border-slate-800 bg-[#101F33] p-3"
+                        className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-3"
                       >
-                        <p className="text-[11px] text-[#94A3B8]">{label}</p>
-                        <p className="mt-1 text-base font-bold text-[#F8FAFC]">
+                        <p className="text-[11px] text-[#A1A1AA]">{label}</p>
+                        <p className="mt-1 text-base font-bold text-[#FFFFFF]">
                           {val ?? "—"}%
                         </p>
                       </div>
@@ -758,25 +758,25 @@ export default function ResumePanel() {
                 )}
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                    <p className="text-xs font-semibold text-emerald-400">
+                  <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                    <p className="text-xs font-semibold text-[#E4E4E7]">
                       MATCHED KEYWORDS &amp; EVIDENCE
                     </p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#F8FAFC]">
+                    <ul className="mt-2 space-y-1.5 text-xs text-[#FFFFFF]">
                       {(atsResult.matchedKeywords || []).slice(0, 8).map((item, i) => (
                         <li key={i}>
-                          <strong className="text-[#22D3EE]">{item.keyword}:</strong>{" "}
+                          <strong className="text-[#FFFFFF]">{item.keyword}:</strong>{" "}
                           {item.evidence}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                    <p className="text-xs font-semibold text-amber-400">
+                  <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                    <p className="text-xs font-semibold text-[#A1A1AA]">
                       MISSING REQUIRED SKILLS
                     </p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#F8FAFC]">
+                    <ul className="mt-2 space-y-1.5 text-xs text-[#FFFFFF]">
                       {(atsResult.missingRequiredSkills || []).slice(0, 8).map((item, i) => (
                         <li key={i}>
                           <strong>{item.skill}:</strong> {item.recommendation}
@@ -787,26 +787,26 @@ export default function ResumePanel() {
                 </div>
 
                 {(atsResult.bulletPointSuggestions || []).length > 0 && (
-                  <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                    <p className="text-xs font-semibold text-[#22D3EE]">
+                  <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                    <p className="text-xs font-semibold text-[#FFFFFF]">
                       STRONGER BULLET-POINT SUGGESTIONS
                     </p>
                     <div className="mt-2 space-y-2 text-xs">
                       {atsResult.bulletPointSuggestions.slice(0, 4).map((b, i) => (
-                        <div key={i} className="rounded-lg bg-[#0B1728] p-2.5">
-                          <p className="text-[#94A3B8] line-through">{b.original}</p>
-                          <p className="mt-1 text-[#F8FAFC]">{b.improved}</p>
+                        <div key={i} className="rounded-lg bg-[#080808] p-2.5">
+                          <p className="text-[#A1A1AA] line-through">{b.original}</p>
+                          <p className="mt-1 text-[#FFFFFF]">{b.improved}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                  <p className="text-xs font-semibold text-[#22D3EE]">
+                <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                  <p className="text-xs font-semibold text-[#FFFFFF]">
                     FORMATTING &amp; IMPROVEMENT SUGGESTIONS
                   </p>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#F8FAFC]">
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#FFFFFF]">
                     {[
                       ...(atsResult.formattingProblems || []),
                       ...(atsResult.improvementSuggestions || []),

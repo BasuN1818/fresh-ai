@@ -14,17 +14,14 @@ export default function BrandLogo({ href = "/", size = "md", showTagline = false
       <img
         src="/freshai-logo.jpg"
         alt="FreshAI Logo"
-        className={`${s.img} border border-slate-700/70 bg-white/95 object-contain p-0.5 shadow-[0_0_18px_rgba(59,130,246,0.28)] transition-transform duration-200 group-hover:scale-105`}
+        className={`${s.img} border border-[#252525] bg-white/95 object-contain p-0.5 shadow-[0_0_16px_rgba(255,255,255,0.12)] transition-transform duration-200 group-hover:scale-105`}
       />
       <div className="flex flex-col">
-        <span className={`${s.text} font-bold leading-none tracking-tight text-[#F8FAFC]`}>
-          Fresh
-          <span className="bg-gradient-to-r from-[#3B82F6] to-[#22D3EE] bg-clip-text text-transparent">
-            AI
-          </span>
+        <span className={`${s.text} font-bold leading-none tracking-tight text-[#FFFFFF]`}>
+          Fresh<span className="text-[#A1A1AA]">AI</span>
         </span>
         {showTagline && (
-          <span className="mt-0.5 text-[11px] font-medium text-[#94A3B8]">
+          <span className="mt-0.5 text-[11px] font-medium text-[#71717A]">
             Innovate Beyond Limits
           </span>
         )}

@@ -52,7 +52,7 @@ export default function TiltCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-200"
           style={{
-            background: `radial-gradient(280px circle at ${glowPos.x}% ${glowPos.y}%, rgba(59, 130, 246, 0.14), transparent 70%)`,
+            background: `radial-gradient(280px circle at ${glowPos.x}% ${glowPos.y}%, rgba(255, 255, 255, 0.08), transparent 70%)`,
           }}
         />
       )}

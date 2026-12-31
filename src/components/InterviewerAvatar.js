@@ -297,7 +297,7 @@ export default function InterviewerAvatar({
     micStatus === "LISTENING" || micStatus === "WAITING_FOR_CANDIDATE";
 
   return (
-    <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-[#07111F]">
+    <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-[#252525] bg-[#000000]">
       <canvas
         ref={canvasRef}
         width={480}
@@ -305,14 +305,14 @@ export default function InterviewerAvatar({
         className="h-full w-full object-cover"
         aria-label="Corporate AI Interviewer Avatar"
       />
-      <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-slate-700 bg-[#0B1728]/90 px-3 py-1 text-[11px] font-medium text-[#94A3B8]">
+      <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-[#252525] bg-[#080808]/90 px-3 py-1 text-[11px] font-medium text-[#A1A1AA]">
         <span
           className={`h-2 w-2 rounded-full ${
             isSpeaking
-              ? "animate-pulse bg-[#22D3EE]"
+              ? "animate-pulse bg-white"
               : isListeningState
-              ? "animate-pulse bg-emerald-400"
-              : "bg-slate-500"
+              ? "animate-pulse bg-[#D4D4D8]"
+              : "bg-[#71717A]"
           }`}
         />
         {isSpeaking

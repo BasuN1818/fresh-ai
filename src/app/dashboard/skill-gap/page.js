@@ -72,8 +72,8 @@ export default function SkillGapPage() {
           onSubmit={handleAnalyze}
           className="surface-card space-y-4 rounded-2xl p-6 lg:col-span-5"
         >
-          <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-            <Target className="h-4 w-4 text-[#22D3EE]" />
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#FFFFFF]">
+            <Target className="h-4 w-4 text-[#FFFFFF]" />
             Upload Resume or Portfolio
           </h2>
 
@@ -85,7 +85,7 @@ export default function SkillGapPage() {
           )}
 
           {warning && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+            <div className="flex items-start gap-2 rounded-xl border border-[#252525]/30 bg-[#141414]/10 p-3 text-xs text-amber-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{warning}</span>
             </div>
@@ -98,12 +98,12 @@ export default function SkillGapPage() {
           />
 
           <div>
-            <label className="mb-1.5 block text-xs text-[#94A3B8]">
+            <label className="mb-1.5 block text-xs text-[#A1A1AA]">
               Upload Resume (PDF, DOCX, TXT)
             </label>
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#07111F] p-5 text-center hover:border-cyan-400/50">
-              <Upload className="h-5 w-5 text-[#22D3EE]" />
-              <span className="mt-2 text-xs font-medium text-[#F8FAFC]">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#252525] bg-[#000000] p-5 text-center hover:border-white/40/50">
+              <Upload className="h-5 w-5 text-[#FFFFFF]" />
+              <span className="mt-2 text-xs font-medium text-[#FFFFFF]">
                 {resumeFile ? resumeFile.name : "Click to upload resume"}
               </span>
               <input
@@ -116,23 +116,23 @@ export default function SkillGapPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs text-[#94A3B8]">
+            <label className="mb-1.5 block text-xs text-[#A1A1AA]">
               Portfolio Website URL (Optional)
             </label>
             <div className="relative">
-              <Globe className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#94A3B8]" />
+              <Globe className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#A1A1AA]" />
               <input
                 type="url"
                 value={portfolioUrl}
                 onChange={(e) => setPortfolioUrl(e.target.value)}
                 placeholder="https://your-portfolio.vercel.app"
-                className="w-full rounded-xl border border-slate-700 bg-[#07111F] py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC]"
+                className="w-full rounded-xl border border-[#252525] bg-[#000000] py-2.5 pl-10 pr-4 text-sm text-[#FFFFFF]"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs text-[#94A3B8]">
+            <label className="mb-1.5 block text-xs text-[#A1A1AA]">
               Additional Skills &amp; Career Goals (Optional)
             </label>
             <textarea
@@ -140,14 +140,14 @@ export default function SkillGapPage() {
               value={skillsText}
               onChange={(e) => setSkillsText(e.target.value)}
               placeholder="Paste your skills, projects, or career goals..."
-              className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+              className="w-full rounded-xl border border-[#252525] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.45)] transition-all hover:brightness-110 disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -165,55 +165,55 @@ export default function SkillGapPage() {
 
         {/* Results Dashboard */}
         <div className="surface-card space-y-4 rounded-2xl p-6 lg:col-span-7">
-          <h2 className="text-base font-bold text-[#F8FAFC]">Analysis Results</h2>
+          <h2 className="text-base font-bold text-[#FFFFFF]">Analysis Results</h2>
 
           {!analysis ? (
-            <div className="rounded-xl border border-dashed border-slate-700 bg-[#101F33] p-8 text-center text-sm text-[#94A3B8]">
+            <div className="rounded-xl border border-dashed border-[#252525] bg-[#0D0D0D] p-8 text-center text-sm text-[#A1A1AA]">
               Upload your resume or enter your portfolio URL to receive an AI-generated
               skill gap breakdown, project review, and learning roadmap.
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="rounded-xl border border-cyan-400/30 bg-[#101F33] p-4">
+              <div className="rounded-xl border border-white/40/30 bg-[#0D0D0D] p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-semibold text-[#22D3EE]">
+                    <p className="text-xs font-semibold text-[#FFFFFF]">
                       AI-GENERATED READINESS ESTIMATE
                     </p>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="text-[11px] text-[#A1A1AA]">
                       Note: This is an AI estimate, not an official ATS score.
                     </p>
                   </div>
-                  <span className="text-3xl font-extrabold text-[#22D3EE]">
+                  <span className="text-3xl font-extrabold text-[#FFFFFF]">
                     {analysis.estimatedScore ?? "—"}/100
                   </span>
                 </div>
                 {analysis.atsReadabilityReview && (
-                  <p className="mt-3 text-xs leading-relaxed text-[#F8FAFC]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#FFFFFF]">
                     {analysis.atsReadabilityReview}
                   </p>
                 )}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#E4E4E7]">
                     <CheckCircle2 className="h-4 w-4" />
                     Demonstrated &amp; Matched Skills
                   </p>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#F8FAFC]">
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#FFFFFF]">
                     {(analysis.matchedSkills || []).map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+                <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA]">
                     <XCircle className="h-4 w-4" />
                     Missing Skills
                   </p>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#F8FAFC]">
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#FFFFFF]">
                     {(analysis.missingSkills || []).map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
@@ -221,25 +221,25 @@ export default function SkillGapPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                <p className="text-xs font-semibold text-[#22D3EE]">
+              <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4">
+                <p className="text-xs font-semibold text-[#FFFFFF]">
                   LEARNING ROADMAP &amp; NEXT STEPS
                 </p>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#F8FAFC]">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#FFFFFF]">
                   {(analysis.learningRoadmap || []).map((step, i) => (
                     <li key={i}>{step}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4 text-xs text-[#94A3B8]">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="rounded-xl border border-[#252525] bg-[#0D0D0D] p-4 text-xs text-[#A1A1AA]">
+                <p className="font-semibold text-[#FFFFFF]">
                   Smart Job Recommendations
                 </p>
                 <p className="mt-1">
                   No verified live job feed is configured yet. Based on your target role (
                   {targetRole}), search for entry-level roles matching:{" "}
-                  <span className="text-[#22D3EE]">
+                  <span className="text-[#FFFFFF]">
                     {(analysis.matchedSkills || []).slice(0, 4).join(", ") || targetRole}
                   </span>
                   .

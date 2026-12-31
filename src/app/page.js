@@ -20,8 +20,13 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import BrandLogo from "@/components/BrandLogo";
+import IntroSplash from "@/components/IntroSplash";
+import GravityStarsBackground from "@/components/animate-ui/GravityStarsBackground";
 import InteractiveFreshAITypography from "@/components/InteractiveFreshAITypography";
+import MorphingWord from "@/components/ui/MorphingWord";
+import { FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import TiltCard from "@/components/ui/TiltCard";
 
 const navLinks = [
@@ -148,6 +153,16 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [getStartedHref, setGetStartedHref] = useState("/login");
+  const prefersReduced = useReducedMotion();
+
+  const heroItem = (delay = 0) =>
+    prefersReduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18, filter: "blur(8px)" },
+          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+        };
 
   useEffect(() => {
     let active = true;
@@ -165,9 +180,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div id="home" className="min-h-screen bg-[#050811] text-[#F8FAFC]">
+    <div id="home" className="min-h-screen bg-[#000000] text-[#FFFFFF]">
+      {/* Intro Splash (first visit per session, skippable) */}
+      <IntroSplash />
+
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#050811]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-[#252525]/70 bg-[#000000]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           <BrandLogo href="/" size="md" />
 
@@ -176,7 +194,7 @@ export default function Home() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                className="text-sm font-medium text-[#A1A1AA] transition-colors hover:text-[#FFFFFF]"
               >
                 {item.label}
               </Link>
@@ -186,13 +204,13 @@ export default function Home() {
           <div className="hidden items-center gap-3 md:flex">
             <Link
               href="/login"
-              className="rounded-xl px-4 py-2 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC]"
+              className="rounded-xl px-4 py-2 text-sm font-medium text-[#A1A1AA] transition-colors hover:bg-white/5 hover:text-[#FFFFFF]"
             >
               Login
             </Link>
             <Link
               href={getStartedHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-4px_rgba(59,130,246,0.5)] transition-all hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-4px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
             >
               Get Started
               <ArrowRight className="h-4 w-4" />
@@ -202,7 +220,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-[#0D1322] p-2 text-[#94A3B8] hover:text-white md:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-[#252525] bg-[#0D0D0D] p-2 text-[#A1A1AA] hover:text-white md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -211,30 +229,30 @@ export default function Home() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-800/80 bg-[#090E1B] px-4 py-4 md:hidden">
+          <div className="border-t border-[#252525]/80 bg-[#080808] px-4 py-4 md:hidden">
             <div className="flex flex-col gap-2">
               {navLinks.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-[#94A3B8] hover:bg-white/5 hover:text-white"
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-[#A1A1AA] hover:bg-white/5 hover:text-white"
                 >
                   {item.label}
                 </Link>
               ))}
-              <div className="mt-2 flex flex-col gap-2 border-t border-slate-800 pt-3">
+              <div className="mt-2 flex flex-col gap-2 border-t border-[#252525] pt-3">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl border border-slate-700 px-4 py-2.5 text-center text-sm font-medium text-[#F8FAFC]"
+                  className="rounded-xl border border-[#252525] px-4 py-2.5 text-center text-sm font-medium text-[#FFFFFF]"
                 >
                   Login
                 </Link>
                 <Link
                   href={getStartedHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started
                 </Link>
@@ -245,68 +263,92 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-800/60">
-        <div className="bg-grid-pattern absolute inset-0 opacity-60" />
+      <section className="relative overflow-hidden border-b border-[#252525]/60">
+        {/* Animate UI Gravity Stars Background (behind content, non-blocking) */}
+        <GravityStarsBackground
+          starsCount={85}
+          starsSize={2}
+          starsOpacity={0.7}
+          glowIntensity={14}
+          glowAnimation="ease"
+          movementSpeed={0.28}
+          mouseInfluence={130}
+          mouseGravity="attract"
+          gravityStrength={70}
+          className="z-0"
+        />
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-35" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3B82F6]/15 via-[#8B5CF6]/15 to-[#22D3EE]/10 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-0 z-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#FFFFFF]/10 via-[#A1A1AA]/8 to-[#FFFFFF]/10 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#93C5FD]">
-              <Sparkles className="h-3.5 w-3.5 text-[#22D3EE]" />
+            <motion.div
+              {...heroItem(0.05)}
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#FFFFFF]/25 bg-[#FFFFFF]/8 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#E4E4E7] backdrop-blur-sm"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#FFFFFF]" />
               AI Career Intelligence for Indian Freshers
-            </div>
+            </motion.div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl">
-              Your Career Starts With{" "}
-              <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
-                FreshAI
-              </span>
-            </h1>
+            <motion.h1
+              {...heroItem(0.18)}
+              className="text-4xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-6xl"
+            >
+              Upgrade Your{" "}
+              <MorphingWord words={["Resume", "Portfolio", "Interview", "Career"]} />
+              <span className="mt-1 block text-[#D4D4D8]">With FreshAI</span>
+            </motion.h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <motion.p
+              {...heroItem(0.32)}
+              className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
+            >
               Build your resume, discover genuine job opportunities, prepare for interviews and
               become job-ready with your personal AI career assistant.
-            </p>
+            </motion.p>
 
-            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <motion.div
+              {...heroItem(0.46)}
+              className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            >
               <Link
                 href={getStartedHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(59,130,246,0.55)] transition-all hover:brightness-110 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-10px_rgba(255,255,255,0.3)] hover:brightness-110 active:translate-y-0 active:scale-[0.97] sm:w-auto"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#features"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0D1322]/90 px-7 py-3.5 text-base font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50 hover:text-white sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#252525]/80 bg-[#0D0D0D]/90 px-7 py-3.5 text-base font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFFFFF]/45 hover:bg-[#141414] hover:shadow-[0_12px_28px_-10px_rgba(255,255,255,0.16)] active:translate-y-0 active:scale-[0.97] sm:w-auto"
               >
                 Explore Features
               </a>
-            </div>
+            </motion.div>
           </div>
 
           {/* Dashboard Preview */}
-          <div className="mx-auto mt-16 max-w-5xl">
-            <div className="surface-card overflow-hidden rounded-2xl border border-slate-800/80 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
-              <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#090E1B] px-4 py-3">
+          <FadeInView delay={0.1} y={28} className="mx-auto mt-16 max-w-5xl">
+            <div className="surface-card surface-card-hover overflow-hidden rounded-2xl border border-[#252525]/80 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
+              <div className="flex items-center justify-between border-b border-[#252525]/80 bg-[#080808] px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
                 </div>
-                <span className="font-mono text-[11px] text-[#94A3B8]">
+                <span className="font-mono text-[11px] text-[#A1A1AA]">
                   freshai.app/dashboard
                 </span>
-                <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#93C5FD]">
+                <span className="rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E4E4E7]">
                   Workspace
                 </span>
               </div>
 
               <div className="grid gap-4 p-5 md:grid-cols-12">
-                <div className="hidden space-y-1.5 rounded-xl border border-slate-800/70 bg-[#050811] p-3 md:col-span-3 md:block">
+                <div className="hidden space-y-1.5 rounded-xl border border-[#252525]/70 bg-[#000000] p-3 md:col-span-3 md:block">
                   {[
                     "Overview",
                     "AI Career Chat",
@@ -319,8 +361,8 @@ export default function Home() {
                       key={label}
                       className={`rounded-lg px-3 py-2 text-xs font-medium ${
                         idx === 0
-                          ? "border border-[#3B82F6]/30 bg-[#3B82F6]/15 text-white"
-                          : "text-[#94A3B8]"
+                          ? "border border-[#FFFFFF]/30 bg-[#FFFFFF]/15 text-white"
+                          : "text-[#A1A1AA]"
                       }`}
                     >
                       {label}
@@ -330,31 +372,31 @@ export default function Home() {
 
                 <div className="space-y-4 md:col-span-9">
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
-                      <p className="text-xs text-[#94A3B8]">ATS Analyzer</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">Weighted Score</p>
-                      <div className="mt-2 h-1.5 w-full rounded-full bg-slate-800">
-                        <div className="h-1.5 w-4/5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#22D3EE]" />
+                    <div className="rounded-xl border border-[#252525]/80 bg-[#080808] p-4">
+                      <p className="text-xs text-[#A1A1AA]">ATS Analyzer</p>
+                      <p className="mt-1 text-xl font-bold text-[#FFFFFF]">Weighted Score</p>
+                      <div className="mt-2 h-1.5 w-full rounded-full bg-[#141414]">
+                        <div className="h-1.5 w-4/5 rounded-full bg-gradient-to-r from-[#FFFFFF] to-[#FFFFFF]" />
                       </div>
                     </div>
-                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
-                      <p className="text-xs text-[#94A3B8]">AI Live Interview</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">Voice + Scoring</p>
-                      <p className="mt-1 text-[11px] text-[#22D3EE]">5 Structured Rounds</p>
+                    <div className="rounded-xl border border-[#252525]/80 bg-[#080808] p-4">
+                      <p className="text-xs text-[#A1A1AA]">AI Live Interview</p>
+                      <p className="mt-1 text-xl font-bold text-[#FFFFFF]">Voice + Scoring</p>
+                      <p className="mt-1 text-[11px] text-[#FFFFFF]">5 Structured Rounds</p>
                     </div>
-                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
-                      <p className="text-xs text-[#94A3B8]">Skill Gap Engine</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">50+ Roles</p>
-                      <p className="mt-1 text-[11px] text-[#A78BFA]">Custom Role Support</p>
+                    <div className="rounded-xl border border-[#252525]/80 bg-[#080808] p-4">
+                      <p className="text-xs text-[#A1A1AA]">Skill Gap Engine</p>
+                      <p className="mt-1 text-xl font-bold text-[#FFFFFF]">50+ Roles</p>
+                      <p className="mt-1 text-[11px] text-[#D4D4D8]">Custom Role Support</p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800/80 bg-[#050811] p-4">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#22D3EE]">
+                  <div className="rounded-xl border border-[#252525]/80 bg-[#000000] p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#FFFFFF]">
                       <Bot className="h-4 w-4" />
                       FreshAI Career Assistant
                     </div>
-                    <p className="mt-2 text-sm text-[#94A3B8]">
+                    <p className="mt-2 text-sm text-[#A1A1AA]">
                       &ldquo;Upload your PDF resume or share your GitHub profile—I&apos;ll analyze
                       your strengths, close skill gaps, and match you with relevant roles.&rdquo;
                     </p>
@@ -362,154 +404,159 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeInView>
         </div>
       </section>
 
       {/* Features Section */}
       <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
+        <FadeInView className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#FFFFFF]">
             Platform Features
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Everything You Need to Become Job-Ready
           </h2>
-          <p className="mt-3 text-[#94A3B8]">
+          <p className="mt-3 text-[#A1A1AA]">
             Focused tools designed to help Indian college students and freshers move from
             campus to their first offer.
           </p>
-        </div>
+        </FadeInView>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerContainer className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
           {features.map((feat) => {
             const Icon = feat.icon;
             return (
-              <TiltCard key={feat.title} className="p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B82F6]/25 bg-[#3B82F6]/10 text-[#3B82F6]">
-                    <Icon className="h-5 w-5" />
+              <StaggerItem key={feat.title} className="h-full">
+                <TiltCard className="h-full p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/10 text-[#FFFFFF]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full border border-[#252525]/80 bg-[#000000] px-2.5 py-0.5 text-[11px] font-medium text-[#FFFFFF]">
+                      {feat.tag}
+                    </span>
                   </div>
-                  <span className="rounded-full border border-slate-700/80 bg-[#050811] px-2.5 py-0.5 text-[11px] font-medium text-[#22D3EE]">
-                    {feat.tag}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-[#F8FAFC]">{feat.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
-                  {feat.description}
-                </p>
-              </TiltCard>
+                  <h3 className="mt-5 text-lg font-semibold text-[#FFFFFF]">{feat.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                    {feat.description}
+                  </p>
+                </TiltCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-slate-800/70 bg-[#090E1B]/60 py-20">
+      <section id="how-it-works" className="border-y border-[#252525]/70 bg-[#080808]/60 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#8B5CF6]">
+          <FadeInView className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A1A1AA]">
               How FreshAI Works
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Three Simple Steps to Prepare
             </h2>
-          </div>
+          </FadeInView>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-3" stagger={0.09}>
             {steps.map((item) => (
-              <TiltCard key={item.step} className="p-6">
-                <span className="font-mono text-xs font-bold text-[#22D3EE]">
-                  STEP {item.step}
-                </span>
-                <h3 className="mt-3 text-xl font-semibold text-[#F8FAFC]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
-                  {item.description}
-                </p>
-              </TiltCard>
+              <StaggerItem key={item.step} className="h-full">
+                <TiltCard className="h-full p-6">
+                  <span className="font-mono text-xs font-bold text-[#FFFFFF]">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="mt-3 text-xl font-semibold text-[#FFFFFF]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                    {item.description}
+                  </p>
+                </TiltCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Benefits / About */}
       <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
+          <FadeInView className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#FFFFFF]">
               Why FreshAI
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Career Preparation Without the Noise
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
               Freshers often struggle with generic advice, unformatted resumes, and scattered
               job portals. FreshAI brings structured preparation into one clear workspace.
             </p>
-            <div className="mt-6 flex items-center gap-3 text-sm text-[#22D3EE]">
+            <div className="mt-6 flex items-center gap-3 text-sm text-[#FFFFFF]">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <span>Free access to core resume, interview, and AI chat tools</span>
             </div>
-          </div>
+          </FadeInView>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <StaggerContainer className="grid gap-5 sm:grid-cols-2 lg:col-span-7" stagger={0.07}>
             {benefits.map((b) => {
               const Icon = b.icon;
               return (
-                <TiltCard key={b.title} className="p-5">
-                  <Icon className="h-5 w-5 text-[#3B82F6]" />
-                  <h3 className="mt-3 text-base font-semibold text-[#F8FAFC]">{b.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
-                    {b.description}
-                  </p>
-                </TiltCard>
+                <StaggerItem key={b.title} className="h-full">
+                  <TiltCard className="h-full p-5">
+                    <Icon className="h-5 w-5 text-[#FFFFFF]" />
+                    <h3 className="mt-3 text-base font-semibold text-[#FFFFFF]">{b.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                      {b.description}
+                    </p>
+                  </TiltCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-slate-800/70 bg-[#090E1B]/50 py-20">
+      <section className="border-t border-[#252525]/70 bg-[#080808]/50 py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#8B5CF6]">
+          <FadeInView className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A1A1AA]">
               FAQ
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
               Frequently Asked Questions
             </h2>
-          </div>
+          </FadeInView>
 
-          <div className="mt-10 space-y-3">
+          <StaggerContainer className="mt-10 space-y-3" stagger={0.06}>
             {faqs.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
-                  key={item.q}
-                  className="surface-card overflow-hidden rounded-xl"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold text-[#F8FAFC] sm:text-base"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${
-                        isOpen ? "rotate-180 text-[#3B82F6]" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-slate-800/80 px-5 py-4 text-sm leading-relaxed text-[#94A3B8]">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
+                <StaggerItem key={item.q}>
+                  <div className="surface-card surface-card-hover overflow-hidden rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold text-[#FFFFFF] sm:text-base"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform ${
+                          isOpen ? "rotate-180 text-[#FFFFFF]" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-[#252525]/80 px-5 py-4 text-sm leading-relaxed text-[#A1A1AA]">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -517,27 +564,27 @@ export default function Home() {
       <InteractiveFreshAITypography />
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/70 bg-[#050811] py-12">
+      <footer className="border-t border-[#252525]/70 bg-[#000000] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
           <BrandLogo href="/" size="sm" showTagline />
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#94A3B8]">
-            <Link href="#features" className="hover:text-[#F8FAFC]">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#A1A1AA]">
+            <Link href="#features" className="hover:text-[#FFFFFF]">
               Features
             </Link>
-            <Link href="#how-it-works" className="hover:text-[#F8FAFC]">
+            <Link href="#how-it-works" className="hover:text-[#FFFFFF]">
               How It Works
             </Link>
-            <Link href="/dashboard/job-recommendations" className="hover:text-[#F8FAFC]">
+            <Link href="/dashboard/job-recommendations" className="hover:text-[#FFFFFF]">
               Jobs
             </Link>
-            <Link href="/login" className="hover:text-[#F8FAFC]">
+            <Link href="/login" className="hover:text-[#FFFFFF]">
               Login
             </Link>
-            <Link href="/register" className="hover:text-[#F8FAFC]">
+            <Link href="/register" className="hover:text-[#FFFFFF]">
               Register
             </Link>
           </div>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#A1A1AA]">
             © 2026 FreshAI. Built for Indian freshers.
           </p>
         </div>

@@ -43,6 +43,7 @@ export default function InterviewPanel() {
   const vadIntervalRef = useRef(null);
   const recognitionRef = useRef(null);
   const recognitionActiveRef = useRef(false);
+  const lastInterimRef = useRef("");
   const silenceTimerRef = useRef(null);
   const speechQueueRef = useRef(false);
   const speechTokenRef = useRef(0);
@@ -305,7 +306,7 @@ export default function InterviewPanel() {
 
       streamRef.current = stream;
 
-      // Setup lightweight VAD barge-in detector so candidate can interrupt AI speech
+      // Setup lightweight VAD barge-in detector ONLY while AI is speaking
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
@@ -320,11 +321,12 @@ export default function InterviewPanel() {
           let consecutiveLoudFrames = 0;
 
           vadIntervalRef.current = setInterval(() => {
+            // Only sample VAD while AI is actively speaking; stay idle during candidate SpeechRecognition
             if (
               !speechQueueRef.current ||
               !micActiveRef.current ||
               ctx.state !== "running" ||
-              Date.now() - speechStartedAtRef.current < 900
+              Date.now() - speechStartedAtRef.current < 1000
             ) {
               consecutiveLoudFrames = 0;
               return;
@@ -334,7 +336,7 @@ export default function InterviewPanel() {
             for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
             const avg = sum / dataArray.length;
 
-            if (avg > 55) {
+            if (avg > 58) {
               consecutiveLoudFrames += 1;
               if (consecutiveLoudFrames >= 5) {
                 console.log("[Interview] VAD barge-in detected (avg=" + Math.round(avg) + "), stopping AI speech");
@@ -494,6 +496,7 @@ export default function InterviewPanel() {
         setTextAnswer(fullFinal);
         console.log("[Interview] Final transcript:", fullFinal);
       }
+      lastInterimRef.current = trimmedInterim;
       setInterimText(trimmedInterim);
       if (trimmedInterim) {
         console.log("[Interview] Interim transcript:", trimmedInterim);
@@ -543,6 +546,13 @@ export default function InterviewPanel() {
     recognition.onend = () => {
       console.log("[Interview] Speech recognition stopped");
       recognitionActiveRef.current = false;
+      // Promote any unfinalized interim words so slow/short speech is never lost on unexpected onend
+      if (lastInterimRef.current && !submittingRef.current) {
+        const promoted = `${transcriptRef.current} ${lastInterimRef.current}`.trim();
+        transcriptRef.current = promoted;
+        setTextAnswer(promoted);
+        lastInterimRef.current = "";
+      }
       setInterimText("");
       // Auto-restart if still waiting for candidate or candidate paused during long answer
       if (
@@ -796,7 +806,19 @@ export default function InterviewPanel() {
 
             <div className="flex items-center gap-3 text-xs">
               <span className="rounded-full border border-slate-700 bg-[#101F33] px-3 py-1 text-[#22D3EE]">
-                Mic: {micStatus}
+                {micStatus === "AI_SPEAKING"
+                  ? "AI Speaking"
+                  : micStatus === "WAITING_FOR_CANDIDATE"
+                  ? "Waiting for Your Answer"
+                  : micStatus === "LISTENING"
+                  ? "Listening"
+                  : micStatus === "PROCESSING_ANSWER"
+                  ? "Processing Your Answer"
+                  : micStatus === "GENERATING_QUESTION"
+                  ? "Generating Next Question"
+                  : micStatus === "ERROR"
+                  ? "Microphone Error"
+                  : micStatus}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />

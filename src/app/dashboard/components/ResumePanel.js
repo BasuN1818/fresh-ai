@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -49,6 +49,113 @@ export default function ResumePanel() {
   const [template, setTemplate] = useState("ats");
   const [form, setForm] = useState(initialForm);
   const [savedNotice, setSavedNotice] = useState("");
+  const resumePrintRef = useRef(null);
+
+  function handlePrintResume() {
+    const node = resumePrintRef.current;
+    if (!node) {
+      window.print();
+      return;
+    }
+
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc) {
+      document.body.removeChild(iframe);
+      window.print();
+      return;
+    }
+
+    const isModern = template === "modern";
+    doc.open();
+    doc.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${(form.name || "Resume").replace(/</g, "&lt;")}</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .resume-header {
+      border-bottom: 1.5px solid ${isModern ? "#0891b2" : "#cbd5e1"};
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .resume-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .resume-role {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: ${isModern ? "#0e7490" : "#334155"};
+    }
+    .resume-contact {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: #475569;
+    }
+    .resume-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .resume-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .resume-section h3 {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: ${isModern ? "#0e7490" : "#1e293b"};
+    }
+    .resume-section p {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  ${node.innerHTML}
+</body>
+</html>`);
+    doc.close();
+
+    setTimeout(() => {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+      setTimeout(() => {
+        if (document.body.contains(iframe)) {
+          document.body.removeChild(iframe);
+        }
+      }, 1000);
+    }, 150);
+  }
 
   // ATS Analyzer state
   const [atsFile, setAtsFile] = useState(null);
@@ -178,7 +285,7 @@ export default function ResumePanel() {
             </select>
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrintResume}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#101F33] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-cyan-400/50"
             >
               <Printer className="h-3.5 w-3.5 text-[#22D3EE]" />
@@ -440,9 +547,12 @@ export default function ResumePanel() {
 
           {/* Right Live Preview */}
           <div className="xl:col-span-6">
-            <div className="resume-preview resume-print-area min-h-[640px] rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-xl">
+            <div
+              ref={resumePrintRef}
+              className="resume-preview resume-print-area min-h-[640px] rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-xl"
+            >
               <div
-                className={`border-b pb-4 ${
+                className={`resume-header border-b pb-4 ${
                   template === "modern" ? "border-cyan-600" : "border-slate-300"
                 }`}
               >
@@ -450,20 +560,20 @@ export default function ResumePanel() {
                   {form.name || "Your Full Name"}
                 </h2>
                 <p
-                  className={`mt-0.5 text-sm font-semibold ${
+                  className={`resume-role mt-0.5 text-sm font-semibold ${
                     template === "modern" ? "text-cyan-700" : "text-slate-700"
                   }`}
                 >
                   {form.role || "Target Job Role"}
                 </p>
-                <p className="mt-2 text-xs text-slate-600">
+                <p className="resume-contact mt-2 text-xs text-slate-600">
                   {[form.email, form.phone, form.location, form.linkedin, form.github]
                     .filter(Boolean)
                     .join("  •  ") || "email@example.com  •  +91 98765 43210  •  City, India"}
                 </p>
               </div>
 
-              <div className="mt-5 space-y-4">
+              <div className="resume-sections mt-5 space-y-4">
                 {previewSections.length === 0 ? (
                   <p className="text-sm text-slate-500">
                     Start filling out the sections on the left to see your live ATS-ready

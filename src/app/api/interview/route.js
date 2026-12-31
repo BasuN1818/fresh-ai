@@ -58,6 +58,7 @@ export async function POST(request) {
     }
 
     if (action === "next-question") {
+      const turnStart = Date.now();
       const currentRound = ROUNDS[Math.min(roundIndex, ROUNDS.length - 1)];
       const isFirst = history.length === 0 && !currentQuestion;
 
@@ -165,7 +166,7 @@ Return ONLY valid JSON:
   "spokenResponse": string
 }`;
 
-      const recentTurns = history.slice(-12).map((h) => ({
+      const recentTurns = history.slice(-6).map((h) => ({
         role: h.speaker === "Interviewer" ? "assistant" : "user",
         content: h.text,
       }));
@@ -177,6 +178,8 @@ Return ONLY valid JSON:
           { role: "user", content: candidateAnswer },
         ],
         format: "json",
+        maxOutputTokens: 280,
+        temperature: 0.6,
       });
 
       const parsed = extractJson(raw);
@@ -212,6 +215,7 @@ Return ONLY valid JSON:
         nextQuestion,
         spokenResponse,
         roundName: currentRound,
+        serverTimingMs: Date.now() - turnStart,
         isComplete: roundIndex >= ROUNDS.length - 1 && nextAction === "move_to_next_question",
       });
     }

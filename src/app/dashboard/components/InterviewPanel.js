@@ -172,6 +172,7 @@ export default function InterviewPanel() {
 
   function speakText(text, autoListenAfter = true) {
     if (typeof window === "undefined" || !window.speechSynthesis || !text) return;
+    const wasSpeaking = window.speechSynthesis.speaking;
     stopRecognition();
     stopSpeech();
 
@@ -241,7 +242,7 @@ export default function InterviewPanel() {
         if (token !== speechTokenRef.current) return;
         idx += 1;
         if (speechQueueRef.current && idx < sentences.length) {
-          setTimeout(speakNext, 90);
+          setTimeout(speakNext, 40);
         } else {
           finishSpeaking();
         }
@@ -254,12 +255,16 @@ export default function InterviewPanel() {
       window.speechSynthesis.speak(utterance);
     }
 
-    // Small delay after speechSynthesis.cancel() so Chrome does not cancel the newly queued utterance
-    setTimeout(() => {
-      if (token === speechTokenRef.current && speechQueueRef.current) {
-        speakNext();
-      }
-    }, 60);
+    // Start immediately if nothing was speaking; otherwise wait 50ms for Chrome cancel() to settle
+    if (!wasSpeaking) {
+      speakNext();
+    } else {
+      setTimeout(() => {
+        if (token === speechTokenRef.current && speechQueueRef.current) {
+          speakNext();
+        }
+      }, 50);
+    }
   }
 
   async function fetchInterviewWithTimeout(payload) {
@@ -514,14 +519,19 @@ export default function InterviewPanel() {
 
       if (fullFinal.length >= 2) {
         setMicStatus("LISTENING");
+        const finalDetectedAt = Date.now();
         silenceTimerRef.current = setTimeout(() => {
           const answerToSend = transcriptRef.current.trim();
           if (answerToSend.length >= 2 && !submittingRef.current && !speechQueueRef.current) {
-            console.log("[Interview] User finished speaking (2200ms silence), submitting");
+            console.log(
+              "[Interview] User finished speaking (silenceWaitMs=" +
+                (Date.now() - finalDetectedAt) +
+                "), submitting"
+            );
             stopRecognition();
             submitAnswer(null, answerToSend);
           }
-        }, 2200);
+        }, 1000);
       }
     };
 
@@ -606,6 +616,7 @@ export default function InterviewPanel() {
     const updatedHistory = [...activeHistory, { speaker: "Candidate", text: answer }];
 
     try {
+      const apiStart = Date.now();
       setMicStatus("GENERATING_QUESTION");
       const data = await fetchInterviewWithTimeout({
         action: "next-question",
@@ -619,6 +630,10 @@ export default function InterviewPanel() {
         history: updatedHistory,
         candidateAnswer: answer,
       });
+      const apiMs = Date.now() - apiStart;
+      console.log(
+        `[Interview Timing] apiMs=${apiMs}ms | serverTimingMs=${data.serverTimingMs ?? "n/a"}ms`
+      );
 
       // Only commit answer & clear input after API succeeds
       transcriptRef.current = "";

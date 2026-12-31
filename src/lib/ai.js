@@ -97,7 +97,7 @@ export async function withGeminiRetry(fn, { maxRetries = 3 } = {}) {
   throw lastErr;
 }
 
-async function callGeminiChat({ messages, format }) {
+async function callGeminiChat({ messages, format, maxOutputTokens, temperature }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     const err = new Error(
@@ -127,6 +127,12 @@ async function callGeminiChat({ messages, format }) {
   if (format === "json") {
     config.responseMimeType = "application/json";
   }
+  if (maxOutputTokens) {
+    config.maxOutputTokens = maxOutputTokens;
+  }
+  if (typeof temperature === "number") {
+    config.temperature = temperature;
+  }
 
   return withGeminiRetry(async () => {
     const response = await ai.models.generateContent({
@@ -138,10 +144,10 @@ async function callGeminiChat({ messages, format }) {
   });
 }
 
-export async function generateAIChat({ messages, format }) {
+export async function generateAIChat({ messages, format, maxOutputTokens, temperature }) {
   const provider = getActiveAIProvider();
   if (provider === "gemini") {
-    return callGeminiChat({ messages, format });
+    return callGeminiChat({ messages, format, maxOutputTokens, temperature });
   }
   return callOllamaChat({ messages, format });
 }

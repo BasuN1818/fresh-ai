@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import TiltCard from "@/components/ui/TiltCard";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -35,43 +36,43 @@ const features = [
     icon: Bot,
     title: "AI Career Chat",
     description:
-      "Ask career questions, upload your resume (PDF, DOCX, TXT, or image), and get practical guidance tailored for Indian freshers.",
-    tag: "Live Now",
+      "Ask career questions, upload your PDF/DOCX resume, analyze GitHub or portfolio links, and get practical guidance.",
+    tag: "Live",
   },
   {
     icon: FileText,
     title: "Resume Builder & ATS",
     description:
-      "Build a clean, ATS-friendly fresher resume step by step with live preview, template switching, and keyword readiness checks.",
-    tag: "Live Now",
+      "Build a clean, ATS-friendly fresher resume step by step with live preview, A4 PDF export, and weighted ATS analysis.",
+    tag: "Live",
   },
   {
     icon: Briefcase,
-    title: "Fresher Job Finder",
+    title: "Job Recommendations",
     description:
-      "Search entry-level roles and internships by city, work mode, and skills—designed around genuine fresher hiring.",
-    tag: "Live Now",
+      "Browse verified remote openings, save opportunities, and track your job applications from one workspace.",
+    tag: "Live",
   },
   {
     icon: Mic,
-    title: "Interview Preparation",
+    title: "AI Live Interview",
     description:
-      "Practice HR, technical, and project-discussion rounds with structured answer frameworks and a live interview UI preview.",
-    tag: "Live Now",
+      "Practice HR, technical, and behavioral rounds with voice recognition, spoken follow-ups, and detailed evaluation reports.",
+    tag: "Live",
   },
   {
     icon: Globe,
-    title: "AI Career Profile & Roles",
+    title: "AI Career Profile",
     description:
-      "Upload your resume to auto-fill your career profile and receive tailored fresher role recommendations.",
-    tag: "Live Now",
+      "Upload your resume to auto-extract education, skills, and projects, then generate tailored role recommendations.",
+    tag: "Live",
   },
   {
     icon: Target,
     title: "Skill Gap Analyzer",
     description:
-      "Compare your current skillset against target fresher job roles and get a focused learning roadmap for missing skills.",
-    tag: "Preview",
+      "Compare your resume against 50+ predefined or custom career roles and get a focused learning roadmap.",
+    tag: "Live",
   },
 ];
 
@@ -80,19 +81,19 @@ const steps = [
     step: "01",
     title: "Create Your Profile & Resume",
     description:
-      "Enter your education, projects, and skills—or upload an existing resume to get structured feedback.",
+      "Upload an existing resume or build one step-by-step to structure your education, projects, and technical skills.",
   },
   {
     step: "02",
-    title: "Discover & Filter Opportunities",
+    title: "Analyze Gaps & Discover Roles",
     description:
-      "Explore fresher-friendly roles and internships across Bengaluru, Pune, Hyderabad, Delhi NCR, and remote teams.",
+      "Run weighted ATS checks, compare your skills against target roles, and explore verified job recommendations.",
   },
   {
     step: "03",
-    title: "Prepare With AI Guidance",
+    title: "Practice With AI Interviewer",
     description:
-      "Practice HR and technical interview questions, close skill gaps, and refine your applications before applying.",
+      "Rehearse real-time voice interviews, get immediate feedback on your answers, and review detailed scoring.",
   },
 ];
 
@@ -101,25 +102,25 @@ const benefits = [
     icon: GraduationCap,
     title: "Built Specifically for Indian Freshers",
     description:
-      "Tailored for final-year students, recent graduates, and off-campus job seekers navigating entry-level hiring in India.",
+      "Tailored for final-year students, recent graduates, and off-campus job seekers navigating entry-level hiring.",
   },
   {
     icon: ShieldCheck,
-    title: "No Fake Promises or Inflated Claims",
+    title: "Honest, Evidence-Based Analysis",
     description:
-      "We focus on honest preparation, ATS-ready resumes, and real skill building—never fabricated job guarantees.",
+      "We focus on real skills, transparent ATS weights, and constructive feedback—never fabricated job guarantees.",
   },
   {
     icon: TrendingUp,
-    title: "All-in-One Career Workspace",
+    title: "Unified Career Intelligence",
     description:
-      "Keep your resume, interview prep, job search, and AI career conversations organized in one distraction-free dashboard.",
+      "Keep your resume, ATS reports, interview practice, job tracker, and AI career chat in one cohesive workspace.",
   },
   {
     icon: Layers,
     title: "Free to Start",
     description:
-      "Access core career tools, resume building, and AI career chat for free as you prepare for your first role.",
+      "Access core resume building, ATS analysis, interview practice, and AI career chat for free.",
   },
 ];
 
@@ -130,11 +131,11 @@ const faqs = [
   },
   {
     q: "What can I ask the FreshAI Career Chat?",
-    a: "FreshAI is focused strictly on career topics: resume reviews, ATS tips, interview preparation, fresher job roadmaps, coding interview prep, aptitude, and internship guidance.",
+    a: "FreshAI is focused strictly on career topics: resume reviews, ATS tips, interview preparation, fresher job roadmaps, coding interview prep, and FreshAI feature guidance.",
   },
   {
     q: "Can I upload my existing resume for feedback?",
-    a: "Yes. In the AI Career Chat, you can attach PDF, DOCX, TXT, or image files and ask FreshAI to review your resume or suggest improvements.",
+    a: "Yes. You can upload PDF, DOCX, DOC, TXT, or image resumes in AI Career Chat, ATS Resume Analyzer, Skill Gap Analyzer, and My Career Profile.",
   },
   {
     q: "Does FreshAI guarantee job placement?",
@@ -163,9 +164,9 @@ export default function Home() {
   }, []);
 
   return (
-    <div id="home" className="min-h-screen bg-[#07111F] text-[#F8FAFC]">
+    <div id="home" className="min-h-screen bg-[#050811] text-[#F8FAFC]">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#07111F]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#050811]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           <BrandLogo href="/" size="md" />
 
@@ -174,7 +175,7 @@ export default function Home() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#22D3EE]"
+                className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
               >
                 {item.label}
               </Link>
@@ -184,13 +185,13 @@ export default function Home() {
           <div className="hidden items-center gap-3 md:flex">
             <Link
               href="/login"
-              className="rounded-lg px-4 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:bg-[#101F33] hover:text-[#22D3EE]"
+              className="rounded-xl px-4 py-2 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC]"
             >
               Login
             </Link>
             <Link
               href={getStartedHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-4px_rgba(59,130,246,0.5)] transition-all hover:brightness-110"
             >
               Get Started
               <ArrowRight className="h-4 w-4" />
@@ -200,7 +201,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-[#0B1728] p-2 text-[#94A3B8] hover:text-white md:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-[#0D1322] p-2 text-[#94A3B8] hover:text-white md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -209,14 +210,14 @@ export default function Home() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-800 bg-[#0B1728] px-4 py-4 md:hidden">
-            <div className="flex flex-col gap-3">
+          <div className="border-t border-slate-800/80 bg-[#090E1B] px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-2">
               {navLinks.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-[#94A3B8] hover:bg-[#101F33] hover:text-[#22D3EE]"
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-[#94A3B8] hover:bg-white/5 hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -225,14 +226,14 @@ export default function Home() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg border border-slate-700 px-4 py-2.5 text-center text-sm font-medium text-[#F8FAFC]"
+                  className="rounded-xl border border-slate-700 px-4 py-2.5 text-center text-sm font-medium text-[#F8FAFC]"
                 >
                   Login
                 </Link>
                 <Link
                   href={getStartedHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2.5 text-center text-sm font-semibold text-[#07111F]"
+                  className="rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started
                 </Link>
@@ -244,17 +245,22 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-800/60">
-        <div className="bg-grid-pattern absolute inset-0 opacity-30" />
+        <div className="bg-grid-pattern absolute inset-0 opacity-60" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3B82F6]/15 via-[#8B5CF6]/15 to-[#22D3EE]/10 blur-3xl"
+        />
+
         <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Built for Indian Freshers &amp; College Students
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#93C5FD]">
+              <Sparkles className="h-3.5 w-3.5 text-[#22D3EE]" />
+              AI Career Intelligence for Indian Freshers
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl">
               Your Career Starts With{" "}
-              <span className="bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
                 FreshAI
               </span>
             </h1>
@@ -267,14 +273,14 @@ export default function Home() {
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href={getStartedHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-7 py-3.5 text-base font-semibold text-[#07111F] shadow-xl shadow-cyan-500/20 transition-all hover:brightness-110 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(59,130,246,0.55)] transition-all hover:brightness-110 sm:w-auto"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#features"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#0B1728] px-7 py-3.5 text-base font-semibold text-[#F8FAFC] transition-colors hover:border-cyan-400/50 hover:text-[#22D3EE] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0D1322]/90 px-7 py-3.5 text-base font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50 hover:text-white sm:w-auto"
               >
                 Explore Features
               </a>
@@ -283,36 +289,36 @@ export default function Home() {
 
           {/* Dashboard Preview */}
           <div className="mx-auto mt-16 max-w-5xl">
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1728] shadow-2xl shadow-cyan-950/30">
-              <div className="flex items-center justify-between border-b border-slate-800 bg-[#101F33] px-4 py-3">
+            <div className="surface-card overflow-hidden rounded-2xl border border-slate-800/80 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
+              <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#090E1B] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-slate-600" />
-                  <span className="h-3 w-3 rounded-full bg-slate-600" />
-                  <span className="h-3 w-3 rounded-full bg-slate-600" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
                 </div>
-                <span className="text-xs font-medium text-[#94A3B8]">
-                  FreshAI Student Workspace
+                <span className="font-mono text-[11px] text-[#94A3B8]">
+                  freshai.app/dashboard
                 </span>
-                <span className="rounded-full bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-medium text-[#22D3EE]">
-                  Preview
+                <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#93C5FD]">
+                  Workspace
                 </span>
               </div>
 
               <div className="grid gap-4 p-5 md:grid-cols-12">
-                <div className="hidden space-y-2 rounded-xl border border-slate-800/80 bg-[#07111F] p-3 md:col-span-3 md:block">
+                <div className="hidden space-y-1.5 rounded-xl border border-slate-800/70 bg-[#050811] p-3 md:col-span-3 md:block">
                   {[
-                    "Dashboard",
+                    "Overview",
                     "AI Career Chat",
-                    "Find Jobs",
-                    "Resume Builder",
-                    "AI Live Interview",
+                    "AI Interview Practice",
+                    "ATS Resume Analysis",
                     "Skill Gap Analyzer",
+                    "Job Recommendations",
                   ].map((label, idx) => (
                     <div
                       key={label}
                       className={`rounded-lg px-3 py-2 text-xs font-medium ${
                         idx === 0
-                          ? "bg-cyan-400/15 text-[#22D3EE]"
+                          ? "border border-[#3B82F6]/30 bg-[#3B82F6]/15 text-white"
                           : "text-[#94A3B8]"
                       }`}
                     >
@@ -323,33 +329,33 @@ export default function Home() {
 
                 <div className="space-y-4 md:col-span-9">
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                      <p className="text-xs text-[#94A3B8]">Resume Readiness</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">ATS Ready</p>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
+                      <p className="text-xs text-[#94A3B8]">ATS Analyzer</p>
+                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">Weighted Score</p>
                       <div className="mt-2 h-1.5 w-full rounded-full bg-slate-800">
-                        <div className="h-1.5 w-3/4 rounded-full bg-[#22D3EE]" />
+                        <div className="h-1.5 w-4/5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#22D3EE]" />
                       </div>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                      <p className="text-xs text-[#94A3B8]">Interview Prep</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">5 Rounds</p>
-                      <p className="mt-1 text-[11px] text-[#22D3EE]">HR &amp; Technical</p>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
+                      <p className="text-xs text-[#94A3B8]">AI Live Interview</p>
+                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">Voice + Scoring</p>
+                      <p className="mt-1 text-[11px] text-[#22D3EE]">5 Structured Rounds</p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-[#101F33] p-4">
-                      <p className="text-xs text-[#94A3B8]">AI Career Chat</p>
-                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">24/7 Assistant</p>
-                      <p className="mt-1 text-[11px] text-[#94A3B8]">Resume &amp; Role Advice</p>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#090E1B] p-4">
+                      <p className="text-xs text-[#94A3B8]">Skill Gap Engine</p>
+                      <p className="mt-1 text-xl font-bold text-[#F8FAFC]">50+ Roles</p>
+                      <p className="mt-1 text-[11px] text-[#A78BFA]">Custom Role Support</p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-[#07111F] p-4">
+                  <div className="rounded-xl border border-slate-800/80 bg-[#050811] p-4">
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#22D3EE]">
                       <Bot className="h-4 w-4" />
                       FreshAI Career Assistant
                     </div>
                     <p className="mt-2 text-sm text-[#94A3B8]">
-                      &ldquo;Upload your resume or tell me your target role—let&apos;s tailor your
-                      projects and prepare for your upcoming interviews.&rdquo;
+                      &ldquo;Upload your PDF resume or share your GitHub profile—I&apos;ll analyze
+                      your strengths, close skill gaps, and match you with relevant roles.&rdquo;
                     </p>
                   </div>
                 </div>
@@ -362,7 +368,7 @@ export default function Home() {
       {/* Features Section */}
       <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
             Platform Features
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -378,15 +384,12 @@ export default function Home() {
           {features.map((feat) => {
             const Icon = feat.icon;
             return (
-              <div
-                key={feat.title}
-                className="group rounded-2xl border border-slate-800/90 bg-[#101F33] p-6 transition-all hover:border-cyan-400/40"
-              >
+              <TiltCard key={feat.title} className="p-6">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-[#22D3EE]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B82F6]/25 bg-[#3B82F6]/10 text-[#3B82F6]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full border border-slate-700 bg-[#0B1728] px-2.5 py-0.5 text-[11px] font-medium text-[#94A3B8]">
+                  <span className="rounded-full border border-slate-700/80 bg-[#050811] px-2.5 py-0.5 text-[11px] font-medium text-[#22D3EE]">
                     {feat.tag}
                   </span>
                 </div>
@@ -394,20 +397,17 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
                   {feat.description}
                 </p>
-              </div>
+              </TiltCard>
             );
           })}
         </div>
       </section>
 
       {/* How It Works */}
-      <section
-        id="how-it-works"
-        className="border-y border-slate-800/70 bg-[#0B1728]/70 py-20"
-      >
+      <section id="how-it-works" className="border-y border-slate-800/70 bg-[#090E1B]/60 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8B5CF6]">
               How FreshAI Works
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -417,18 +417,15 @@ export default function Home() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-slate-800 bg-[#101F33] p-6"
-              >
-                <span className="font-mono text-sm font-bold text-[#22D3EE]">
+              <TiltCard key={item.step} className="p-6">
+                <span className="font-mono text-xs font-bold text-[#22D3EE]">
                   STEP {item.step}
                 </span>
                 <h3 className="mt-3 text-xl font-semibold text-[#F8FAFC]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
                   {item.description}
                 </p>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -438,7 +435,7 @@ export default function Home() {
       <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#3B82F6]">
               Why FreshAI
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -458,16 +455,13 @@ export default function Home() {
             {benefits.map((b) => {
               const Icon = b.icon;
               return (
-                <div
-                  key={b.title}
-                  className="rounded-2xl border border-slate-800 bg-[#101F33] p-5"
-                >
-                  <Icon className="h-5 w-5 text-[#22D3EE]" />
+                <TiltCard key={b.title} className="p-5">
+                  <Icon className="h-5 w-5 text-[#3B82F6]" />
                   <h3 className="mt-3 text-base font-semibold text-[#F8FAFC]">{b.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
                     {b.description}
                   </p>
-                </div>
+                </TiltCard>
               );
             })}
           </div>
@@ -475,10 +469,10 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-slate-800/70 bg-[#0B1728]/60 py-20">
+      <section className="border-t border-slate-800/70 bg-[#090E1B]/50 py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8B5CF6]">
               FAQ
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
@@ -492,7 +486,7 @@ export default function Home() {
               return (
                 <div
                   key={item.q}
-                  className="overflow-hidden rounded-xl border border-slate-800 bg-[#101F33]"
+                  className="surface-card overflow-hidden rounded-xl"
                 >
                   <button
                     type="button"
@@ -502,7 +496,7 @@ export default function Home() {
                     <span>{item.q}</span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${
-                        isOpen ? "rotate-180 text-[#22D3EE]" : ""
+                        isOpen ? "rotate-180 text-[#3B82F6]" : ""
                       }`}
                     />
                   </button>
@@ -519,23 +513,23 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-[#07111F] py-12">
+      <footer className="border-t border-slate-800/70 bg-[#050811] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
           <BrandLogo href="/" size="sm" showTagline />
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#94A3B8]">
-            <Link href="#features" className="hover:text-[#22D3EE]">
+            <Link href="#features" className="hover:text-[#F8FAFC]">
               Features
             </Link>
-            <Link href="#how-it-works" className="hover:text-[#22D3EE]">
+            <Link href="#how-it-works" className="hover:text-[#F8FAFC]">
               How It Works
             </Link>
-            <Link href="/dashboard/job-recommendations" className="hover:text-[#22D3EE]">
+            <Link href="/dashboard/job-recommendations" className="hover:text-[#F8FAFC]">
               Jobs
             </Link>
-            <Link href="/login" className="hover:text-[#22D3EE]">
+            <Link href="/login" className="hover:text-[#F8FAFC]">
               Login
             </Link>
-            <Link href="/register" className="hover:text-[#22D3EE]">
+            <Link href="/register" className="hover:text-[#F8FAFC]">
               Register
             </Link>
           </div>

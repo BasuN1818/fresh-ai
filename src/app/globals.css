@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #07111F;
-  --bg-secondary: #0B1728;
-  --bg-card: #101F33;
-  --accent-cyan: #22D3EE;
-  --accent-blue: #3B82F6;
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
+  --bg-void: #050811;
+  --bg-navy: #090e1b;
+  --bg-elevated: #0d1322;
+  --bg-card: rgba(13, 19, 34, 0.78);
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-highlight: #22d3ee;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
   --border-soft: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(59, 130, 246, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--bg-main);
+  --color-background: var(--bg-void);
   --color-foreground: var(--text-main);
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
@@ -24,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-main);
+  background-color: var(--bg-void);
   color: var(--text-main);
 }
 
@@ -33,17 +36,84 @@ body {
   position: relative;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(34, 211, 238, 0.08), transparent),
-    radial-gradient(ellipse 70% 50% at 85% 110%, rgba(59, 130, 246, 0.09), transparent),
-    var(--bg-main);
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(59, 130, 246, 0.11), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 85% 5%, rgba(139, 92, 246, 0.10), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 105%, rgba(34, 211, 238, 0.06), transparent 70%),
+    var(--bg-void);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle dot grid */
 .bg-grid-pattern {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(17, 24, 43, 0.85) 0%, rgba(10, 15, 28, 0.92) 100%);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.surface-card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-glow);
+  box-shadow:
+    0 18px 40px -15px rgba(0, 0, 0, 0.75),
+    0 0 24px -8px rgba(59, 130, 246, 0.25);
+}
+
+/* Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-message-in {
+  animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom scrollbar */
@@ -53,19 +123,18 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-main);
+  background: var(--bg-void);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(148, 163, 184, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.45);
+  background: rgba(59, 130, 246, 0.5);
 }
 
-/* Focus & interactive states */
 button,
 a,
 input,
@@ -77,11 +146,12 @@ select {
 input:not([type="file"]):focus,
 textarea:focus,
 select:focus {
-  border-color: rgba(34, 211, 238, 0.75) !important;
+  border-color: rgba(59, 130, 246, 0.75) !important;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
+/* Print & PDF Export Isolation */
 @page {
   size: A4;
   margin: 12mm;

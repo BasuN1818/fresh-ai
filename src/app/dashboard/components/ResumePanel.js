@@ -249,10 +249,10 @@ export default function ResumePanel() {
           <button
             type="button"
             onClick={() => setMode("builder")}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
               mode === "builder"
-                ? "bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] text-[#07111F]"
-                : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+                ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]"
+                : "bg-[#050811] text-[#94A3B8] hover:text-white"
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -261,10 +261,10 @@ export default function ResumePanel() {
           <button
             type="button"
             onClick={() => setMode("ats")}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
               mode === "ats"
-                ? "bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] text-[#07111F]"
-                : "bg-[#101F33] text-[#94A3B8] hover:text-white"
+                ? "bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]"
+                : "bg-[#050811] text-[#94A3B8] hover:text-white"
             }`}
           >
             <FileSearch className="h-4 w-4" />

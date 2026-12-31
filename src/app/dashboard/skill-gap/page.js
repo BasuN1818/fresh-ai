@@ -70,7 +70,7 @@ export default function SkillGapPage() {
         {/* Input Form */}
         <form
           onSubmit={handleAnalyze}
-          className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-5"
+          className="surface-card space-y-4 rounded-2xl p-6 lg:col-span-5"
         >
           <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
             <Target className="h-4 w-4 text-[#22D3EE]" />
@@ -147,7 +147,7 @@ export default function SkillGapPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -164,7 +164,7 @@ export default function SkillGapPage() {
         </form>
 
         {/* Results Dashboard */}
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-6 lg:col-span-7">
+        <div className="surface-card space-y-4 rounded-2xl p-6 lg:col-span-7">
           <h2 className="text-base font-bold text-[#F8FAFC]">Analysis Results</h2>
 
           {!analysis ? (

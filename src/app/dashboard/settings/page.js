@@ -125,7 +125,7 @@ export default function SettingsPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]";
+    "w-full rounded-xl border border-slate-700/80 bg-[#050811]/90 px-3.5 py-2.5 text-sm text-[#F8FAFC]";
 
   return (
     <DashboardShell

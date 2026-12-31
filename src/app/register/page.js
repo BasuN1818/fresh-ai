@@ -134,10 +134,14 @@ export default function Register() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[#07111F] px-4 py-12 text-[#F8FAFC] sm:px-6">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+    <main className="relative flex min-h-screen items-center justify-center bg-[#050811] px-4 py-12 text-[#F8FAFC] sm:px-6">
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#3B82F6]/15 to-[#8B5CF6]/15 blur-3xl"
+      />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-800 bg-[#0B1728] p-6 shadow-2xl sm:p-8">
+      <div className="surface-card relative z-10 w-full max-w-md rounded-2xl p-6 shadow-2xl sm:p-8">
         <BrandLogo href="/" size="md" />
 
         <h1 className="mt-6 text-2xl font-bold text-[#F8FAFC]">Create your FreshAI account</h1>
@@ -256,7 +260,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110 disabled:opacity-60"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.5)] transition-all hover:brightness-110 disabled:opacity-60"
           >
             {loading ? (
               <>

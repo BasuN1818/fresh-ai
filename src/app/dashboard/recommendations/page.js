@@ -98,10 +98,10 @@ export default function RecommendationsPage() {
       subtitle="Role suitability and skill roadmap tailored to your career profile"
     >
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-5">
+        <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
           <div>
             <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-              <Compass className="h-4 w-4 text-[#22D3EE]" />
+              <Compass className="h-4 w-4 text-[#3B82F6]" />
               Career Role Engine
             </h2>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -111,7 +111,7 @@ export default function RecommendationsPage() {
           <div className="flex gap-2">
             <Link
               href="/dashboard/profile"
-              className="rounded-xl border border-slate-700 bg-[#101F33] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+              className="rounded-xl border border-slate-700/80 bg-[#050811] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/50"
             >
               Edit Profile
             </Link>
@@ -119,7 +119,7 @@ export default function RecommendationsPage() {
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2 text-xs font-semibold text-[#07111F] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 disabled:opacity-50"
             >
               {generating ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

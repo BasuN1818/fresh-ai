@@ -109,11 +109,11 @@ export default function ProfilePage() {
     >
       <div className="space-y-6">
         {/* Resume Upload Auto-Fill */}
-        <section className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6">
+        <section className="surface-card rounded-2xl p-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-                <Sparkles className="h-4 w-4 text-[#22D3EE]" />
+                <Sparkles className="h-4 w-4 text-[#3B82F6]" />
                 Auto-Fill From Resume
               </h2>
               <p className="mt-1 text-xs text-[#94A3B8]">
@@ -127,7 +127,7 @@ export default function ProfilePage() {
               )}
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-4 py-2.5 text-xs font-semibold text-[#07111F]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] transition-all hover:brightness-110">
               {extracting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -277,7 +277,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-6 py-3 text-sm font-semibold text-[#07111F] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.45)] transition-all hover:brightness-110 disabled:opacity-50"
             >
               {saving ? (
                 <>

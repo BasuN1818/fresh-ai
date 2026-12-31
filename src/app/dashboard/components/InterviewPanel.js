@@ -800,7 +800,7 @@ export default function InterviewPanel() {
               type="button"
               onClick={startInterview}
               disabled={loadingAI}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-6 py-3 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.5)] transition-all hover:brightness-110"
             >
               <Play className="h-4 w-4" />
               Start Interview
@@ -954,7 +954,7 @@ export default function InterviewPanel() {
             <button
               type="submit"
               disabled={loadingAI || !textAnswer.trim()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] px-5 py-2.5 text-xs font-semibold text-[#07111F] disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)] disabled:opacity-50"
             >
               {loadingAI ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

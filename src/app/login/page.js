@@ -160,8 +160,12 @@ export default function Login() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[#07111F] px-4 py-12 text-[#F8FAFC] sm:px-6">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+    <main className="relative flex min-h-screen items-center justify-center bg-[#050811] px-4 py-12 text-[#F8FAFC] sm:px-6">
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#3B82F6]/15 to-[#8B5CF6]/15 blur-3xl"
+      />
 
       <div className="relative z-10 grid w-full max-w-5xl items-center gap-10 lg:grid-cols-12">
         {/* Left Branding */}
@@ -169,7 +173,7 @@ export default function Login() {
           <BrandLogo href="/" size="lg" showTagline />
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
             Welcome back to your{" "}
-            <span className="bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
               AI Career Workspace
             </span>
           </h1>
@@ -179,12 +183,12 @@ export default function Login() {
           </p>
           <ul className="space-y-3 text-sm text-[#94A3B8]">
             {[
-              "Personalized AI Career Chat with resume uploads",
-              "Step-by-step fresher resume builder",
-              "Structured HR & technical interview prep",
+              "Personalized AI Career Chat with PDF/DOCX uploads",
+              "Weighted ATS Resume Analyzer & PDF export",
+              "Real-time voice AI Interview Practice",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22D3EE]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#3B82F6]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -193,7 +197,7 @@ export default function Login() {
 
         {/* Right Form Card */}
         <section className="lg:col-span-6">
-          <div className="rounded-2xl border border-slate-800 bg-[#0B1728] p-6 shadow-2xl sm:p-8">
+          <div className="surface-card rounded-2xl p-6 shadow-2xl sm:p-8">
             <div className="mb-6 lg:hidden">
               <BrandLogo href="/" size="md" />
             </div>
@@ -314,7 +318,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] py-3 text-sm font-semibold text-[#07111F] shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110 disabled:opacity-60"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.5)] transition-all hover:brightness-110 disabled:opacity-60"
                 >
                   {loading ? (
                     <>

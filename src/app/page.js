@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import InteractiveFreshAITypography from "@/components/InteractiveFreshAITypography";
 import TiltCard from "@/components/ui/TiltCard";
 
 const navLinks = [
@@ -511,6 +512,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Interactive FreshAI Typography */}
+      <InteractiveFreshAITypography />
 
       {/* Footer */}
       <footer className="border-t border-slate-800/70 bg-[#050811] py-12">

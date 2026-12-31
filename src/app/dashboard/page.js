@@ -14,15 +14,16 @@ import {
   Loader2,
   MessageSquarePlus,
   Mic,
-  Paperclip,
-  Send,
   Sparkles,
   Target,
   Trash2,
   X,
 } from "lucide-react";
+import { motion } from "motion/react";
 import DashboardShell from "@/components/DashboardShell";
 import TiltCard from "@/components/ui/TiltCard";
+import RollingText from "@/components/ui/RollingText";
+import ChatSearchBar from "@/components/ui/ChatSearchBar";
 import { safeFetchJson } from "@/lib/safeFetchJson";
 
 const suggestedPrompts = [
@@ -317,7 +318,7 @@ export default function DashboardPage() {
                   className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
                 >
                   <Bot className="h-4 w-4" />
-                  Open AI Career Chat
+                  <RollingText text="Open AI Career Chat" />
                 </button>
                 <Link
                   href="/dashboard/resume"
@@ -442,9 +443,9 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab("chat")}
-                    className="text-xs font-medium text-[#FFFFFF] hover:text-[#FFFFFF]"
+                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-white"
                   >
-                    Open Chat
+                    <RollingText text="Open Chat" />
                   </button>
                 </div>
 
@@ -454,9 +455,9 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => setActiveTab("chat")}
-                      className="mt-3 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2 text-xs font-semibold text-white"
+                      className="mt-3 rounded-xl px-4 py-2 text-xs font-semibold text-white"
                     >
-                      Start Career Chat
+                      <RollingText text="Start Career Chat" />
                     </button>
                   </div>
                 ) : (
@@ -485,17 +486,23 @@ export default function DashboardPage() {
         </div>
       ) : (
         /* Redesigned AI Career Chat Interface */
-        <div className="grid h-[calc(100vh-8.5rem)] min-h-[540px] gap-4 lg:grid-cols-12">
+        <motion.div
+          key="freshai-chat-window"
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="grid h-[calc(100vh-8.5rem)] min-h-[540px] gap-4 lg:grid-cols-12"
+        >
           {/* Chat History Sidebar */}
           <aside className="surface-card flex flex-col rounded-2xl p-3 lg:col-span-3">
             <button
               type="button"
               onClick={createNewChat}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-3 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)] transition-all hover:brightness-110"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold text-white"
             >
               <MessageSquarePlus className="h-4 w-4" />
-              New Conversation
+              <RollingText text="New Conversation" />
             </button>
 
             <div className="mt-3 flex-1 space-y-1 overflow-y-auto pr-1">
@@ -524,8 +531,9 @@ export default function DashboardPage() {
                           type="button"
                           onClick={() => saveRename(chat.id)}
                           aria-label="Save chat title"
+                          className="btn-icon-only rounded-lg p-1"
                         >
-                          <Check className="h-3.5 w-3.5 text-[#FFFFFF]" />
+                          <Check className="h-3.5 w-3.5 text-white" />
                         </button>
                       </div>
                     ) : (
@@ -533,11 +541,11 @@ export default function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => loadChat(chat.id)}
-                          className="flex-1 truncate text-left font-medium"
+                          className="flex-1 truncate rounded-lg px-2 py-1 text-left font-medium"
                         >
                           {chat.title || "New Chat"}
                         </button>
-                        <div className="ml-2 flex items-center gap-1.5 opacity-60 transition-opacity group-hover:opacity-100">
+                        <div className="ml-2 flex items-center gap-1.5 opacity-80 transition-opacity group-hover:opacity-100">
                           <button
                             type="button"
                             onClick={() => {
@@ -545,7 +553,7 @@ export default function DashboardPage() {
                               setRenameValue(chat.title || "");
                             }}
                             aria-label="Rename chat"
-                            className="hover:text-[#FFFFFF]"
+                            className="btn-icon-only rounded-lg p-1"
                           >
                             <Edit3 className="h-3 w-3" />
                           </button>
@@ -553,7 +561,7 @@ export default function DashboardPage() {
                             type="button"
                             onClick={() => deleteChat(chat.id)}
                             aria-label="Delete chat"
-                            className="hover:text-red-400"
+                            className="btn-icon-only rounded-lg p-1"
                           >
                             <Trash2 className="h-3 w-3" />
                           </button>
@@ -604,17 +612,19 @@ export default function DashboardPage() {
               ) : (
                 messages.map((msg, idx) => {
                   const isUser = msg.role === "user";
+                  const msgKey = msg.id || `${activeChatId || "chat"}-${idx}`;
                   return (
-                    <div
-                      key={idx}
-                      className={`animate-message-in flex ${
-                        isUser ? "justify-end" : "justify-start"
-                      }`}
+                    <motion.div
+                      key={msgKey}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className={`flex ${isUser ? "justify-end" : "justify-start"}`}
                     >
                       <div
                         className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[78%] ${
                           isUser
-                            ? "btn-silver-sweep border border-[#333333] font-medium text-white shadow-[0_8px_24px_-8px_rgba(255,255,255,0.45)]"
+                            ? "border border-[#e8602e]/40 bg-[#160a06] font-medium text-white shadow-[0_8px_24px_-12px_rgba(232,96,46,0.35)]"
                             : "border border-[#252525]/90 bg-[#080808] text-[#FFFFFF]"
                         }`}
                       >
@@ -634,32 +644,37 @@ export default function DashboardPage() {
                           </p>
                         )}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })
               )}
               {loading && (
-                <div className="animate-message-in flex justify-start">
-                  <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#252525] bg-[#080808] px-4 py-3 text-xs text-[#A1A1AA]">
-                    <div className="flex items-center gap-1">
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#A1A1AA]" />
-                      <span className="typing-dot h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex justify-start"
+                >
+                  <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#e8602e]/25 bg-[#080808] px-4 py-3 text-xs text-[#A1A1AA]">
+                    <div className="flex items-center gap-1.5" aria-label="FreshAI is replying">
+                      <span className="typing-dot h-2 w-2 rounded-full bg-[#e8602e]" />
+                      <span className="typing-dot h-2 w-2 rounded-full bg-[#e8602e]" />
+                      <span className="typing-dot h-2 w-2 rounded-full bg-[#e8602e]" />
                     </div>
                     <span>FreshAI is thinking...</span>
                   </div>
-                </div>
+                </motion.div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Redesigned Gradient-Bordered Chat Input */}
+            {/* Redesigned Animated Orange-Bordered Chat Search Bar */}
             <form
               onSubmit={(e) => sendMessage(e)}
-              className="border-t border-[#252525]/80 bg-[#070B16] p-3 sm:p-4"
+              className="border-t border-[#252525]/80 bg-[#050505] p-3 sm:p-4"
             >
               {selectedFile && (
-                <div className="mb-2.5 flex items-center justify-between rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-3 py-2 text-xs text-[#E4E4E7]">
+                <div className="mb-2.5 flex items-center justify-between rounded-xl border border-[#e8602e]/35 bg-[#e8602e]/10 px-3 py-2 text-xs text-white">
                   <span className="truncate font-medium">
                     Attached: {selectedFile.name}
                   </span>
@@ -670,56 +685,26 @@ export default function DashboardPage() {
                       if (fileInputRef.current) fileInputRef.current.value = "";
                     }}
                     aria-label="Remove attachment"
-                    className="rounded-md p-0.5 hover:bg-white/10"
+                    className="btn-icon-only rounded-md p-1"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
               )}
 
-              <div className="rounded-2xl bg-gradient-to-r from-[#FFFFFF]/35 via-[#A1A1AA]/35 to-[#FFFFFF]/35 p-[1px] transition-all focus-within:from-[#FFFFFF] focus-within:via-[#A1A1AA] focus-within:to-[#FFFFFF] focus-within:shadow-[0_0_24px_-6px_rgba(255,255,255,0.45)]">
-                <div className="flex items-center gap-2 rounded-[15px] bg-[#000000] px-2.5 py-2">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".pdf,.docx,.doc,.txt,image/*"
-                    onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                    className="hidden"
-                    id="chat-file-upload"
-                  />
-                  <label
-                    htmlFor="chat-file-upload"
-                    className="cursor-pointer rounded-xl border border-[#252525] bg-[#0D0D0D] p-2.5 text-[#A1A1AA] transition-colors hover:border-[#FFFFFF]/50 hover:text-[#FFFFFF]"
-                    title="Attach PDF, DOCX, DOC, TXT, or image (max 5 MB)"
-                  >
-                    <Paperclip className="h-4 w-4" />
-                  </label>
-
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about resumes, fresher jobs, interviews, or paste a portfolio URL..."
-                    className="flex-1 bg-transparent px-2 py-1.5 text-sm text-[#FFFFFF] placeholder:text-[#71717A] focus:outline-none focus:shadow-none"
-                  />
-
-                  <span className="hidden font-mono text-[10px] text-[#71717A] md:inline">
-                    Enter ↵
-                  </span>
-
-                  <button
-                    type="submit"
-                    disabled={loading || (!input.trim() && !selectedFile)}
-                    className="inline-flex items-center gap-1.5 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.5)] transition-all hover:brightness-110 active:scale-95 disabled:opacity-45"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Send</span>
-                  </button>
-                </div>
-              </div>
+              <ChatSearchBar
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                disabled={loading}
+                loading={loading}
+                hasFile={Boolean(selectedFile)}
+                fileInputRef={fileInputRef}
+                onFileChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                inputId="chat-file-upload"
+              />
             </form>
           </section>
-        </div>
+        </motion.div>
       )}
     </DashboardShell>
   );

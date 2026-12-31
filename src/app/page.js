@@ -26,6 +26,7 @@ import IntroSplash from "@/components/IntroSplash";
 import GravityStarsBackground from "@/components/animate-ui/GravityStarsBackground";
 import InteractiveFreshAITypography from "@/components/InteractiveFreshAITypography";
 import MorphingWord from "@/components/ui/MorphingWord";
+import RollingText from "@/components/ui/RollingText";
 import { FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/MotionPrimitives";
 import TiltCard from "@/components/ui/TiltCard";
 
@@ -210,9 +211,9 @@ export default function Home() {
             </Link>
             <Link
               href={getStartedHref}
-              className="inline-flex items-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-4px_rgba(255,255,255,0.5)] transition-all hover:brightness-110"
+              className="btn-orange-surface inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold text-white"
             >
-              Get Started
+              <RollingText text="Get Started" />
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -220,7 +221,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-xl border border-[#252525] bg-[#0D0D0D] p-2 text-[#A1A1AA] hover:text-white md:hidden"
+            className="btn-icon-only inline-flex items-center justify-center rounded-xl border p-2 text-white md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -316,16 +317,16 @@ export default function Home() {
             >
               <Link
                 href={getStartedHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-10px_rgba(255,255,255,0.3)] hover:brightness-110 active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                className="btn-orange-surface inline-flex w-full items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-base font-semibold text-white sm:w-auto"
               >
-                Get Started
+                <RollingText text="Get Started" />
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="#features"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#252525]/80 bg-[#0D0D0D]/90 px-7 py-3.5 text-base font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFFFFF]/45 hover:bg-[#141414] hover:shadow-[0_12px_28px_-10px_rgba(255,255,255,0.16)] active:translate-y-0 active:scale-[0.97] sm:w-auto"
+                className="btn-orange-surface inline-flex w-full items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-base font-semibold text-white sm:w-auto"
               >
-                Explore Features
+                <RollingText text="Explore Features" />
               </a>
             </motion.div>
           </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import RollingText from "@/components/ui/RollingText";
 import { getRedirectResult, signInWithPopup, signInWithRedirect } from "firebase/auth";
 import {
   AlertCircle,
@@ -260,7 +261,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl btn-silver-sweep border border-[#333333] py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(255,255,255,0.5)] transition-all hover:brightness-110 disabled:opacity-60"
+            className="btn-orange-surface mt-2 flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold text-white"
           >
             {loading ? (
               <>
@@ -269,7 +270,7 @@ export default function Register() {
               </>
             ) : (
               <>
-                Create Account
+                <RollingText text="Create Account" />
                 <ArrowRight className="h-4 w-4" />
               </>
             )}

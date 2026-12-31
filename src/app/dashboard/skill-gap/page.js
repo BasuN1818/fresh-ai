@@ -12,17 +12,9 @@ import {
   XCircle,
 } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
+import TargetRoleSelector from "@/components/TargetRoleSelector";
+import { CUSTOM_ROLE_OPTION } from "@/lib/careerRoles";
 import { safeFetchJson } from "@/lib/safeFetchJson";
-
-const roles = [
-  "Frontend Developer",
-  "Backend Developer",
-  "Full Stack Developer",
-  "Java Developer",
-  "Python Developer",
-  "Data Analyst",
-  "UI/UX Designer",
-];
 
 export default function SkillGapPage() {
   const [targetRole, setTargetRole] = useState("Frontend Developer");
@@ -38,11 +30,19 @@ export default function SkillGapPage() {
     e.preventDefault();
     setError("");
     setWarning("");
+
+    const resolvedRole =
+      targetRole === CUSTOM_ROLE_OPTION ? "" : String(targetRole || "").trim();
+    if (!resolvedRole) {
+      setError("Please enter your custom target career role before analyzing.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const formData = new FormData();
-      formData.append("targetRole", targetRole);
+      formData.append("targetRole", resolvedRole);
       if (portfolioUrl.trim()) formData.append("portfolioUrl", portfolioUrl.trim());
       if (skillsText.trim()) formData.append("skillsText", skillsText.trim());
       if (resumeFile) formData.append("resume", resumeFile);
@@ -91,20 +91,11 @@ export default function SkillGapPage() {
             </div>
           )}
 
-          <div>
-            <label className="mb-1.5 block text-xs text-[#94A3B8]">Target Job Role</label>
-            <select
-              value={targetRole}
-              onChange={(e) => setTargetRole(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-[#07111F] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
-            >
-              {roles.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-          </div>
+          <TargetRoleSelector
+            value={targetRole}
+            onChange={setTargetRole}
+            label="Target Job Role"
+          />
 
           <div>
             <label className="mb-1.5 block text-xs text-[#94A3B8]">

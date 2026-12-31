@@ -91,8 +91,8 @@ export async function POST(request) {
     const skillsText = String(formData.get("skillsText") || "").trim();
     const resumeFile = formData.get("resume");
 
-    if (!targetRole) {
-      return NextResponse.json({ error: "Target job role is required." }, { status: 400 });
+    if (!targetRole || targetRole === "Other / Enter Custom Role") {
+      return NextResponse.json({ error: "Please enter a valid target job role." }, { status: 400 });
     }
 
     let resumeText = "";
@@ -138,6 +138,7 @@ Candidate's pasted skills/goals:
 ${skillsText || "(None provided)"}
 
 Rules:
+- Evaluate strictly against the actual industry skills required for "${targetRole}" (do NOT default to generic web-developer skills when evaluating Cybersecurity, AI/Data, Cloud, Networking, Design, or custom roles).
 - Do NOT invent qualifications, projects, certifications, or experience.
 - Clearly distinguish between skills explicitly demonstrated in projects/experience vs merely listed vs unverified.
 - Return valid JSON with these exact keys:

@@ -13,6 +13,8 @@ import {
   Upload,
 } from "lucide-react";
 import { safeFetchJson } from "@/lib/safeFetchJson";
+import TargetRoleSelector from "@/components/TargetRoleSelector";
+import { CUSTOM_ROLE_OPTION } from "@/lib/careerRoles";
 
 const initialForm = {
   name: "",
@@ -64,8 +66,10 @@ export default function ResumePanel() {
       setAtsError("Please upload your resume (PDF, DOCX, DOC, or TXT).");
       return;
     }
-    if (!jobDesc.trim() && !jobTitle.trim() && !targetRole.trim()) {
-      setAtsError("Please provide a job description or job title to compare against.");
+    const resolvedRole =
+      targetRole === CUSTOM_ROLE_OPTION ? "" : String(targetRole || "").trim();
+    if (!jobDesc.trim() && !jobTitle.trim() && !resolvedRole) {
+      setAtsError("Please provide a job description, job title, or valid target role.");
       return;
     }
 
@@ -76,7 +80,7 @@ export default function ResumePanel() {
       formData.append("jobDescription", jobDesc.trim());
       formData.append("jobTitle", jobTitle.trim());
       formData.append("companyName", companyName.trim());
-      formData.append("targetRole", targetRole.trim());
+      formData.append("targetRole", resolvedRole);
 
       const data = await safeFetchJson("/api/ats", {
         method: "POST",
@@ -133,7 +137,7 @@ export default function ResumePanel() {
   return (
     <div className="space-y-6">
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-4">
+      <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0B1728] p-4">
         <div className="flex gap-2">
           <button
             type="button"
@@ -187,7 +191,7 @@ export default function ResumePanel() {
       {mode === "builder" ? (
         <div className="grid gap-6 xl:grid-cols-12">
           {/* Left Editing Panel */}
-          <div className="space-y-5 rounded-2xl border border-slate-800 bg-[#0B1728] p-5 xl:col-span-6">
+          <div className="no-print space-y-5 rounded-2xl border border-slate-800 bg-[#0B1728] p-5 xl:col-span-6">
             {/* Step Tabs */}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {steps.map((s, idx) => (
@@ -436,7 +440,7 @@ export default function ResumePanel() {
 
           {/* Right Live Preview */}
           <div className="xl:col-span-6">
-            <div className="resume-preview min-h-[640px] rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-xl">
+            <div className="resume-preview resume-print-area min-h-[640px] rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-xl">
               <div
                 className={`border-b pb-4 ${
                   template === "modern" ? "border-cyan-600" : "border-slate-300"
@@ -467,7 +471,7 @@ export default function ResumePanel() {
                   </p>
                 ) : (
                   previewSections.map(([heading, content]) => (
-                    <div key={heading}>
+                    <div key={heading} className="resume-section">
                       <h3
                         className={`text-xs font-bold tracking-wider ${
                           template === "modern" ? "text-cyan-700" : "text-slate-800"
@@ -543,22 +547,11 @@ export default function ResumePanel() {
               </div>
             </div>
 
-            <div>
-              <label className="mb-1 block text-xs text-[#94A3B8]">Target Role</label>
-              <select
-                value={targetRole}
-                onChange={(e) => setTargetRole(e.target.value)}
-                className={inputClass}
-              >
-                <option>Frontend Developer</option>
-                <option>Backend Developer</option>
-                <option>Full Stack Developer</option>
-                <option>Software Developer</option>
-                <option>Data Analyst</option>
-                <option>UI/UX Designer</option>
-                <option>QA Engineer</option>
-              </select>
-            </div>
+            <TargetRoleSelector
+              value={targetRole}
+              onChange={setTargetRole}
+              label="Target Role"
+            />
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[#94A3B8]">

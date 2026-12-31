@@ -26,10 +26,44 @@ import { safeFetchJson } from "@/lib/safeFetchJson";
 
 const suggestedPrompts = [
   "Review my fresher resume and suggest ATS improvements",
-  "How should I prepare for a Junior Software Developer interview?",
-  "Give me a 30-day roadmap for JavaScript and React placement prep",
-  "What projects should a final-year CS student highlight?",
+  "Recommend jobs for me based on my profile",
+  "How can I create a professional resume on FreshAI?",
+  "How can I crack a software developer interview?",
 ];
+
+function renderMessageWithLinks(text, isUser) {
+  if (!text) return null;
+  const parts = String(text).split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      const [, label, href] = match;
+      const isInternal = href.startsWith("/");
+      const linkClass = isUser
+        ? "underline font-semibold text-[#07111F]"
+        : "underline font-semibold text-[#22D3EE] hover:text-cyan-300";
+      if (isInternal) {
+        return (
+          <Link key={i} href={href} className={linkClass}>
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={i}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          {label}
+        </a>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -593,7 +627,9 @@ export default function DashboardPage() {
                             : "border border-slate-800 bg-[#101F33] text-[#F8FAFC]"
                         }`}
                       >
-                        <p className="whitespace-pre-wrap">{msg.content || msg.text}</p>
+                        <p className="whitespace-pre-wrap">
+                          {renderMessageWithLinks(msg.content || msg.text, isUser)}
+                        </p>
                         {msg.createdAt && (
                           <p
                             className={`mt-1.5 text-[10px] ${
@@ -647,7 +683,7 @@ export default function DashboardPage() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pdf,.docx,.txt,image/*"
+                  accept=".pdf,.docx,.doc,.txt,image/*"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
                   className="hidden"
                   id="chat-file-upload"
